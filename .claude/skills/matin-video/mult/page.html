@@ -321,7 +321,7 @@ function draw(t){
    s.div.querySelector('#n_tog').style.transform=`translateX(${sh2}px)`;
   }
  });
- drawCat(t,D.scenes[cur].pose,t-D.scenes[cur].t0);
+ if(D.nocat){$('#cat').style.display='none'} else drawCat(t,D.scenes[cur].pose,t-D.scenes[cur].t0);
 }
 window.setup=setup; window.draw=draw;
 </script></body></html>
