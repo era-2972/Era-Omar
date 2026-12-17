@@ -18,7 +18,7 @@
  "room_sfx": true,
  "scenes": [
   {
-   "text": "Your bedroom is *poisoning you* every single night. And you have no idea it's happening.",
+   "text": "The air in your bedroom could be *hurting your sleep* every single night. And you'd never notice.",
    "cam": "monitor",
    "st": {
     "pose": "sleep",
@@ -36,10 +36,10 @@
    "els": [
     {
      "k": "pill",
-     "txt": "☠ TOXIC AIR?",
+     "txt": "😴 STALE AIR?",
      "x": 30,
      "y": 40,
-     "at": "poisoning",
+     "at": "hurting",
      "bg": "#E5322D",
      "fg": "#fff",
      "size": 18,
@@ -49,7 +49,7 @@
    "pause": 0.0
   },
   {
-   "text": "This is Jake. Jake sleeps eight hours a night. He goes to bed on time, and he never drinks coffee after lunch.",
+   "text": "This is Jake. Jake is made up, but his story is really common. He sleeps eight hours a night, goes to bed on time, and never drinks coffee after lunch.",
    "cam": "wide",
    "st": {
     "pose": "sleep",
@@ -192,7 +192,7 @@
    "pause": 0.0
   },
   {
-   "text": "But the real problem is something he can't even see. It's the *air in his bedroom*.",
+   "text": "But one possible reason is something he can't even see. It's the *air in his bedroom*.",
    "cam": "wide",
    "st": {
     "dim": true,
@@ -205,7 +205,7 @@
      "v": "x",
      "x": 236,
      "y": 100,
-     "at": "real",
+     "at": "reason",
      "size": 34
     },
     {
@@ -213,7 +213,7 @@
      "v": "x",
      "x": 326,
      "y": 100,
-     "at": "real",
+     "at": "reason",
      "size": 34
     },
     {
@@ -221,7 +221,7 @@
      "v": "x",
      "x": 416,
      "y": 100,
-     "at": "real",
+     "at": "reason",
      "size": 34
     },
     {
@@ -510,7 +510,7 @@
      "at": "seven",
      "dur": 2.5,
      "label": "breaths per night",
-     "suf": "+",
+     "suf": "",
      "w": 240
     }
    ],
@@ -668,7 +668,7 @@
    "pause": 0.0
   },
   {
-   "text": "Your body is smart. As carbon dioxide rises, your brain notices, and your sleep can get *lighter*, almost like it's nudging you to wake up and get some fresh air.",
+   "text": "In studies, bedrooms with more carbon dioxide were linked to lighter, *worse sleep*.",
    "cam": "face",
    "st": {
     "pose": "toss",
@@ -686,10 +686,10 @@
    "els": [
     {
      "k": "pill",
-     "txt": "sleep gets lighter",
+     "txt": "linked to worse sleep",
      "x": 30,
      "y": 40,
-     "at": "lighter",
+     "at": "worse",
      "bg": "#E5322D",
      "fg": "#fff",
      "rot": -3
@@ -698,7 +698,7 @@
    "pause": 0.0
   },
   {
-   "text": "Let's put some numbers on it. Outside, fresh air has about *four hundred* parts per million of carbon dioxide.",
+   "text": "Let's put some numbers on it. Outside, fresh air has a little over *four hundred* parts per million of carbon dioxide.",
    "cam": "wide",
    "st": {
     "dim": true,
@@ -738,7 +738,7 @@
    "pause": 0.0
   },
   {
-   "text": "Scientists say once a room goes over *one thousand*, the air is getting stale.",
+   "text": "Building guidelines often use *one thousand* as a sign that a room needs more fresh air.",
    "cam": "wide",
    "st": {
     "dim": true,
@@ -758,10 +758,10 @@
     },
     {
      "k": "pill",
-     "txt": "over 1,000 = stale",
+     "txt": "over 1,000 = needs air",
      "x": 230,
      "y": 200,
-     "at": "stale",
+     "at": "needs",
      "bg": "#F7C948",
      "fg": "#1d1d2b",
      "size": 15
@@ -770,7 +770,7 @@
    "pause": 0.0
   },
   {
-   "text": "Now look at Jake's room. By one in the morning, it's already past one thousand.",
+   "text": "In studies of bedrooms with the window and door closed, carbon dioxide often passes one thousand within a few hours.",
    "cam": "monitor",
    "st": {
     "pose": "sleep",
@@ -790,7 +790,7 @@
    "pause": 0.0
   },
   {
-   "text": "By three, it's pushing *fifteen hundred*. Jake starts to toss and turn.",
+   "text": "By the middle of the night, many rooms are at *fifteen hundred* or more.",
    "cam": "bed",
    "st": {
     "pose": "toss",
@@ -808,10 +808,10 @@
    "els": [
     {
      "k": "pill",
-     "txt": "toss & turn",
+     "txt": "1,500+",
      "x": 40,
      "y": 40,
-     "at": "toss",
+     "at": "fifteen",
      "bg": "#E5322D",
      "fg": "#fff",
      "rot": -4
@@ -820,7 +820,7 @@
    "pause": 0.0
   },
   {
-   "text": "And by the time his alarm goes off, it's over *two thousand*. Sometimes way more.",
+   "text": "And by morning, some bedrooms reach *two thousand* or more.",
    "cam": "monitor",
    "st": {
     "pose": "sleep",
@@ -852,7 +852,7 @@
    "pause": 0.0
   },
   {
-   "text": "That's about *five times* more than the air outside. Sleep with a partner, or a dog on the bed, and it climbs even faster.",
+   "text": "That's about *five times* the air outside. A partner or a dog in the room adds even more.",
    "cam": "wide",
    "st": {
     "pose": "sleep",
@@ -897,7 +897,7 @@
    "pause": 0.0
   },
   {
-   "text": "So what does that actually do to you? The short answer: your body *never fully rests*.",
+   "text": "So what does that do to your sleep? Studies suggest it gets *less restful*.",
    "cam": "face",
    "st": {
     "pose": "tired",
@@ -915,10 +915,10 @@
    "els": [
     {
      "k": "pill",
-     "txt": "never fully rests",
+     "txt": "less restful sleep",
      "x": 30,
      "y": 40,
-     "at": "rests",
+     "at": "restful",
      "bg": "#E5322D",
      "fg": "#fff",
      "size": 16,
@@ -956,7 +956,7 @@
    "pause": 0.0
   },
   {
-   "text": "Stuffy air keeps pulling you back up into *light sleep*. You toss, you turn, you wake up for a second, and you don't even remember it.",
+   "text": "In stuffier rooms, people in studies reported *lighter sleep*, and felt less rested the next morning.",
    "cam": "wide",
    "st": {
     "dim": true,
@@ -970,16 +970,16 @@
      "x": 160,
      "y": 70,
      "w": 320,
-     "at": "stuffy",
+     "at": "stuffier",
      "dur": 4,
      "title": "○○○ sleep tracker · stuffy room"
     },
     {
      "k": "pill",
-     "txt": "toss & turn",
+     "txt": "less rested",
      "x": 180,
      "y": 190,
-     "at": "toss",
+     "at": "rested",
      "bg": "#E5322D",
      "fg": "#fff",
      "rot": -4
@@ -988,7 +988,7 @@
    "pause": 0.0
   },
   {
-   "text": "Researchers in Denmark actually tested this. When they *opened the windows* or turned on a fan, the air got fresher.",
+   "text": "Researchers in Denmark tested this in student dorm rooms. When they *opened the window* or turned on a fan, the air got fresher.",
    "cam": "window",
    "st": {
     "pose": "sleep",
@@ -1026,7 +1026,7 @@
    "pause": 0.0
   },
   {
-   "text": "People slept *deeper*, woke up less, and even did better on concentration tests the next day.",
+   "text": "Students said they slept *deeper* and felt more rested, and they did better on a concentration test the next day.",
    "cam": "wide",
    "st": {
     "dim": true,
@@ -1048,8 +1048,8 @@
        "check"
       ],
       [
-       "fewer wake-ups",
-       "less",
+       "more rested",
+       "rested",
        "check"
       ],
       [
@@ -1063,7 +1063,7 @@
    "pause": 0.0
   },
   {
-   "text": "Now, to be clear, this isn't like carbon monoxide. It won't hurt you *overnight*. But it quietly steals the quality of your sleep.",
+   "text": "Now, to be clear, this isn't like carbon monoxide. It won't hurt you *overnight*. But it can lower the quality of your sleep.",
    "cam": "wide",
    "st": {
     "dim": true
@@ -1087,10 +1087,10 @@
     },
     {
      "k": "pill",
-     "txt": "steals sleep quality",
+     "txt": "lower sleep quality",
      "x": 230,
      "y": 170,
-     "at": "steals",
+     "at": "lower",
      "bg": "#E5322D",
      "fg": "#fff",
      "size": 16,
@@ -1100,7 +1100,7 @@
    "pause": 0.0
   },
   {
-   "text": "High carbon dioxide is linked to *headaches*, poor focus, and that slow, sluggish feeling all day long.",
+   "text": "Stuffy, poorly ventilated rooms are linked to *headaches*, poor focus, and feeling sluggish.",
    "cam": "wide",
    "st": {
     "dim": true
@@ -1112,7 +1112,7 @@
      "y": 60,
      "w": 280,
      "at": 0.05,
-     "title": "○○○ high CO₂ linked to",
+     "title": "○○○ stuffy air linked to",
      "icons": true,
      "rows": [
       [
@@ -1164,7 +1164,7 @@
     },
     {
      "k": "pill",
-     "txt": "it's the ROOM",
+     "txt": "maybe the ROOM?",
      "x": 30,
      "y": 100,
      "at": "room",
@@ -1198,7 +1198,7 @@
    "pause": 0.0
   },
   {
-   "text": "Sign one. You wake up with a headache or a dry mouth, but it fades after you leave the room.",
+   "text": "Sign one. You wake up with a headache or a heavy head, but it fades after you leave the room.",
    "cam": "face",
    "st": {
     "pose": "tired",
@@ -1548,7 +1548,7 @@
    "pause": 0.0
   },
   {
-   "text": "And this gets even worse in *winter*. Windows stay shut for months, and the heat makes the air feel heavier and drier.",
+   "text": "And this gets even worse in *winter*. Windows stay shut for months, and heating makes the air drier.",
    "cam": "wide",
    "st": {
     "pose": "toss",
@@ -2012,7 +2012,7 @@
    "pause": 0.8
   },
   {
-   "text": "Even a tiny gap lets the stale air escape. And no, you *won't freeze*. I promise.",
+   "text": "Even a tiny gap lets the stale air escape. And with a warmer blanket, you'll stay *cozy*.",
    "cam": "wide",
    "st": {
     "pose": "sleep",
@@ -2031,10 +2031,10 @@
    "els": [
     {
      "k": "pill",
-     "txt": "won't freeze 👍",
+     "txt": "stay cozy 👍",
      "x": 470,
      "y": 40,
-     "at": "freeze",
+     "at": "cozy",
      "bg": "#2FA866",
      "fg": "#fff",
      "rot": 5
@@ -2043,7 +2043,7 @@
    "pause": 0.0
   },
   {
-   "text": "In winter, just ten minutes with the window wide open can swap out *most of the air* in the room.",
+   "text": "In winter, German health experts suggest opening the window *wide* for about five minutes, a few times a day. That swaps out a *lot* of the air.",
    "cam": "wide",
    "st": {
     "dim": true
@@ -2059,12 +2059,12 @@
     },
     {
      "k": "clock",
-     "time": "10 min",
+     "time": "5 min",
      "h": 0,
-     "m": 10,
+     "m": 5,
      "x": 250,
      "y": 100,
-     "at": "ten"
+     "at": "five"
     },
     {
      "k": "meter",
@@ -2072,7 +2072,7 @@
      "to": 600,
      "x": 360,
      "y": 80,
-     "at": "most",
+     "at": "lot",
      "w": 150,
      "dur": 3,
      "title": "CO₂"
@@ -2325,7 +2325,7 @@
    "pause": 0.0
   },
   {
-   "text": "Want proof? Grab a cheap *carbon dioxide monitor*. You can find one for about thirty bucks.",
+   "text": "Want proof? Get a carbon dioxide monitor with an *NDIR* sensor. Good ones cost about fifty to a hundred dollars.",
    "cam": "monitor",
    "st": {
     "pose": "stand",
@@ -2343,10 +2343,10 @@
    "els": [
     {
      "k": "stk",
-     "txt": "~$30",
+     "txt": "$50–100",
      "x": 40,
      "y": 40,
-     "at": "thirty",
+     "at": "fifty",
      "size": 20,
      "rot": 4,
      "ic": "dollar"
@@ -2355,7 +2355,7 @@
    "pause": 0.0
   },
   {
-   "text": "Put it next to your bed and watch the number climb. Once you see it, you'll *never sleep* with the window shut again.",
+   "text": "Put it next to your bed and watch the number climb. Seeing the real number is the best motivation.",
    "cam": "monitor",
    "st": {
     "pose": "sleep",
@@ -2394,7 +2394,7 @@
    "pause": 0.0
   },
   {
-   "text": "So Jake tried it. Window cracked, door open, heat down, warmer blanket. Seven nights in a row.",
+   "text": "So what happens when the window stays open? Let's go back to that *Danish study*.",
    "cam": "wide",
    "st": {
     "pose": "sleep",
@@ -2414,19 +2414,19 @@
    },
    "els": [
     {
-     "k": "clock",
-     "time": "night 1 → 7",
-     "h": 11,
-     "m": 0,
+     "k": "pill",
+     "txt": "🇩🇰 study",
      "x": 30,
      "y": 30,
-     "at": "seven"
+     "at": "danish",
+     "bg": "#fff",
+     "fg": "#1d1d2b"
     }
    ],
    "pause": 0.0
   },
   {
-   "text": "On night one, he noticed he wasn't waking up at three a.m. anymore. By night four, the morning *headaches* were gone.",
+   "text": "With the window open, carbon dioxide in the rooms stayed *much lower* all night.",
    "cam": "bed",
    "st": {
     "pose": "sleep",
@@ -2446,29 +2446,19 @@
    "els": [
     {
      "k": "pill",
-     "txt": "night 1: no 3 AM wake-ups",
+     "txt": "much lower CO₂ ✓",
      "x": 30,
      "y": 30,
-     "at": "one",
-     "bg": "#fff",
-     "fg": "#1d1d2b",
-     "size": 13
-    },
-    {
-     "k": "pill",
-     "txt": "night 4: no headaches ✓",
-     "x": 30,
-     "y": 80,
-     "at": "four",
+     "at": "lower",
      "bg": "#2FA866",
      "fg": "#fff",
-     "size": 13
+     "size": 15
     }
    ],
    "pause": 0.0
   },
   {
-   "text": "Look at the monitor now. Under eight hundred. All night long.",
+   "text": "And with a window cracked, many bedrooms stay under *one thousand* all night long.",
    "cam": "monitor",
    "st": {
     "pose": "sleep",
@@ -2488,10 +2478,10 @@
    "els": [
     {
      "k": "pill",
-     "txt": "< 800 ✓",
+     "txt": "< 1,000 ✓",
      "x": 40,
      "y": 40,
-     "at": "eight",
+     "at": "thousand",
      "bg": "#2FA866",
      "fg": "#fff",
      "size": 20
@@ -2500,7 +2490,7 @@
    "pause": 0.0
   },
   {
-   "text": "And the mornings? Totally different. No headache. Real energy. Jake actually wakes up *before* his alarm.",
+   "text": "And in the morning? The students felt *more rested*, and they concentrated better.",
    "cam": "window",
    "st": {
     "pose": "window",
@@ -2519,19 +2509,19 @@
    "els": [
     {
      "k": "pill",
-     "txt": "no headache ✓",
+     "txt": "more rested ✓",
      "x": 30,
      "y": 30,
-     "at": "headache",
+     "at": "rested",
      "bg": "#2FA866",
      "fg": "#fff"
     },
     {
      "k": "pill",
-     "txt": "real energy ⚡",
+     "txt": "better focus ⚡",
      "x": 30,
      "y": 80,
-     "at": "energy",
+     "at": "concentrated",
      "bg": "#F7C948",
      "fg": "#1d1d2b"
     }
@@ -2649,7 +2639,7 @@
    "pause": 0.0
   },
   {
-   "text": "Fewer headaches. More energy. A *better mood*. All from something that costs you nothing.",
+   "text": "You might notice fewer headaches, more energy, even a better *mood*. And it costs you nothing.",
    "cam": "wide",
    "st": {
     "dim": true

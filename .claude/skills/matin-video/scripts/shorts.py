@@ -16,6 +16,8 @@ FPS = 30
 def load(plan, clips):
     P = json.load(open(plan, encoding="utf-8")); C = json.load(open(clips, encoding="utf-8"))
     wd = os.path.join(".matin", P["name"]); D = json.load(open(os.path.join(wd, "data.json")))
+    for c in C["clips"]:  # "s": [бірінші, соңғы] сахна -> уақыт
+        if "s" in c: c["a"] = round(D["scenes"][c["s"][0]]["t0"], 2); c["b"] = round(D["scenes"][c["s"][1]]["t1"], 2)
     return P, C, wd, D
 
 

@@ -331,14 +331,10 @@ def raskadrovka(plan):
     print(out)
 
 
-def render(plan, max_mb):
+def mixdown(plan, data=None):
+    """Дауыс + музыка + SFX -> mix.wav (видеосыз)."""
     P, wd = load(plan)
-    data, _ = prep(plan)
-    os.makedirs("Дайын", exist_ok=True)
-    v = 1
-    while os.path.exists(f"Дайын/{P['name']}_v{v}.mp4"): v += 1
-    out = f"Дайын/{P['name']}_v{v}.mp4"
-    br = int(min(12000, max_mb * 8 * 1024 * 0.92 / data["dur"] - 192))
+    if data is None: data = json.load(open(os.path.join(wd, "data.json")))
     audio = P["audio"]
     if P.get("music") or P.get("sfx"):
         tf = os.path.join(wd, "times.json")
@@ -363,6 +359,18 @@ def render(plan, max_mb):
               f"[v][1:a][md]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.95[o]")
         ins = ["-i", P["audio"], "-i", mix] + (["-i", mus if P.get("music") == "auto" else P["music"]] if P.get("music") else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono"])
         subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc, "-map", "[o]", audio], check=True)
+    return audio
+
+
+def render(plan, max_mb):
+    P, wd = load(plan)
+    data, _ = prep(plan)
+    os.makedirs("Дайын", exist_ok=True)
+    v = 1
+    while os.path.exists(f"Дайын/{P['name']}_v{v}.mp4"): v += 1
+    out = f"Дайын/{P['name']}_v{v}.mp4"
+    br = int(min(12000, max_mb * 8 * 1024 * 0.92 / data["dur"] - 192))
+    audio = mixdown(plan, data)
     # бірнеше процесспен параллель рендер (бөліктер), сосын біріктіру
     n = int(np.ceil(data["dur"] * FPS)); J = max(1, min(4, (os.cpu_count() or 2) - 1))
     step = int(np.ceil(n / J)); parts, procs = [], []
@@ -385,4 +393,4 @@ def render(plan, max_mb):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("plan"); ap.add_argument("--max-mb", type=float, default=90)
     a = ap.parse_args()
-    {"voice": lambda: voice(a.plan), "prep": lambda: prep(a.plan), "raskadrovka": lambda: raskadrovka(a.plan), "render": lambda: render(a.plan, a.max_mb)}[a.cmd]()
+    {"voice": lambda: voice(a.plan), "prep": lambda: prep(a.plan), "raskadrovka": lambda: raskadrovka(a.plan), "render": lambda: render(a.plan, a.max_mb), "mix": lambda: print(mixdown(a.plan))}[a.cmd]()

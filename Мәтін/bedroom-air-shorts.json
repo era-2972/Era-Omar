@@ -1,9 +1,9 @@
 {"name":"bedroom-air-shorts","clips":[
-{"day":1,"a":118.33,"b":153.29,"hook":"Your bedroom hits *2,000* by morning","end":"▶ Full video on my channel"},
-{"day":2,"a":153.29,"b":186.07,"hook":"Why do you wake up *tired*?","end":"▶ Full video on my channel"},
-{"day":3,"a":226.89,"b":261.73,"hook":"An open window *won't* make you sick","end":"▶ Full video on my channel"},
-{"day":4,"a":94.65,"b":118.33,"hook":"You can't *see* it. You can't *smell* it.","end":"▶ Full video on my channel"},
-{"day":5,"a":53.35,"b":94.65,"hook":"Watch a *closed* bedroom overnight","end":"▶ Full video on my channel"},
-{"day":6,"a":402.53,"b":426.71,"hook":"He tried this for *7 nights*…","end":"▶ Full video on my channel"},
-{"day":7,"a":268.01,"b":304.03,"hook":"Plants *won't* save you","end":"▶ The answer is in the full video"}
+{"day":1,"s":[20,25],"hook":"Your bedroom can hit *2,000* by morning","end":"▶ Full video on my channel"},
+{"day":2,"s":[26,30],"hook":"Why do you wake up *tired*?","end":"▶ Full video on my channel"},
+{"day":3,"s":[38,43],"hook":"An open window *won't* make you sick","end":"▶ Full video on my channel"},
+{"day":4,"s":[17,19],"hook":"You can't *see* it. You can't *smell* it.","end":"▶ Full video on my channel"},
+{"day":5,"s":[10,16],"hook":"Watch a *closed* bedroom overnight","end":"▶ Full video on my channel"},
+{"day":6,"s":[66,69],"hook":"What happens when you *open the window*?","end":"▶ Full video on my channel"},
+{"day":7,"s":[45,49],"hook":"Plants *won't* save you","end":"▶ The answer is in the full video"}
 ]}
