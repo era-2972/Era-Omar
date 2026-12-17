@@ -62,6 +62,25 @@ def raskadrovka(plan, clips):
     print(out)
 
 
+def covers(plan, clips):
+    """Әр клипке обложка 1080x1920: үлкен хук + жапсырма. cs = сахна, cf = сахнаның қай бөлігі, cl = жапсырма."""
+    P, C, wd, D = load(plan, clips)
+    fd = os.path.join(wd, "cov"); shutil.rmtree(fd, ignore_errors=True); os.makedirs(fd)
+    os.makedirs("Раскадровка", exist_ok=True); outs = []
+    for c in C["clips"]:
+        df = clip_data(D, c, wd); d = json.load(open(df)); d.update({"cover": True, "coverLabel": c.get("cl", ""), "hook": c.get("ct", c.get("hook", ""))}); json.dump(d, open(df, "w"), ensure_ascii=False)
+        sc = D["scenes"][c.get("cs", c["s"][0])]; t = sc["t0"] + (sc["t1"] - sc["t0"]) * c.get("cf", 0.7)
+        sub = os.path.join(fd, str(c["day"])); os.makedirs(sub)
+        node(df, "frames", f"{t:.2f}", sub).wait()
+        out = f"Раскадровка/{C['name']}_day{c['day']}_обложка.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(sub, "f00.jpg"), "-q:v", "2", out], check=True); outs.append(out)
+    prev = f"Раскадровка/{C['name']}_обложки.jpg"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *sum([["-i", o] for o in outs], []), "-filter_complex",
+                    "".join(f"[{i}]scale=300:533,pad=316:549:8:8:0x2b2b2b[v{i}];" for i in range(len(outs))) + "".join(f"[v{i}]" for i in range(len(outs))) + f"hstack={len(outs)}",
+                    "-q:v", "3", prev], check=True)
+    print(prev)
+
+
 def render(plan, clips, only=None, max_mb=60):
     P, C, wd, D = load(plan, clips)
     mix = os.path.join(wd, "mix.wav")
@@ -94,4 +113,5 @@ if __name__ == "__main__":
     ap.add_argument("--only", type=int); ap.add_argument("--max-mb", type=float, default=60)
     a = ap.parse_args()
     if a.cmd == "raskadrovka": raskadrovka(a.plan, a.clips)
+    elif a.cmd == "covers": covers(a.plan, a.clips)
     else: render(a.plan, a.clips, a.only, a.max_mb)

@@ -228,7 +228,13 @@ function setup(data){
  if(D.vert){document.documentElement.style.width=document.body.style.width='360px';document.documentElement.style.height=document.body.style.height='640px';
   $('#prog').style.display='none'; const sb=$('#sub'); sb.style.left='18px'; sb.style.right='18px'; sb.style.bottom='150px'; sb.style.fontSize='20px';
   if(D.hook){const h=$('#hook'); h.style.display='block'; h.innerHTML=D.hook.replace(/\*([^*]+)\*/g,'<b>$1</b>');}
-  if(D.endText){$('#endc').textContent=D.endText;} }
+  if(D.endText){$('#endc').textContent=D.endText;}
+  if(D.cover){ const st=document.createElement('style'); st.textContent=`#sub,#endc{visibility:hidden!important}
+   #hook{top:34px!important;font-size:41px!important;line-height:1.02!important;letter-spacing:-1px!important;transform:rotate(-2deg)!important;opacity:1!important;
+    text-shadow:3px 3px 0 #1d1d2b,-3px 3px 0 #1d1d2b,3px -3px 0 #1d1d2b,-3px -3px 0 #1d1d2b,0 6px 0 #1d1d2b!important}
+   #hook b{color:#1d1d2b;background:#FFD84A;padding:0 8px;border-radius:8px;text-shadow:none;box-shadow:4px 4px 0 #1d1d2b;display:inline-block;margin:3px 0}
+   #cvlab{position:absolute;left:50%;bottom:70px;transform:translateX(-50%) rotate(2deg);white-space:nowrap;background:#E5322D;color:#fff;font:900 italic 20px MS;padding:10px 18px;border:3px solid #1d1d2b;border-radius:999px;box-shadow:4px 4px 0 #1d1d2b}`;
+   document.head.appendChild(st); if(D.coverLabel){const l=document.createElement('div'); l.id='cvlab'; l.textContent=D.coverLabel; $('#stage').appendChild(l);} } }
  for(let i=0;i<9;i++){const p=document.createElementNS('http://www.w3.org/2000/svg','g');}
  $('#plants').innerHTML=Array.from({length:16},(_,i)=>{const x=150+(i%8)*48+(i>7?24:0), y=262+Math.floor(i/8)*40;return `<g transform="translate(${x} ${y}) scale(${.8+0.2*((i*7)%3)})"><path d="M-9 0 H9 L7 12 H-7Z" fill="#E07B4F"/><path d="M0 0 V-12 C-8 -12 -10 -19 -9 -23 C-2 -23 0 -18 0 -12 C7 -14 10 -20 9 -24 C2 -24 0 -18 0 -12" fill="#4CAF6A"/></g>`}).join('');
  const root=$('#scenes');
@@ -246,7 +252,7 @@ function setup(data){
     // ығысуды есептеу: масштабтан кейін экраннан шықпау
     let nx0=ox+(x0-ox)*f, nx1=ox+(x1-ox)*f, ny0=oy, ny1=oy+(y1-y0)*f; let dx=0,dy=0;
     if(nx0<12) dx=12-nx0; if(nx1+dx>628) dx=628-nx1; if(ny1>292) dy=292-ny1; if(ny0+dy<10) dy=10-ny0;
-    if(D.vert){ const fv=Math.min(1.6,324/w,200/h); const tx=180-(x0+x1)/2*fv, ty=(D.hook?150:80)-y0*fv;
+    if(D.vert){ const fv=Math.min(1.6,324/w,200/h); const tx=180-(x0+x1)/2*fv, ty=(D.cover?215:D.hook?150:80)-y0*fv;
       div.style.transformOrigin='0 0'; div.style.transform=`translate(${tx}px,${ty}px) scale(${fv})`; }
     else { div.style.transformOrigin=`${ox}px ${oy}px`; div.style.transform=`translate(${dx}px,${dy}px) scale(${f})`; } }
     div.style.display='none'; }

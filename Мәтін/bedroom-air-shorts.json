@@ -1,9 +1,92 @@
-{"name":"bedroom-air-shorts","clips":[
-{"day":1,"s":[20,25],"hook":"Your bedroom can hit *2,000* by morning","end":"▶ Full video on my channel"},
-{"day":2,"s":[26,30],"hook":"Why do you wake up *tired*?","end":"▶ Full video on my channel"},
-{"day":3,"s":[38,43],"hook":"An open window *won't* make you sick","end":"▶ Full video on my channel"},
-{"day":4,"s":[17,19],"hook":"You can't *see* it. You can't *smell* it.","end":"▶ Full video on my channel"},
-{"day":5,"s":[10,16],"hook":"Watch a *closed* bedroom overnight","end":"▶ Full video on my channel"},
-{"day":6,"s":[66,69],"hook":"What happens when you *open the window*?","end":"▶ Full video on my channel"},
-{"day":7,"s":[45,49],"hook":"Plants *won't* save you","end":"▶ The answer is in the full video"}
-]}
+{
+ "name": "bedroom-air-shorts",
+ "clips": [
+  {
+   "day": 1,
+   "s": [
+    20,
+    25
+   ],
+   "hook": "Your bedroom can hit *2,000* by morning",
+   "end": "▶ Full video on my channel",
+   "cs": 25,
+   "cf": 0.75,
+   "cl": "CO₂ while you sleep"
+  },
+  {
+   "day": 2,
+   "s": [
+    26,
+    30
+   ],
+   "hook": "Why do you wake up *tired*?",
+   "end": "▶ Full video on my channel",
+   "cs": 26,
+   "cf": 0.7,
+   "cl": "is it the air?",
+   "ct": "Why do you wake up *tired?*"
+  },
+  {
+   "day": 3,
+   "s": [
+    38,
+    43
+   ],
+   "hook": "An open window *won't* make you sick",
+   "end": "▶ Full video on my channel",
+   "cs": 38,
+   "cf": 0.8,
+   "cl": "MYTH vs FACT"
+  },
+  {
+   "day": 4,
+   "s": [
+    17,
+    19
+   ],
+   "hook": "You can't *see* it. You can't *smell* it.",
+   "end": "▶ Full video on my channel",
+   "cs": 19,
+   "cf": 0.8,
+   "cl": "the invisible problem"
+  },
+  {
+   "day": 5,
+   "s": [
+    10,
+    16
+   ],
+   "hook": "Watch a *closed* bedroom overnight",
+   "end": "▶ Full video on my channel",
+   "cs": 16,
+   "cf": 0.75,
+   "cl": "11 PM → 7 AM",
+   "ct": "Your bedroom *overnight*"
+  },
+  {
+   "day": 6,
+   "s": [
+    66,
+    69
+   ],
+   "hook": "What happens when you *open the window*?",
+   "end": "▶ Full video on my channel",
+   "cs": 69,
+   "cf": 0.8,
+   "cl": "🇩🇰 real study",
+   "ct": "Sleep with the window *open?*"
+  },
+  {
+   "day": 7,
+   "s": [
+    45,
+    49
+   ],
+   "hook": "Plants *won't* save you",
+   "end": "▶ The answer is in the full video",
+   "cs": 47,
+   "cf": 0.85,
+   "cl": "plants · purifiers · AC"
+  }
+ ]
+}
