@@ -32,12 +32,16 @@ html,body{margin:0;width:640px;height:360px;overflow:hidden;background:#1d1d2b}
  text-shadow:0 0 1px #000,1.5px 1.5px 0 #1d1d2b,-1.5px 1.5px 0 #1d1d2b,1.5px -1.5px 0 #1d1d2b,-1.5px -1.5px 0 #1d1d2b,0 3px 0 #1d1d2b}
 #sub span{display:inline-block;white-space:pre}
 #sub .e{color:#FFD84A;font-style:italic;font-weight:900}
+#hook{position:absolute;left:16px;right:16px;top:58px;text-align:center;font:900 italic 27px/1.08 MS;color:#fff;display:none;letter-spacing:-.4px;
+ text-shadow:2px 2px 0 #1d1d2b,-2px 2px 0 #1d1d2b,2px -2px 0 #1d1d2b,-2px -2px 0 #1d1d2b,0 4px 0 #1d1d2b;transform-origin:50% 0}
+#hook b{color:#FFD84A}
+#endc{position:absolute;left:50%;top:380px;transform:translateX(-50%);display:none;white-space:nowrap;background:#E5322D;color:#fff;font:900 italic 17px MS;padding:9px 16px;border:3px solid #1d1d2b;border-radius:999px;box-shadow:4px 4px 0 #1d1d2b}
 #prog{position:absolute;right:14px;top:12px;width:90px;height:6px;border:1.6px solid #fff;border-radius:4px;overflow:hidden;opacity:.85}
 #progf{height:100%;width:0;background:#E5322D}
 .scene{position:absolute;inset:0}
 </style></head><body><div id="stage">
 <div id="world">
-<svg id="sv" width="640" height="360" viewBox="0 0 640 360" stroke="#1d1d2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<svg id="sv" width="640" height="360" viewBox="0 0 640 360" style="overflow:visible" stroke="#1d1d2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
 <defs>
  <linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DDBD"/><stop offset="1" stop-color="#EBC9A0"/></linearGradient>
  <linearGradient id="lw" x1="0" x2="1"><stop offset="0" stop-color="#D9AE80"/><stop offset="1" stop-color="#E8C397"/></linearGradient>
@@ -56,6 +60,14 @@ html,body{margin:0;width:640px;height:360px;overflow:hidden;background:#1d1d2b}
  <pattern id="stripe" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#6FA8DC" stroke="none"/><path d="M0 0 V8" stroke="#fff" stroke-width="2.4"/></pattern>
  <filter id="blur4"><feGaussianBlur stdDeviation="4"/></filter>
 </defs>
+<g id="ext">
+ <path d="M-425 -400 H1065 V-115 L470 46 H170 L-425 -115Z" fill="#E9D3B6"/>
+ <path d="M-425 -115 L170 46 V236 L-425 670Z" fill="#DDB487"/>
+ <path d="M1065 -115 L470 46 V236 L1065 670Z" fill="#D6A97A"/>
+ <path d="M-425 670 L170 236 H470 L1065 670 V900 H-425Z" fill="#8E5C36"/>
+ <g stroke="#6B4226" stroke-width="1" opacity=".55" fill="none"><path d="M120 360 L40 470 M200 360 L160 470 M280 360 L270 470 M360 360 L390 470 M440 360 L510 470 M520 360 L630 470 M-40 400 H700 M-120 450 H780"/></g>
+ <path d="M-425 -115 L0 0 M1065 -115 L640 0 M-425 670 L0 360 M1065 670 L640 360" fill="none" stroke-width="2.2"/>
+</g>
 <path d="M0 0 H640 L470 46 H170Z" fill="url(#ceil)"/>
 <path d="M0 0 L170 46 V236 L0 360Z" fill="url(#lw)"/>
 <path d="M640 0 L470 46 V236 L640 360Z" fill="url(#rw)"/>
@@ -135,7 +147,7 @@ html,body{margin:0;width:640px;height:360px;overflow:hidden;background:#1d1d2b}
 <div id="vig"></div>
 <div id="dim"></div>
 <div id="scenes"></div>
-<div id="sub"></div>
+<div id="sub"></div><div id="hook"></div><div id="endc"></div>
 <div id="prog"><div id="progf"></div></div>
 </div>
 <script src="custom.js"></script>
@@ -213,6 +225,10 @@ function camOf(s){let c=CAM[s.cam]||CAM.wide; if(s.cam==='face'&&s.st.pose==='ti
 
 function setup(data){
  D=data;
+ if(D.vert){document.documentElement.style.width=document.body.style.width='360px';document.documentElement.style.height=document.body.style.height='640px';
+  $('#prog').style.display='none'; const sb=$('#sub'); sb.style.left='18px'; sb.style.right='18px'; sb.style.bottom='150px'; sb.style.fontSize='20px';
+  if(D.hook){const h=$('#hook'); h.style.display='block'; h.innerHTML=D.hook.replace(/\*([^*]+)\*/g,'<b>$1</b>');}
+  if(D.endText){$('#endc').textContent=D.endText;} }
  for(let i=0;i<9;i++){const p=document.createElementNS('http://www.w3.org/2000/svg','g');}
  $('#plants').innerHTML=Array.from({length:16},(_,i)=>{const x=150+(i%8)*48+(i>7?24:0), y=262+Math.floor(i/8)*40;return `<g transform="translate(${x} ${y}) scale(${.8+0.2*((i*7)%3)})"><path d="M-9 0 H9 L7 12 H-7Z" fill="#E07B4F"/><path d="M0 0 V-12 C-8 -12 -10 -19 -9 -23 C-2 -23 0 -18 0 -12 C7 -14 10 -20 9 -24 C2 -24 0 -18 0 -12" fill="#4CAF6A"/></g>`}).join('');
  const root=$('#scenes');
@@ -230,7 +246,9 @@ function setup(data){
     // ығысуды есептеу: масштабтан кейін экраннан шықпау
     let nx0=ox+(x0-ox)*f, nx1=ox+(x1-ox)*f, ny0=oy, ny1=oy+(y1-y0)*f; let dx=0,dy=0;
     if(nx0<12) dx=12-nx0; if(nx1+dx>628) dx=628-nx1; if(ny1>292) dy=292-ny1; if(ny0+dy<10) dy=10-ny0;
-    div.style.transformOrigin=`${ox}px ${oy}px`; div.style.transform=`translate(${dx}px,${dy}px) scale(${f})`; }
+    if(D.vert){ const fv=Math.min(1.6,324/w,200/h); const tx=180-(x0+x1)/2*fv, ty=(D.hook?150:80)-y0*fv;
+      div.style.transformOrigin='0 0'; div.style.transform=`translate(${tx}px,${ty}px) scale(${fv})`; }
+    else { div.style.transformOrigin=`${ox}px ${oy}px`; div.style.transform=`translate(${dx}px,${dy}px) scale(${f})`; } }
     div.style.display='none'; }
   s.els=els.map(([sel,key,rot,kind])=>({el:div.querySelector(sel),t:wtime(s,key),rot:rot||0,kind:kind||'pop'}));
   s.__t=s.els.map(o=>o.t);
@@ -252,8 +270,12 @@ function draw(t){
  let cx=c0[0]+(c1[0]-c0[0])*k, cy=c0[1]+(c1[1]-c0[1])*k, z=c0[2]+(c1[2]-c0[2])*k;
  z*=1+0.035*sp; cx+=Math.sin(t*0.13)*2; cy+=Math.cos(t*0.11)*1.5;
  if(t<0.35){const sh=Math.sin(t*90)*(0.35-t)*10; cx+=sh/z;}
- const half=[320/z,180/z]; cx=clamp(cx,half[0],640-half[0]); cy=clamp(cy,half[1],360-half[1]);
- $('#world').style.transform=`scale(${z}) translate(${-(cx-320/z)}px,${-(cy-180/z)}px)`;
+ if(D.vert){ const Wv=300/z, sc=360/Wv, Hv=640/sc; cy+= (D.hook?-28:0)/sc*0; cx=clamp(cx,-425+Wv/2,1065-Wv/2); cy=clamp(cy,-115+Hv/2,670-Hv/2);
+   $('#world').style.transform=`scale(${sc}) translate(${-(cx-Wv/2)}px,${-(cy-Hv/2)}px)`; }
+ else { const half=[320/z,180/z]; cx=clamp(cx,half[0],640-half[0]); cy=clamp(cy,half[1],360-half[1]);
+ $('#world').style.transform=`scale(${z}) translate(${-(cx-320/z)}px,${-(cy-180/z)}px)`; }
+ if(D.vert){ const h=$('#hook'), lt=t-(D.clip0||0); const k2=eob(clamp(lt/0.35)); h.style.transform=`scale(${lt<0.35?0.6+0.4*k2:1})`; h.style.opacity=clamp(lt/0.15);
+   const e=$('#endc'), le=(D.clip1||1e9)-t; e.style.display=D.endText&&le<2.6?'block':'none'; e.style.transform=`translateX(-50%) scale(${1+0.05*Math.sin(t*7)})`; }
  // dim / blur
  const dimNow=st.dim?1:0, dimPrev=cur&&D.scenes[cur-1].st.dim?1:0; const dm=dimPrev+(dimNow-dimPrev)*clamp(ts/0.5);
  $('#dim').style.opacity=dm; $('#world').style.filter=dm>0.01?`blur(${dm*2.5}px)`:'none';
