@@ -212,6 +212,93 @@ def sfx(dur, events, seed=3):
     return out
 
 
+def room_events(data):
+    """Бөлме күйінен дыбыстар (room.html анимация уақыттарымен сәйкес)."""
+    ev = []; prev = {}
+    for sc in data["scenes"]:
+        st = sc.get("st", {}); t0, t1 = sc["t0"], sc["t1"]; d = t1 - t0
+        if st.get("dim"):
+            prev = prev; continue
+        w = st.get("win", "closed")
+        if w == "opening": ev += [(t0 + 0.5, "creak", 1.0), (t0 + 0.55, "latch", 0), (t0 + 1.0, "wind", d - 1.0, 0.32)]
+        elif w == "closing": ev += [(t0 + 0.5, "creak", 1.0), (t0 + 1.5, "latch", 0), (t0, "wind", 1.5, 0.25)]
+        elif w == "open": ev.append((t0, "wind", d, 0.3))
+        elif w == "crack": ev.append((t0, "wind", d, 0.1))
+        if st.get("fan"): ev.append((t0, "hum", d, 0.08))
+        if st.get("door") == "closing": ev.append((t0 + 1.05, "thud", 0))
+        if st.get("lamp") == "off" and prev.get("lamp") != "off" and not st.get("morning"): ev.append((t0 + 0.4, "click", 0))
+        if st.get("alarm"): ev.append((t0, "alarm", 2.6))
+        if st.get("beep"): ev += [(t0 + k, "beep", 0) for k in range(4) if k < d]
+        if not st.get("morning") and st.get("pose") in ("sleep", "toss", "none", "stand"):
+            k = 0.3
+            while k < d: ev.append((t0 + k, "tick", 0)); k += 1.0
+        if st.get("pose") == "sleep" and sc.get("cam") in ("face", "bed", "wide"):
+            k = 0.8
+            while k < d - 1: ev.append((t0 + k, "breath", 0)); k += 4.2
+        if st.get("pose") == "toss":
+            k = 0.4
+            while k < d: ev.append((t0 + k, "rustle", 0)); k += 1.4
+        prev = st
+    return ev
+
+
+def room_sfx(dur, events, seed=11):
+    rng = np.random.default_rng(seed); n = int((dur + 1) * SR); out = np.zeros(n)
+    def put(t, x):
+        i = int(t * SR); e = min(n, i + len(x))
+        if 0 <= i < n: out[i:e] += x[:e - i]
+    def lp(x, k): return np.convolve(x, np.ones(k) / k, "same")
+    for e in events:
+        t, kind = e[0], e[1]
+        if kind == "tick":
+            ln = int(0.03 * SR); tt = np.arange(ln) / SR
+            put(t, np.sin(2 * np.pi * 3200 * tt) * np.exp(-tt * 300) * 0.07)
+        elif kind == "beep":
+            ln = int(0.12 * SR); tt = np.arange(ln) / SR
+            put(t, np.sign(np.sin(2 * np.pi * 2300 * tt)) * 0.05 * (tt < 0.11))
+        elif kind == "alarm":
+            L = e[2]; k = 0.0
+            while k < L:
+                for q in range(3):
+                    ln = int(0.07 * SR); tt = np.arange(ln) / SR
+                    put(t + k + q * 0.11, np.sign(np.sin(2 * np.pi * 1900 * tt)) * 0.09)
+                k += 0.6
+        elif kind == "creak":
+            L = e[2]; ln = int(L * SR); tt = np.arange(ln) / SR
+            f = 180 + 120 * np.sin(np.pi * tt / L) + 30 * np.sin(2 * np.pi * 7 * tt)
+            saw = 2 * ((np.cumsum(f) / SR) % 1) - 1
+            env = np.sin(np.pi * tt / L) ** 1.5
+            put(t, lp(saw, 6) * env * 0.12)
+        elif kind == "latch":
+            ln = int(0.08 * SR); tt = np.arange(ln) / SR
+            put(t, (rng.standard_normal(ln) * 0.5 + np.sin(2 * np.pi * 1400 * tt)) * np.exp(-tt * 90) * 0.25)
+        elif kind == "thud":
+            ln = int(0.5 * SR); tt = np.arange(ln) / SR
+            put(t, (np.sin(2 * np.pi * (60 + 40 * np.exp(-tt * 20)) * tt) * 0.6 + lp(rng.standard_normal(ln), 8) * 0.3) * np.exp(-tt * 12) * 0.6)
+        elif kind == "click":
+            ln = int(0.04 * SR); tt = np.arange(ln) / SR
+            put(t, rng.standard_normal(ln) * np.exp(-tt * 200) * 0.2)
+        elif kind == "breath":
+            ln = int(2.6 * SR); tt = np.arange(ln) / SR
+            nz = lp(lp(rng.standard_normal(ln), 20), 20)
+            env = np.where(tt < 1.1, np.sin(np.pi * tt / 1.1), np.where(tt > 1.3, np.sin(np.pi * (tt - 1.3) / 1.3), 0)) ** 2
+            put(t, nz * env * 0.18)
+        elif kind == "rustle":
+            ln = int(0.7 * SR); tt = np.arange(ln) / SR
+            nz = rng.standard_normal(ln); nz = nz - lp(nz, 6)
+            put(t, nz * np.sin(np.pi * tt / 0.7) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * tt)) * 0.08)
+        elif kind in ("wind", "hum"):
+            L, vol = max(0.1, e[2]), e[3]; ln = int(L * SR); tt = np.arange(ln) / SR
+            if kind == "wind":
+                nz = lp(lp(rng.standard_normal(ln), 30), 10); nz /= (np.abs(nz).max() + 1e-9)
+                mod = 0.6 + 0.4 * np.sin(2 * np.pi * 0.23 * tt + rng.uniform(0, 6)) * np.sin(2 * np.pi * 0.07 * tt + 1)
+            else:
+                nz = np.sin(2 * np.pi * 110 * tt) * 0.5 + lp(rng.standard_normal(ln), 12) * 3; nz /= (np.abs(nz).max() + 1e-9); mod = 1
+            fade = np.minimum(1, np.minimum(tt / 0.6, (L - tt) / 0.6))
+            put(t, nz * mod * fade * vol)
+    return out
+
+
 def write_wav(path, a):
     a = np.clip(a, -1, 1)
     with wave.open(path, "wb") as w:
@@ -264,6 +351,7 @@ def render(plan, max_mb):
         mix = os.path.join(wd, "fx.wav")
         bed = np.zeros(int((data["dur"] + 1) * SR))
         if P.get("sfx"): bed += sfx(data["dur"], ev) * P.get("sfx_volume", 0.5)
+        if P.get("room_sfx"): bed += room_sfx(data["dur"], room_events(data))
         mus = os.path.join(wd, "music.wav")
         if P.get("music") == "auto": write_wav(mus, music(data["dur"] + 1))
         write_wav(mix, bed)
