@@ -8,8 +8,8 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
  if(mode==='times'){ const T=await p.evaluate(()=>D.scenes.map(s=>({t0:s.t0,els:s.els.map(o=>o.t),kinds:s.els.map(o=>o.kind)}))); fs.writeFileSync(out,JSON.stringify(T)); }
  else if(mode==='frames'){ const ts=arg.split(',').map(Number); let i=0;
    for(const t of ts){ await p.evaluate(t=>window.draw(t),t); await p.screenshot({path:path.join(out,`f${String(i++).padStart(2,'0')}.jpg`),type:'jpeg',quality:92}); } }
- else { const n=Math.ceil(data.dur*data.fps);
-   for(let i=0;i<n;i++){ await p.evaluate(t=>window.draw(t),i/data.fps); const buf=await p.screenshot({type:'jpeg',quality:93});
+ else { const n=Math.ceil(data.dur*data.fps); const [a0,a1]=(arg||'').includes(':')?arg.split(':').map(Number):[0,n];
+   for(let i=a0;i<Math.min(n,a1);i++){ await p.evaluate(t=>window.draw(t),i/data.fps); const buf=await p.screenshot({type:'jpeg',quality:93});
      if(!process.stdout.write(buf)) await new Promise(r=>process.stdout.once('drain',r));
      if(i%150===0) process.stderr.write(`кадр ${i}/${n}\n`); } }
  await b.close();

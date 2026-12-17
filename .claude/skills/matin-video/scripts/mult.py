@@ -271,13 +271,22 @@ def render(plan, max_mb):
               f"[v][1:a][md]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.95[o]")
         ins = ["-i", P["audio"], "-i", mix] + (["-i", mus if P.get("music") == "auto" else P["music"]] if P.get("music") else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono"])
         subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc, "-map", "[o]", audio], check=True)
-    pr = node(os.path.join(wd, "data.json"), "video", "", "", stdout=subprocess.PIPE)
-    ff = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
-                         "-i", audio, "-filter_complex", "[1:a]apad[a]", "-map", "0:v", "-map", "[a]",
-                         "-c:v", "libx264", "-preset", "medium", "-b:v", f"{br}k", "-maxrate", f"{br}k", "-bufsize", f"{2 * br}k",
-                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out],
-                        stdin=pr.stdout)
-    pr.wait()
+    # бірнеше процесспен параллель рендер (бөліктер), сосын біріктіру
+    n = int(np.ceil(data["dur"] * FPS)); J = max(1, min(4, (os.cpu_count() or 2) - 1))
+    step = int(np.ceil(n / J)); parts, procs = [], []
+    for j in range(J):
+        pf = os.path.join(wd, f"part{j}.mp4"); parts.append(pf)
+        pr = node(os.path.join(wd, "data.json"), "video", f"{j * step}:{(j + 1) * step}", "", stdout=subprocess.PIPE)
+        ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
+                               "-c:v", "libx264", "-preset", "medium", "-b:v", f"{br}k", "-maxrate", f"{br}k", "-bufsize", f"{2 * br}k",
+                               "-pix_fmt", "yuv420p", pf], stdin=pr.stdout)
+        pr.stdout.close(); procs += [pr, ff]
+    for p_ in procs: p_.wait()
+    lst = os.path.join(wd, "parts.txt")
+    open(lst, "w").write("".join(f"file '{os.path.abspath(p_)}'\n" for p_ in parts))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", audio,
+                    "-filter_complex", "[1:a]apad[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
     print(out, os.path.getsize(out) // 1024 // 1024, "MB")
 
 
