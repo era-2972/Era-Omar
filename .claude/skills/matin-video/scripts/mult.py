@@ -24,7 +24,7 @@ def norm(s):
     return re.sub(r"[^0-9a-zа-яёәғқңөұүһі]", "", s.lower())
 
 
-def transcribe(audio, wd):
+def transcribe(audio, wd, lang="kk"):
     f = os.path.join(wd, "whisper_words.json")
     if os.path.exists(f):
         return json.load(open(f, encoding="utf-8"))
@@ -32,7 +32,7 @@ def transcribe(audio, wd):
     w16 = os.path.join(wd, "a16.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", audio, "-ar", "16000", "-ac", "1", w16], check=True)
     wv = wave.open(w16); a = np.frombuffer(wv.readframes(wv.getnframes()), np.int16).astype(np.float32) / 32768
-    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a, language="kk", word_timestamps=True)
+    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a, language=lang, word_timestamps=True)
     W = [[x.word.strip(), x.start, x.end] for s in segs for x in s.words]
     json.dump(W, open(f, "w"), ensure_ascii=False)
     return W
@@ -40,7 +40,7 @@ def transcribe(audio, wd):
 
 def prep(plan):
     P, wd = load(plan)
-    W = transcribe(P.get("audio_orig", P["audio"]), wd)
+    W = transcribe(P.get("audio_orig", P["audio"]), wd, P.get("lang", "kk"))
     # whisper таңбалары + уақыты
     hc, ht = [], []
     for w, s, e in W:
@@ -91,7 +91,8 @@ def prep(plan):
     scenes = []
     for si, sc in enumerate(P["scenes"]):
         ws = [w for w in words if w["s"] == si]
-        scenes.append({"card": sc["card"], "label": sc["label"], "pose": sc.get("pose", "talk"),
+        scenes.append({"card": sc.get("card", "custom"), "label": sc["label"], "pose": sc.get("pose", "talk"),
+                       **({"els": sc["els"]} if "els" in sc else {}),
                        "t0": max(0.0, ws[0]["t"] - 0.25) if si else 0.0,
                        "words": [{"w": w["w"], "e": w["e"], "p": w.get("p", ""), "t": round(w["t"], 3)} for w in ws]})
     for si, sc in enumerate(scenes):
@@ -101,6 +102,117 @@ def prep(plan):
     for sc in scenes:
         print(f"{sc['t0']:6.2f}  " + " ".join(f"{w['w']}@{w['t']:.1f}" for w in sc["words"][:6]) + " …")
     return data, wd
+
+
+def voice(plan):
+    """Piper кез келген модельмен (мысалы en_US-ryan-high): сахналарды бөлек оқып, үзіліспен біріктіреді."""
+    import io, warnings; warnings.filterwarnings("ignore")
+    P, wd = load(plan)
+    vc = P["voice"]; model = vc.get("model", "en_US-ryan-high")
+    pd = os.path.expanduser("~/.cache/matin-piper"); os.makedirs(pd, exist_ok=True)
+    mp = os.path.join(pd, model + ".onnx")
+    if not os.path.exists(mp):
+        lang, rest = model.split("-", 1); name, q = rest.rsplit("-", 1)
+        base = f"https://huggingface.co/rhasspy/piper-voices/resolve/main/{lang.split('_')[0]}/{lang}/{name}/{q}/{model}"
+        for ext in (".onnx", ".onnx.json"):
+            subprocess.run(["curl", "-sSL", "-o", mp.replace(".onnx", "") + ext, base + ext], check=True)
+    from piper import PiperVoice, SynthesisConfig
+    v = PiperVoice.load(mp); sr = v.config.sample_rate
+    out = [np.zeros(int(sr * 0.15), np.int16)]
+    for sc in P["scenes"]:
+        b = io.BytesIO()
+        with wave.open(b, "wb") as w:
+            v.synthesize_wav(sc["text"].replace("*", ""), w, syn_config=SynthesisConfig(length_scale=1 / vc.get("speed", 1.0)))
+        b.seek(0)
+        with wave.open(b) as r:
+            out.append(np.frombuffer(r.readframes(r.getnframes()), np.int16))
+        out.append(np.zeros(int(sr * vc.get("gap", 0.45)), np.int16))
+    a = np.concatenate(out)
+    dst = P["audio"]; os.makedirs(os.path.dirname(dst), exist_ok=True)
+    with wave.open(dst, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(a.tobytes())
+    for f in ("whisper_words.json",):
+        if os.path.exists(os.path.join(wd, f)): os.remove(os.path.join(wd, f))
+    print(dst, round(len(a) / sr, 1), "сек")
+
+
+SR = 44100
+
+
+def _env(n, a, r):
+    e = np.ones(n); a = max(1, int(a * SR)); r = max(1, int(r * SR))
+    e[:a] = np.linspace(0, 1, a); e[-r:] *= np.exp(-np.linspace(0, 6, r)); return e
+
+
+def music(dur, seed=7):
+    """Авторлық құқықсыз фон музыка — осы жерде синтезделеді (лоу-фай, 88 BPM)."""
+    rng = np.random.default_rng(seed); n = int(dur * SR); out = np.zeros(n)
+    bpm = 88; beat = 60 / bpm; bar = beat * 4
+    prog = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 60], [55, 59, 62, 65]]  # Am7 Fmaj7 C G7
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    t_bar = np.arange(int(bar * SR)) / SR
+    k = 0; t0 = 0.0
+    while t0 < dur:
+        ch = prog[k % 4]; i0 = int(t0 * SR); seg = np.zeros(len(t_bar))
+        for m in ch:
+            f = hz(m); seg += (np.sin(2 * np.pi * f * t_bar) + 0.3 * np.sin(4 * np.pi * f * t_bar + 0.5)) * 0.06
+        seg *= _env(len(t_bar), 0.4, 0.6)
+        bass = np.sin(2 * np.pi * hz(ch[0] - 24) * t_bar) * 0.16 * _env(len(t_bar), 0.01, 1.5)
+        seg += bass
+        # пианино арпеджио
+        for j in range(8):
+            ts = int(j * beat / 2 * SR); m = ch[[0, 2, 1, 3, 2, 0, 3, 1][j]] + 12
+            ln = int(beat * SR); tt = np.arange(ln) / SR
+            note = np.sin(2 * np.pi * hz(m) * tt) * np.exp(-tt * 5) * 0.05
+            e = min(len(seg), ts + ln); seg[ts:e] += note[:e - ts]
+        # барабан
+        for j in range(4):
+            ts = int(j * beat * SR); ln = int(0.25 * SR); tt = np.arange(ln) / SR
+            if j in (0, 2):
+                kick = np.sin(2 * np.pi * (50 + 70 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 14) * 0.28
+                e = min(len(seg), ts + ln); seg[ts:e] += kick[:e - ts]
+            else:
+                sn = rng.standard_normal(ln) * np.exp(-tt * 22) * 0.06
+                e = min(len(seg), ts + ln); seg[ts:e] += sn[:e - ts]
+            for hh in (0, 0.5):
+                h0 = ts + int(hh * beat * SR); hl = int(0.05 * SR)
+                hat = np.diff(rng.standard_normal(hl + 1)) * np.exp(-np.arange(hl) / SR * 80) * 0.02
+                e = min(len(seg), h0 + hl); seg[h0:e] += hat[:e - h0]
+        e = min(n, i0 + len(seg)); out[i0:e] += seg[:e - i0]
+        t0 += bar; k += 1
+    out = np.convolve(out, np.ones(3) / 3, "same")
+    fade = int(2 * SR); out[-fade:] *= np.linspace(1, 0, fade); out[:int(0.5 * SR)] *= np.linspace(0, 1, int(0.5 * SR))
+    return out / (np.abs(out).max() + 1e-9) * 0.5
+
+
+def sfx(dur, events, seed=3):
+    """Дыбыс эффектілері (синтез): hit — басында, whoosh — сахна ауысқанда, pop — элемент шыққанда."""
+    rng = np.random.default_rng(seed); n = int((dur + 1) * SR); out = np.zeros(n)
+    def put(t, x):
+        i = int(t * SR); e = min(n, i + len(x))
+        if 0 <= i < n: out[i:e] += x[:e - i]
+    for t, kind in events:
+        if kind == "pop":
+            ln = int(0.09 * SR); tt = np.arange(ln) / SR; f = 900 + rng.uniform(-150, 250)
+            put(t, np.sin(2 * np.pi * (f * tt - 2500 * tt ** 2)) * np.exp(-tt * 45) * 0.22)
+        elif kind == "whoosh":
+            ln = int(0.35 * SR); tt = np.arange(ln) / SR; nz = rng.standard_normal(ln)
+            nz = np.convolve(nz, np.ones(14) / 14, "same"); env = np.sin(np.pi * tt / tt[-1]) ** 2
+            put(t - 0.2, nz * env * 0.35)
+        elif kind == "hit":
+            ln = int(0.8 * SR); tt = np.arange(ln) / SR
+            boom = np.sin(2 * np.pi * (40 + 90 * np.exp(-tt * 12)) * tt) * np.exp(-tt * 5) * 0.8
+            put(t, boom + rng.standard_normal(ln) * np.exp(-tt * 18) * 0.25)
+        elif kind == "ding":
+            ln = int(0.6 * SR); tt = np.arange(ln) / SR
+            put(t, (np.sin(2 * np.pi * 1320 * tt) + 0.5 * np.sin(2 * np.pi * 1980 * tt)) * np.exp(-tt * 7) * 0.18)
+    return out
+
+
+def write_wav(path, a):
+    a = np.clip(a, -1, 1)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 32767).astype(np.int16).tobytes())
 
 
 def node(*args, stdout=None):
@@ -135,9 +247,32 @@ def render(plan, max_mb):
     while os.path.exists(f"Дайын/{P['name']}_v{v}.mp4"): v += 1
     out = f"Дайын/{P['name']}_v{v}.mp4"
     br = int(min(12000, max_mb * 8 * 1024 * 0.92 / data["dur"] - 192))
+    audio = P["audio"]
+    if P.get("music") or P.get("sfx"):
+        tf = os.path.join(wd, "times.json")
+        node(os.path.join(wd, "data.json"), "times", "", tf).wait()
+        T = json.load(open(tf))
+        ev = [(0.0, "hit")]
+        for si, sc in enumerate(T):
+            if si: ev.append((sc["t0"], "whoosh"))
+            for k, et in enumerate(sc["els"]):
+                ev.append((et, "ding" if sc["kinds"][k] in ("stamp", "btn") else "pop"))
+        mix = os.path.join(wd, "fx.wav")
+        bed = np.zeros(int((data["dur"] + 1) * SR))
+        if P.get("sfx"): bed += sfx(data["dur"], ev) * P.get("sfx_volume", 0.5)
+        mus = os.path.join(wd, "music.wav")
+        if P.get("music") == "auto": write_wav(mus, music(data["dur"] + 1))
+        write_wav(mix, bed)
+        audio = os.path.join(wd, "mix.wav")
+        mv = P.get("music_volume", 0.16)
+        fc = (f"[0:a]aresample=44100,aformat=channel_layouts=mono,asplit=2[v][sc];"
+              f"[2:a]volume={mv}[m];[m][sc]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[md];"
+              f"[v][1:a][md]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.95[o]")
+        ins = ["-i", P["audio"], "-i", mix] + (["-i", mus if P.get("music") == "auto" else P["music"]] if P.get("music") else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono"])
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc, "-map", "[o]", audio], check=True)
     pr = node(os.path.join(wd, "data.json"), "video", "", "", stdout=subprocess.PIPE)
     ff = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
-                         "-i", P["audio"], "-filter_complex", "[1:a]apad[a]", "-map", "0:v", "-map", "[a]",
+                         "-i", audio, "-filter_complex", "[1:a]apad[a]", "-map", "0:v", "-map", "[a]",
                          "-c:v", "libx264", "-preset", "medium", "-b:v", f"{br}k", "-maxrate", f"{br}k", "-bufsize", f"{2 * br}k",
                          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out],
                         stdin=pr.stdout)
@@ -148,4 +283,4 @@ def render(plan, max_mb):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("plan"); ap.add_argument("--max-mb", type=float, default=90)
     a = ap.parse_args()
-    {"prep": lambda: prep(a.plan), "raskadrovka": lambda: raskadrovka(a.plan), "render": lambda: render(a.plan, a.max_mb)}[a.cmd]()
+    {"voice": lambda: voice(a.plan), "prep": lambda: prep(a.plan), "raskadrovka": lambda: raskadrovka(a.plan), "render": lambda: render(a.plan, a.max_mb)}[a.cmd]()

@@ -81,6 +81,7 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:var(--bg)
  </g>
 </svg>
 </div>
+<script src="custom.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -210,14 +211,19 @@ function setup(data){
   const div=document.createElement('div'); div.className='scene'; div.style.display='none';
   const lab=`<div class="lab">// ${s.label}</div>`;
   const hl='<div class="hl">'+s.words.map((w,j)=>`<span data-j="${j}">${w.e?`<b class="e">${w.w}</b>`:w.w}${w.p||''}${j<s.words.length-1?' ':''}</span>`).join('')+'</div>';
-  const [html,els]=card(s.card,i);
+  const [html,els,ups]=s.els?window.CUSTOM(s.els,i):card(s.card,i);
+  s.ups=ups||[];
   div.innerHTML=lab+hl+'<div class="cards" style="position:absolute;inset:0">'+html+'</div>'; root.appendChild(div);
-  div.style.display='';const hb=div.querySelector('.hl').getBoundingClientRect().bottom;div.style.display='none';
+  div.style.display='';const hlE=div.querySelector('.hl');let hb=hlE.getBoundingClientRect().bottom;
+  for(let fs=20;hb>(s.els?206:9999)&&fs>=15;fs--){hlE.style.fontSize=fs+'px';hb=hlE.getBoundingClientRect().bottom;}
+  div.style.display='none';
   const sh=Math.max(-60,hb+18-196);div.querySelector('.cards').style.transform=`translateY(${sh}px)`;
   s.div=div; s.spans=[...div.querySelectorAll('.hl span')];
   s.els=els.map(([sel,key,rot,kind])=>({el:div.querySelector(sel),t:wtime(s,key),rot:rot||0,kind:kind||'pop'}));
-  dots.appendChild(document.createElement('i'));
+  s.__t=s.els.map(o=>o.t);
+  if(D.scenes.length<=12) dots.appendChild(document.createElement('i'));
  });
+ if(D.scenes.length>12){dots.innerHTML='<b id="prog" style="display:block;width:70px;height:8px;border:2px solid #1d1d2b;border-radius:5px;overflow:hidden"><i id="progf" style="display:block;height:100%;width:0;background:#E5322D;border:0;border-radius:0"></i></b>';}
  window.READY=true;
 }
 
@@ -268,7 +274,7 @@ function draw(t){
  // shake on hook start
  const sh=t<0.3?Math.sin(t*90)*(0.3-t)*10:0;
  $('#stage').style.transform=`translate(${sh}px,${sh*0.4}px)`;
- [...$('#dots').children].forEach((d,i)=>d.className=i<cur?'on':i===cur?'cur':'');
+ if($('#progf')) $('#progf').style.width=clamp(t/D.dur)*100+'%'; else [...$('#dots').children].forEach((d,i)=>d.className=i<cur?'on':i===cur?'cur':'');
  D.scenes.forEach((s,i)=>{
   if(i!==cur){s.div.style.display='none';return}
   s.div.style.display='';
@@ -289,12 +295,14 @@ function draw(t){
    if(o.kind==='fade'){o.el.style.opacity=eo(p);o.el.style.transform='none';
      s.div.querySelectorAll('#c_p1,#c_p2').forEach(q=>q.style.strokeDashoffset=-t*30);return}
    if(o.kind==='slide'){o.el.style.opacity=eo(p);o.el.style.transform=`translate(${(1-eo(p))*-110}px,${(1-eo(p))*-40}px) rotate(${o.rot*eo(p)}deg)`;return}
+   if(o.kind==='stamp'){const q=clamp((t-o.t)/0.25);o.el.style.opacity=clamp(q*3);o.el.style.transform=`scale(${2.2-1.2*eo(q)}) rotate(${o.rot-12*(1-q)}deg)`;return}
    if(o.kind==='q') extra=` rotate(${Math.sin(t*6)*8}deg)`;
    if(o.kind==='btn'){ const pu=1+0.05*Math.sin(t*7); sc*=pu; }
    if(o.kind==='tap'){ const c=((t-o.t)%1.0); const press=c<0.15?c/0.15:c<0.3?1-(c-0.15)/0.15:0;
      o.el.style.opacity=eo(p); o.el.style.transform=`translate(${-press*6}px,${-press*10+ (1-eo(p))*40}px) scale(${1-press*0.08})`; return}
    o.el.style.opacity=clamp(p*3); o.el.style.transform=`scale(${sc}) rotate(${o.rot}deg)${extra}`;
   });
+  if(s.ups) s.ups.forEach(f=>f(t,s,s.div));
   // scene-specific state
   if(s.card==='starfork'){
    const ts=wtime(s,'star'), tf=wtime(s,'fork');
