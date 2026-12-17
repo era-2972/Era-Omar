@@ -207,6 +207,7 @@ function wtime(s,key){
 
 function setup(data){
  D=data; const root=$('#scenes'); const dots=$('#dots');
+ if(D.character==='guy') $('#cat').innerHTML=window.GUY_SVG;
  D.scenes.forEach((s,i)=>{
   const div=document.createElement('div'); div.className='scene'; div.style.display='none';
   const lab=`<div class="lab">// ${s.label}</div>`;

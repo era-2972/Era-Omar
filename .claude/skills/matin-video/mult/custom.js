@@ -240,3 +240,50 @@ window.CUSTOM=function(spec, si){
  return [parts.join(''), els, ups];
 };
 })();
+
+// ---------- 2D ведущий-адам (character: "guy") — мысықпен бірдей id-лер, drawCat сол күйі жұмыс істейді
+window.GUY_SVG=`
+ <g id="catall">
+ <g id="armL" style="display:none">
+  <path d="M62 660 L74 578" fill="none" stroke-width="24"/><path d="M62 660 L74 578" fill="none" stroke-width="16" stroke="#2F5DA8"/>
+  <g id="pawL" transform="translate(74 552)"><rect x="-18" y="-16" width="36" height="34" rx="13" fill="#F2C29B"/>
+   <path d="M-11 -14 L-13 -34 M-1 -16 L-1 -38 M9 -14 L11 -33" fill="none" stroke-width="10"/><path d="M-11 -14 L-13 -34 M-1 -16 L-1 -38 M9 -14 L11 -33" fill="none" stroke-width="4.5" stroke="#F2C29B"/>
+   <path d="M18 2 L28 -8" fill="none" stroke-width="10"/><path d="M18 2 L28 -8" fill="none" stroke-width="4.5" stroke="#F2C29B"/></g>
+ </g>
+ <path d="M70 660 C76 604 122 584 190 584 C258 584 304 604 310 660Z" fill="#2F5DA8"/>
+ <path d="M150 586 C160 612 220 612 230 586 C214 596 166 596 150 586Z" fill="#244A88"/>
+ <path d="M174 600 L170 640 M206 600 L210 640" fill="none" stroke="#fff" stroke-width="4"/>
+ <circle cx="170" cy="642" r="4" fill="#fff" stroke-width="2.5"/><circle cx="210" cy="642" r="4" fill="#fff" stroke-width="2.5"/>
+ <path d="M172 548 L172 592 Q190 602 208 592 L208 548Z" fill="#E3AE86"/>
+ <g id="head">
+  <g id="earL"></g><g id="earR"></g>
+  <ellipse cx="117" cy="494" rx="13" ry="18" fill="#F2C29B"/><ellipse cx="263" cy="494" rx="13" ry="18" fill="#F2C29B"/>
+  <path d="M117 486 Q111 494 117 502 M263 486 Q269 494 263 502" fill="none" stroke-width="3"/>
+  <path d="M118 470 C116 528 146 572 190 572 C234 572 264 528 262 470 C262 420 232 396 190 396 C148 396 118 420 118 470Z" fill="#F2C29B"/>
+  <path d="M112 478 C100 412 146 372 196 374 C246 376 282 410 268 480 C262 456 252 440 236 432 C214 452 172 452 150 436 C134 446 120 458 112 478Z" fill="#4A2E1C"/>
+  <path d="M146 400 C150 362 206 344 250 368 C262 376 268 390 264 404 C250 388 228 382 206 388 C188 380 164 384 146 400Z" fill="#4A2E1C"/>
+  <path d="M170 384 C190 368 222 366 244 378 M160 396 C178 386 196 384 210 390" fill="none" stroke="#6B4429" stroke-width="3"/>
+  <path d="M150 436 C170 420 196 410 236 432" fill="none" stroke="#6B4429" stroke-width="3"/>
+  <path d="M146 454 Q160 446 174 452 M206 452 Q220 446 234 454" fill="none" stroke="#4A2E1C" stroke-width="6"/>
+  <g id="eyes">
+   <g id="eyeL"><ellipse cx="160" cy="480" rx="12" ry="14" fill="#fff"/><g class="pup"><circle cx="161" cy="482" r="7" fill="#4A2E1C" stroke="none"/><circle cx="161" cy="482" r="3.6" fill="#1d1d2b" stroke="none"/><circle cx="164" cy="478" r="2.4" fill="#fff" stroke="none"/></g></g>
+   <g id="eyeR"><ellipse cx="220" cy="480" rx="12" ry="14" fill="#fff"/><g class="pup"><circle cx="221" cy="482" r="7" fill="#4A2E1C" stroke="none"/><circle cx="221" cy="482" r="3.6" fill="#1d1d2b" stroke="none"/><circle cx="224" cy="478" r="2.4" fill="#fff" stroke="none"/></g></g>
+  </g>
+  <path id="lidL" d="M148 480 Q160 486 172 480" fill="none" stroke-width="4" style="display:none"/>
+  <path id="lidR" d="M208 480 Q220 486 232 480" fill="none" stroke-width="4" style="display:none"/>
+  <ellipse cx="142" cy="512" rx="10" ry="6" fill="#F0907E" stroke="none" opacity=".45"/><ellipse cx="238" cy="512" rx="10" ry="6" fill="#F0907E" stroke="none" opacity=".45"/>
+  <path d="M190 488 Q184 504 192 508" fill="none" stroke="#C98A63" stroke-width="3.5"/>
+  <path id="mouth" d="M172 520 Q190 548 208 520Z" fill="#8E2430" stroke-width="4"/>
+  <path id="tongue" d="" fill="#E86A78" stroke="none"/>
+ </g>
+ <g id="armR">
+  <path id="armRline" d="M300 660 L294 595" fill="none" stroke-width="24"/><path id="armRfill" d="M300 660 L294 595" fill="none" stroke-width="16" stroke="#2F5DA8"/>
+  <g id="pawR" transform="translate(292 572)">
+   <g id="pThumb"><rect x="-18" y="-14" width="36" height="32" rx="12" fill="#F2C29B"/><rect x="-6" y="-42" width="13" height="30" rx="6.5" fill="#F2C29B"/><path d="M-18 -2 H14 M-18 7 H14" fill="none" stroke-width="2"/></g>
+   <g id="pOpen"><rect x="-18" y="-16" width="36" height="34" rx="13" fill="#F2C29B"/>
+    <path d="M-12 -14 L-14 -36 M-2 -16 L-2 -40 M8 -14 L10 -36" fill="none" stroke-width="10"/><path d="M-12 -14 L-14 -36 M-2 -16 L-2 -40 M8 -14 L10 -36" fill="none" stroke-width="4.5" stroke="#F2C29B"/>
+    <path d="M-18 2 L-28 -8" fill="none" stroke-width="10"/><path d="M-18 2 L-28 -8" fill="none" stroke-width="4.5" stroke="#F2C29B"/></g>
+   <g id="pPoint"><rect x="-17" y="-12" width="34" height="30" rx="12" fill="#F2C29B"/><rect x="-12" y="-46" width="12" height="38" rx="6" fill="#F2C29B"/><path d="M-17 0 H12 M-17 8 H12" fill="none" stroke-width="2"/></g>
+  </g>
+ </g>
+ </g>`;
