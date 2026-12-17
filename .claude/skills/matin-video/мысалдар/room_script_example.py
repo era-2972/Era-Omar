@@ -5,6 +5,7 @@ S = []
 def sc(text, cam="wide", els=None, pause=0.0, **st):
     S.append({"text": text, "cam": cam, "st": st, "els": els or [], "pause": pause})
 
+
 RED, GRN, BLU = "#E5322D", "#2FA866", "#3E8EDE"
 def P(txt, x, y, at, bg="#F7C948", fg="#1d1d2b", **k): return dict(k="pill", txt=txt, x=x, y=y, at=at, bg=bg, fg=fg, **k)
 def S_(txt, x, y, at, ic=None, **k):
@@ -175,6 +176,7 @@ sc("*Subscribe for more* simple tricks that actually work. And send this to some
 # ---------- EXTRA SCENES (вставки)
 def find(prefix): return next(i for i, s in enumerate(S) if s["text"].startswith(prefix))
 def ins_after(prefix, text, cam="wide", els=None, pause=0.0, **st):
+    cam = st.pop("cam", cam)
     i = find(prefix); S.insert(i + 1, {"text": text, "cam": cam, "st": st, "els": els or [], "pause": pause})
 ins_after("So let's run a little experiment.", "Quick question before we start. Do you sleep with your window closed? Drop a *yes* or a *no* in the comments.", "wide",
    [P("YES or NO?", 250, 90, "yes", bg="#F7C948", size=24, rot=-4), S_("comment below 👇", 250, 160, "comments", size=14)], dim=True, pose="stand", win="open", door="open")
@@ -182,8 +184,8 @@ ins_after("And the smaller the room,", "Your body is smart. As carbon dioxide ri
    [P("sleep gets lighter", 30, 40, "lighter", bg=RED, fg="#fff", rot=-3)], pose="toss", lamp="off", haze=(.55, .65), clock="1:30", ppm=(1050, 1150))
 ins_after("Myth number four.", "Myth number five. I'll just open the window *in the morning*. Nice try. By then, you've already breathed stale air all night long.", "window",
    [P("MYTH #5", 30, 30, "five", bg=RED, fg="#fff", size=16), P("too late ⏰", 30, 80, "stale", bg="#fff", rot=4)], pose="window", win="opening", morning=True, haze=(.9, .6), clock="7:15", ppm=(2400, 1800), pause=0.6)
-ins_after("Myth number five.", "And what about central air? Most home AC systems just *recirculate* the same indoor air. They cool it down, but they don't bring much fresh air in.", "wide",
-   [P("AC = same air ↻", 230, 90, "recirculate", bg=BLU, fg="#fff", size=18, rot=-3), S_("cools ✓", 230, 150, "cool", size=14), S_("fresh air ✗", 340, 150, "fresh", size=14)], dim=True)
+ins_after("Myth number five.", "And what about central air? Most home AC systems just *recirculate* the same indoor air. They cool it down, but they don't bring much fresh air in.", "ac",
+   [P("AC = same air ↻", 20, 30, "recirculate", bg=BLU, fg="#fff", size=18, rot=-3), S_("cools ✓", 20, 90, "cool", size=14), S_("fresh air ✗", 20, 140, "fresh", size=14)], pose="sleep", ac=True, acLoop=True, lamp="off", haze=(.7, .7), clock="2:10", ppm=(1700, 1750))
 ins_after("The only thing that really works", "Sure, screens and bedtime habits matter too. But fresh air is the easiest win, because it takes *zero willpower*.", "wide",
    [P("zero willpower 💪", 30, 30, "zero", bg=GRN, fg="#fff", rot=-3)], pose="none", win="open", haze=(0, 0))
 ins_after("Put it next to your bed", "Let me know in the comments what your monitor shows. I bet you'll be *surprised*.", "wide",

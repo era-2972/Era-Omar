@@ -225,6 +225,7 @@ def room_events(data):
         elif w == "open": ev.append((t0, "wind", d, 0.3))
         elif w == "crack": ev.append((t0, "wind", d, 0.1))
         if st.get("fan"): ev.append((t0, "hum", d, 0.08))
+        if st.get("ac"): ev.append((t0, "hum", d, 0.06))
         if st.get("door") == "closing": ev.append((t0 + 1.05, "thud", 0))
         if st.get("lamp") == "off" and prev.get("lamp") != "off" and not st.get("morning"): ev.append((t0 + 0.4, "click", 0))
         if st.get("alarm"): ev.append((t0, "alarm", 2.6))

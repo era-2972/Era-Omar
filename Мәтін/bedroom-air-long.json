@@ -1781,16 +1781,28 @@
   },
   {
    "text": "And what about central air? Most home AC systems just *recirculate* the same indoor air. They cool it down, but they don't bring much fresh air in.",
-   "cam": "wide",
+   "cam": "ac",
    "st": {
-    "dim": true
+    "pose": "sleep",
+    "ac": true,
+    "acLoop": true,
+    "lamp": "off",
+    "haze": [
+     0.7,
+     0.7
+    ],
+    "clock": "2:10",
+    "ppm": [
+     1700,
+     1750
+    ]
    },
    "els": [
     {
      "k": "pill",
      "txt": "AC = same air ↻",
-     "x": 230,
-     "y": 90,
+     "x": 20,
+     "y": 30,
      "at": "recirculate",
      "bg": "#3E8EDE",
      "fg": "#fff",
@@ -1800,16 +1812,16 @@
     {
      "k": "stk",
      "txt": "cools ✓",
-     "x": 230,
-     "y": 150,
+     "x": 20,
+     "y": 90,
      "at": "cool",
      "size": 14
     },
     {
      "k": "stk",
      "txt": "fresh air ✗",
-     "x": 340,
-     "y": 150,
+     "x": 20,
+     "y": 140,
      "at": "fresh",
      "size": 14
     }
