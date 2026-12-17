@@ -84,3 +84,8 @@ Jake is an animated example. The facts come from real research:
 - Plants and most air purifiers don't remove CO₂.
 The fix: air out before bed, leave the window cracked, turn the heat down, use a warmer blanket.
 #sleep #health #science
+
+**Хэштеги над названием (в конце описания):** #sleep #health #science
+
+**Теги (поле «Теги»), скопировать одной строкой:**
+sleep, sleep tips, how to sleep better, why am i always tired, wake up tired, bedroom air quality, CO2 in bedroom, carbon dioxide, sleep with window open, sleeping with window closed, fresh air, ventilation, indoor air quality, sleep science, better sleep, CO2 monitor, sleep hygiene, sleep myths
