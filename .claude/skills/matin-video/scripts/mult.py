@@ -91,14 +91,16 @@ def prep(plan):
     scenes = []
     for si, sc in enumerate(P["scenes"]):
         ws = [w for w in words if w["s"] == si]
-        scenes.append({"card": sc.get("card", "custom"), "label": sc["label"], "pose": sc.get("pose", "talk"),
+        scenes.append({**{k: v for k, v in sc.items() if k not in ("text", "card", "label", "pose", "els")},
+                       "card": sc.get("card", "custom"), "label": sc.get("label", ""), "pose": sc.get("pose", "talk"),
                        **({"els": sc["els"]} if "els" in sc else {}),
                        "t0": max(0.0, ws[0]["t"] - 0.25) if si else 0.0,
                        "words": [{"w": w["w"], "e": w["e"], "p": w.get("p", ""), "t": round(w["t"], 3)} for w in ws]})
     for si, sc in enumerate(scenes):
         sc["t1"] = scenes[si + 1]["t0"] if si + 1 < len(scenes) else dur + 1
     data = {"fps": FPS, "dur": round(dur, 3), "env": [round(float(x), 3) for x in env], "scenes": scenes,
-            "character": P.get("character", "mysyk"), "nocat": bool(P.get("nocat"))}
+            "character": P.get("character", "mysyk"), "nocat": bool(P.get("nocat")),
+            **({"page": "room.html", "vw": 640, "vh": 360} if P.get("orient") == "h" else {})}
     json.dump(data, open(os.path.join(wd, "data.json"), "w"), ensure_ascii=False)
     for sc in scenes:
         print(f"{sc['t0']:6.2f}  " + " ".join(f"{w['w']}@{w['t']:.1f}" for w in sc["words"][:6]) + " …")
@@ -127,7 +129,7 @@ def voice(plan):
         b.seek(0)
         with wave.open(b) as r:
             out.append(np.frombuffer(r.readframes(r.getnframes()), np.int16))
-        out.append(np.zeros(int(sr * vc.get("gap", 0.45)), np.int16))
+        out.append(np.zeros(int(sr * (vc.get("gap", 0.45) + sc.get("pause", 0))), np.int16))
     a = np.concatenate(out)
     dst = P["audio"]; os.makedirs(os.path.dirname(dst), exist_ok=True)
     with wave.open(dst, "wb") as w:
@@ -235,7 +237,8 @@ def raskadrovka(plan):
     out = f"Раскадровка/{P['name']}_раскадровка.jpg"
     n = len(ts); cols = 3 if n <= 9 else 4
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(fd, "f%02d.jpg"),
-                    "-vf", f"scale=360:640,pad=376:656:8:8:color=0x2b2b2b,tile={cols}x{(n + cols - 1) // cols}:color=0x2b2b2b",
+                    "-vf", (f"scale=480:270,pad=496:286:8:8:color=0x2b2b2b,tile=4x{(n + 3) // 4}:color=0x2b2b2b" if P.get("orient") == "h" else
+                            f"scale=360:640,pad=376:656:8:8:color=0x2b2b2b,tile={cols}x{(n + cols - 1) // cols}:color=0x2b2b2b"),
                     "-frames:v", "1", "-q:v", "3", out], check=True)
     print(out)
 

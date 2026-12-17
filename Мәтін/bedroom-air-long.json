@@ -1,0 +1,2742 @@
+{
+ "name": "bedroom-air-long",
+ "style": "mult",
+ "orient": "h",
+ "lang": "en",
+ "audio": ".matin/bedroom-air-long/voice.wav",
+ "audio_orig": ".matin/bedroom-air-long/voice.wav",
+ "voice": {
+  "engine": "piper",
+  "model": "en_US-ryan-high",
+  "speed": 0.9,
+  "gap": 0.6
+ },
+ "music": "auto",
+ "music_volume": 0.14,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "room_sfx": true,
+ "scenes": [
+  {
+   "text": "Your bedroom is *poisoning you* every single night. And you have no idea it's happening.",
+   "cam": "monitor",
+   "st": {
+    "pose": "sleep",
+    "haze": [
+     0.9,
+     1
+    ],
+    "clock": "3:12",
+    "ppm": [
+     1900,
+     2400
+    ],
+    "beep": true
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "☠ TOXIC AIR?",
+     "x": 30,
+     "y": 40,
+     "at": "poisoning",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 18,
+     "rot": -5
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "This is Jake. Jake sleeps eight hours a night. He goes to bed on time, and he never drinks coffee after lunch.",
+   "cam": "wide",
+   "st": {
+    "pose": "sleep",
+    "haze": [
+     0.4,
+     0.4
+    ],
+    "clock": "11:40",
+    "ppm": [
+     900,
+     900
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "JAKE",
+     "x": 300,
+     "y": 150,
+     "at": "jake",
+     "bg": "#fff",
+     "fg": "#1d1d2b",
+     "size": 16,
+     "rot": -3
+    },
+    {
+     "k": "stk",
+     "txt": "8 hrs sleep",
+     "x": 470,
+     "y": 60,
+     "at": "eight",
+     "ic": "bed"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "And yet, every single morning, Jake wakes up *wrecked*.",
+   "cam": "face",
+   "st": {
+    "pose": "tired",
+    "haze": [
+     0.9,
+     0.9
+    ],
+    "morning": true,
+    "clock": "7:00",
+    "ppm": [
+     2300,
+     2300
+    ],
+    "alarm": true
+   },
+   "els": [],
+   "pause": 0.0
+  },
+  {
+   "text": "Groggy. Heavy head. Zero energy. He's tired before the day even starts.",
+   "cam": "bed",
+   "st": {
+    "pose": "tired",
+    "haze": [
+     0.9,
+     0.9
+    ],
+    "morning": true,
+    "clock": "7:02",
+    "ppm": [
+     2300,
+     2300
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "😵 groggy",
+     "x": 40,
+     "y": 50,
+     "at": "groggy",
+     "bg": "#fff",
+     "fg": "#1d1d2b"
+    },
+    {
+     "k": "pill",
+     "txt": "heavy head",
+     "x": 40,
+     "y": 100,
+     "at": "heavy",
+     "bg": "#fff",
+     "fg": "#1d1d2b",
+     "rot": 4
+    },
+    {
+     "k": "pill",
+     "txt": "zero energy",
+     "x": 40,
+     "y": 150,
+     "at": "energy",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "rot": -3
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Jake blames his phone. His coffee. His stressful job.",
+   "cam": "wide",
+   "st": {
+    "dim": true,
+    "pose": "tired",
+    "morning": true
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "phone",
+     "x": 200,
+     "y": 110,
+     "at": "phone",
+     "size": 56
+    },
+    {
+     "k": "ic",
+     "ic": "coffee",
+     "x": 290,
+     "y": 110,
+     "at": "coffee",
+     "size": 56
+    },
+    {
+     "k": "ic",
+     "ic": "brief",
+     "x": 380,
+     "y": 110,
+     "at": "job",
+     "size": 56
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "But the real problem is something he can't even see. It's the *air in his bedroom*.",
+   "cam": "wide",
+   "st": {
+    "dim": true,
+    "pose": "tired",
+    "morning": true
+   },
+   "els": [
+    {
+     "k": "stamp",
+     "v": "x",
+     "x": 236,
+     "y": 100,
+     "at": "real",
+     "size": 34
+    },
+    {
+     "k": "stamp",
+     "v": "x",
+     "x": 326,
+     "y": 100,
+     "at": "real",
+     "size": 34
+    },
+    {
+     "k": "stamp",
+     "v": "x",
+     "x": 416,
+     "y": 100,
+     "at": "real",
+     "size": 34
+    },
+    {
+     "k": "pill",
+     "txt": "🫁 the AIR",
+     "x": 250,
+     "y": 200,
+     "at": "air",
+     "bg": "#3E8EDE",
+     "fg": "#fff",
+     "size": 20,
+     "rot": -3
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Stick around, because by the end of this video, you'll know exactly how to fix it, in about *one minute* a night.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "alarm",
+     "x": 210,
+     "y": 110,
+     "at": "minute",
+     "size": 64
+    },
+    {
+     "k": "pill",
+     "txt": "1 MINUTE FIX",
+     "x": 310,
+     "y": 125,
+     "at": "minute",
+     "bg": "#2FA866",
+     "fg": "#fff",
+     "size": 20,
+     "rot": -3
+    },
+    {
+     "k": "stk",
+     "txt": "$0",
+     "x": 330,
+     "y": 190,
+     "at": "night",
+     "size": 22,
+     "ic": "dollar"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "In this video, we'll follow Jake through one night, bust a few *myths*, and finish with a simple three step fix.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "list",
+     "x": 180,
+     "y": 60,
+     "w": 280,
+     "at": 0.05,
+     "title": "○○○ in this video",
+     "icons": true,
+     "rows": [
+      [
+       "one night with Jake",
+       "night",
+       "check"
+      ],
+      [
+       "myths busted",
+       "myths",
+       "check"
+      ],
+      [
+       "3-step fix",
+       "three",
+       "check"
+      ]
+     ]
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "So let's run a little experiment. Same bedroom. Same Jake. One single night.",
+   "cam": "wide",
+   "st": {
+    "pose": "stand",
+    "haze": [
+     0,
+     0
+    ],
+    "clock": "10:55",
+    "ppm": [
+     480,
+     480
+    ],
+    "win": "open",
+    "door": "open"
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "THE EXPERIMENT",
+     "x": 20,
+     "y": 20,
+     "at": "experiment",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 18,
+     "rot": -3
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Quick question before we start. Do you sleep with your window closed? Drop a *yes* or a *no* in the comments.",
+   "cam": "wide",
+   "st": {
+    "dim": true,
+    "pose": "stand",
+    "win": "open",
+    "door": "open"
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "YES or NO?",
+     "x": 250,
+     "y": 90,
+     "at": "yes",
+     "bg": "#F7C948",
+     "fg": "#1d1d2b",
+     "size": 24,
+     "rot": -4
+    },
+    {
+     "k": "stk",
+     "txt": "comment below 👇",
+     "x": 250,
+     "y": 160,
+     "at": "comments",
+     "size": 14
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "It's eleven p.m. Jake closes the window, because it's a little chilly outside.",
+   "cam": "window",
+   "st": {
+    "pose": "window",
+    "win": "closing",
+    "haze": [
+     0,
+     0
+    ],
+    "clock": "11:00",
+    "ppm": [
+     480,
+     480
+    ],
+    "door": "open"
+   },
+   "els": [],
+   "pause": 1.2
+  },
+  {
+   "text": "He shuts the bedroom door too. Nice and cozy, right?",
+   "cam": "door",
+   "st": {
+    "pose": "stand",
+    "door": "closing",
+    "haze": [
+     0,
+     0
+    ],
+    "clock": "11:01",
+    "ppm": [
+     480,
+     480
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "cozy?",
+     "x": 150,
+     "y": 60,
+     "at": "cozy",
+     "bg": "#fff",
+     "fg": "#1d1d2b",
+     "size": 18,
+     "rot": 5
+    }
+   ],
+   "pause": 0.8
+  },
+  {
+   "text": "He climbs into bed, turns off the lamp, and drifts off to sleep.",
+   "cam": "bed",
+   "st": {
+    "pose": "sleep",
+    "lamp": "off",
+    "haze": [
+     0,
+     0.05
+    ],
+    "clock": "11:05",
+    "ppm": [
+     480,
+     520
+    ]
+   },
+   "els": [],
+   "pause": 1.2
+  },
+  {
+   "text": "Now, every time Jake breathes out, he releases *carbon dioxide*. That's normal. That's just how breathing works.",
+   "cam": "face",
+   "st": {
+    "pose": "sleep",
+    "lamp": "off",
+    "haze": [
+     0.05,
+     0.1
+    ],
+    "clock": "11:30",
+    "ppm": [
+     520,
+     600
+    ]
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "lungs",
+     "x": 30,
+     "y": 40,
+     "at": "breathes",
+     "size": 60
+    },
+    {
+     "k": "ic",
+     "ic": "co2",
+     "x": 30,
+     "y": 120,
+     "at": "carbon",
+     "size": 60,
+     "bg": "#FFE1D6"
+    },
+    {
+     "k": "pill",
+     "txt": "totally normal ✓",
+     "x": 20,
+     "y": 200,
+     "at": "normal",
+     "bg": "#2FA866",
+     "fg": "#fff"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "One breath is no big deal. But you take around *seven thousand breaths* every single night.",
+   "cam": "wide",
+   "st": {
+    "dim": true,
+    "pose": "sleep",
+    "lamp": "off"
+   },
+   "els": [
+    {
+     "k": "count",
+     "from": 1,
+     "to": 7000,
+     "x": 200,
+     "y": 70,
+     "at": "seven",
+     "dur": 2.5,
+     "label": "breaths per night",
+     "suf": "+",
+     "w": 240
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "And each breath out has about *a hundred times* more carbon dioxide than the air you breathed in.",
+   "cam": "wide",
+   "st": {
+    "dim": true,
+    "pose": "sleep",
+    "lamp": "off"
+   },
+   "els": [
+    {
+     "k": "bars",
+     "x": 200,
+     "y": 50,
+     "w": 240,
+     "h": 110,
+     "at": "hundred",
+     "title": "○○○ CO₂ in each breath",
+     "items": [
+      [
+       "breathed in",
+       1,
+       "#3E8EDE",
+       "1×"
+      ],
+      [
+       "breathed out",
+       100,
+       "#E5322D",
+       "100×"
+      ]
+     ]
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "With the window and door shut, all that air has *nowhere to go*. It just builds up, hour after hour.",
+   "cam": "wide",
+   "st": {
+    "pose": "sleep",
+    "lamp": "off",
+    "haze": [
+     0.1,
+     0.45
+    ],
+    "clock": "12:30",
+    "ppm": [
+     650,
+     900
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "nowhere to go",
+     "x": 470,
+     "y": 40,
+     "at": "nowhere",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "rot": 5
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Here's the scary part. Carbon dioxide has *no smell* and no color. You can't see it, and you can't feel it coming.",
+   "cam": "wide",
+   "st": {
+    "dim": true,
+    "pose": "sleep",
+    "lamp": "off"
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "eye",
+     "x": 190,
+     "y": 100,
+     "at": "see",
+     "size": 60
+    },
+    {
+     "k": "ic",
+     "ic": "nose",
+     "x": 290,
+     "y": 100,
+     "at": "smell",
+     "size": 60
+    },
+    {
+     "k": "ic",
+     "ic": "co2",
+     "x": 390,
+     "y": 100,
+     "at": "color",
+     "size": 60,
+     "bg": "#eee"
+    },
+    {
+     "k": "pill",
+     "txt": "can't feel it coming",
+     "x": 230,
+     "y": 200,
+     "at": "feel",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 16
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "And the smaller the room, the faster it fills up. A tiny bedroom can turn *stale* in just a couple of hours.",
+   "cam": "wide",
+   "st": {
+    "pose": "sleep",
+    "lamp": "off",
+    "haze": [
+     0.45,
+     0.6
+    ],
+    "clock": "1:00",
+    "ppm": [
+     950,
+     1050
+    ]
+   },
+   "els": [
+    {
+     "k": "stk",
+     "txt": "2 hrs",
+     "x": 30,
+     "y": 40,
+     "at": "couple",
+     "ic": "alarm"
+    },
+    {
+     "k": "pill",
+     "txt": "STALE",
+     "x": 30,
+     "y": 100,
+     "at": "stale",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 18,
+     "rot": -5
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Your body is smart. As carbon dioxide rises, your brain notices, and your sleep can get *lighter*, almost like it's nudging you to wake up and get some fresh air.",
+   "cam": "face",
+   "st": {
+    "pose": "toss",
+    "lamp": "off",
+    "haze": [
+     0.55,
+     0.65
+    ],
+    "clock": "1:30",
+    "ppm": [
+     1050,
+     1150
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "sleep gets lighter",
+     "x": 30,
+     "y": 40,
+     "at": "lighter",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "rot": -3
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Let's put some numbers on it. Outside, fresh air has about *four hundred* parts per million of carbon dioxide.",
+   "cam": "wide",
+   "st": {
+    "dim": true,
+    "pose": "sleep",
+    "lamp": "off"
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "sun",
+     "x": 180,
+     "y": 100,
+     "at": "outside",
+     "size": 56
+    },
+    {
+     "k": "meter",
+     "from": 0,
+     "to": 420,
+     "x": 270,
+     "y": 90,
+     "at": "four",
+     "w": 170,
+     "title": "○○○ outdoor air",
+     "dur": 1.8
+    },
+    {
+     "k": "pill",
+     "txt": "fresh ✓",
+     "x": 300,
+     "y": 210,
+     "at": "fresh",
+     "bg": "#2FA866",
+     "fg": "#fff"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Scientists say once a room goes over *one thousand*, the air is getting stale.",
+   "cam": "wide",
+   "st": {
+    "dim": true,
+    "pose": "sleep",
+    "lamp": "off"
+   },
+   "els": [
+    {
+     "k": "meter",
+     "from": 420,
+     "to": 1000,
+     "x": 235,
+     "y": 80,
+     "at": "thousand",
+     "w": 170,
+     "dur": 2
+    },
+    {
+     "k": "pill",
+     "txt": "over 1,000 = stale",
+     "x": 230,
+     "y": 200,
+     "at": "stale",
+     "bg": "#F7C948",
+     "fg": "#1d1d2b",
+     "size": 15
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Now look at Jake's room. By one in the morning, it's already past one thousand.",
+   "cam": "monitor",
+   "st": {
+    "pose": "sleep",
+    "lamp": "off",
+    "haze": [
+     0.6,
+     0.65
+    ],
+    "clock": "1:00",
+    "ppm": [
+     1000,
+     1100
+    ],
+    "beep": true
+   },
+   "els": [],
+   "pause": 0.0
+  },
+  {
+   "text": "By three, it's pushing *fifteen hundred*. Jake starts to toss and turn.",
+   "cam": "bed",
+   "st": {
+    "pose": "toss",
+    "lamp": "off",
+    "haze": [
+     0.65,
+     0.8
+    ],
+    "clock": "3:00",
+    "ppm": [
+     1300,
+     1500
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "toss & turn",
+     "x": 40,
+     "y": 40,
+     "at": "toss",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "rot": -4
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "And by the time his alarm goes off, it's over *two thousand*. Sometimes way more.",
+   "cam": "monitor",
+   "st": {
+    "pose": "sleep",
+    "haze": [
+     0.85,
+     1
+    ],
+    "morning": true,
+    "clock": "7:00",
+    "ppm": [
+     1900,
+     2400
+    ],
+    "alarm": true
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "2,000+",
+     "x": 40,
+     "y": 40,
+     "at": "two",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 20,
+     "rot": -5
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "That's about *five times* more than the air outside. Sleep with a partner, or a dog on the bed, and it climbs even faster.",
+   "cam": "wide",
+   "st": {
+    "pose": "sleep",
+    "partner": true,
+    "dog": true,
+    "haze": [
+     0.95,
+     1
+    ],
+    "morning": true,
+    "clock": "7:01",
+    "ppm": [
+     2400,
+     2500
+    ]
+   },
+   "els": [
+    {
+     "k": "bars",
+     "x": 40,
+     "y": 30,
+     "w": 210,
+     "h": 110,
+     "at": "five",
+     "title": "○○○ CO₂ ppm",
+     "items": [
+      [
+       "outside",
+       420,
+       "#2FA866",
+       "420"
+      ],
+      [
+       "bedroom",
+       2100,
+       "#E5322D",
+       "2,100"
+      ]
+     ]
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "So what does that actually do to you? The short answer: your body *never fully rests*.",
+   "cam": "face",
+   "st": {
+    "pose": "tired",
+    "haze": [
+     0.9,
+     0.9
+    ],
+    "morning": true,
+    "clock": "7:05",
+    "ppm": [
+     2400,
+     2400
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "never fully rests",
+     "x": 30,
+     "y": 40,
+     "at": "rests",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 16,
+     "rot": -4
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Sleep comes in stages. Light sleep first, then *deep sleep*, where your brain and body actually recover.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "stages",
+     "mode": "good",
+     "x": 160,
+     "y": 70,
+     "w": 320,
+     "at": "stages",
+     "dur": 3.5
+    },
+    {
+     "k": "pill",
+     "txt": "🧠 recovery",
+     "x": 360,
+     "y": 190,
+     "at": "recover",
+     "bg": "#2FA866",
+     "fg": "#fff"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Stuffy air keeps pulling you back up into *light sleep*. You toss, you turn, you wake up for a second, and you don't even remember it.",
+   "cam": "wide",
+   "st": {
+    "dim": true,
+    "pose": "toss",
+    "lamp": "off"
+   },
+   "els": [
+    {
+     "k": "stages",
+     "mode": "bad",
+     "x": 160,
+     "y": 70,
+     "w": 320,
+     "at": "stuffy",
+     "dur": 4,
+     "title": "○○○ sleep tracker · stuffy room"
+    },
+    {
+     "k": "pill",
+     "txt": "toss & turn",
+     "x": 180,
+     "y": 190,
+     "at": "toss",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "rot": -4
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Researchers in Denmark actually tested this. When they *opened the windows* or turned on a fan, the air got fresher.",
+   "cam": "window",
+   "st": {
+    "pose": "sleep",
+    "lamp": "off",
+    "win": "open",
+    "haze": [
+     0.6,
+     0.1
+    ],
+    "clock": "2:00",
+    "ppm": [
+     1500,
+     800
+    ]
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "flask",
+     "x": 30,
+     "y": 40,
+     "at": "researchers",
+     "size": 50
+    },
+    {
+     "k": "pill",
+     "txt": "🇩🇰 study",
+     "x": 30,
+     "y": 120,
+     "at": "denmark",
+     "bg": "#fff",
+     "fg": "#1d1d2b"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "People slept *deeper*, woke up less, and even did better on concentration tests the next day.",
+   "cam": "wide",
+   "st": {
+    "dim": true,
+    "win": "open"
+   },
+   "els": [
+    {
+     "k": "list",
+     "x": 180,
+     "y": 60,
+     "w": 280,
+     "at": 0.05,
+     "title": "○○○ fresh air results",
+     "icons": true,
+     "rows": [
+      [
+       "deeper sleep",
+       "deeper",
+       "check"
+      ],
+      [
+       "fewer wake-ups",
+       "less",
+       "check"
+      ],
+      [
+       "better focus",
+       "concentration",
+       "check"
+      ]
+     ]
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Now, to be clear, this isn't like carbon monoxide. It won't hurt you *overnight*. But it quietly steals the quality of your sleep.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "stk",
+     "txt": "not carbon MONOXIDE",
+     "x": 200,
+     "y": 90,
+     "at": "monoxide",
+     "ic": "skull"
+    },
+    {
+     "k": "stamp",
+     "v": "x",
+     "x": 410,
+     "y": 80,
+     "at": "monoxide",
+     "size": 36
+    },
+    {
+     "k": "pill",
+     "txt": "steals sleep quality",
+     "x": 230,
+     "y": 170,
+     "at": "steals",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 16,
+     "rot": -3
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "High carbon dioxide is linked to *headaches*, poor focus, and that slow, sluggish feeling all day long.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "list",
+     "x": 180,
+     "y": 60,
+     "w": 280,
+     "at": 0.05,
+     "title": "○○○ high CO₂ linked to",
+     "icons": true,
+     "rows": [
+      [
+       "headaches",
+       "headaches",
+       "cross"
+      ],
+      [
+       "poor focus",
+       "focus",
+       "cross"
+      ],
+      [
+       "sluggish all day",
+       "sluggish",
+       "cross"
+      ]
+     ]
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "So that morning *headache*, the heavy head, the brain fog? It might not be Jake. It might be his room.",
+   "cam": "face",
+   "st": {
+    "pose": "tired",
+    "haze": [
+     0.9,
+     0.9
+    ],
+    "morning": true,
+    "clock": "7:10",
+    "ppm": [
+     2400,
+     2400
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "brain fog",
+     "x": 30,
+     "y": 40,
+     "at": "fog",
+     "bg": "#fff",
+     "fg": "#1d1d2b",
+     "rot": -4
+    },
+    {
+     "k": "pill",
+     "txt": "it's the ROOM",
+     "x": 30,
+     "y": 100,
+     "at": "room",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 18,
+     "rot": 4
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "How do you know if your bedroom is stale? Here are three signs.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "3 SIGNS",
+     "x": 260,
+     "y": 60,
+     "at": "signs",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 24,
+     "rot": -4
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Sign one. You wake up with a headache or a dry mouth, but it fades after you leave the room.",
+   "cam": "face",
+   "st": {
+    "pose": "tired",
+    "haze": [
+     0.9,
+     0.9
+    ],
+    "morning": true,
+    "clock": "7:12",
+    "ppm": [
+     2400,
+     2400
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "SIGN 1",
+     "x": 30,
+     "y": 30,
+     "at": "one",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 16
+    },
+    {
+     "k": "stk",
+     "txt": "headache",
+     "x": 30,
+     "y": 80,
+     "at": "headache",
+     "ic": "head"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Sign two. Your windows are foggy or wet on the inside in the morning.",
+   "cam": "window",
+   "st": {
+    "pose": "none",
+    "fog": true,
+    "haze": [
+     0.8,
+     0.8
+    ],
+    "morning": true,
+    "clock": "7:12",
+    "ppm": [
+     2400,
+     2400
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "SIGN 2",
+     "x": 30,
+     "y": 30,
+     "at": "two",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 16
+    },
+    {
+     "k": "pill",
+     "txt": "foggy glass",
+     "x": 30,
+     "y": 80,
+     "at": "foggy",
+     "bg": "#fff",
+     "fg": "#1d1d2b"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Sign three. You step out, come back in, and the room smells *stuffy*. That's your nose telling you something.",
+   "cam": "door",
+   "st": {
+    "pose": "stand",
+    "door": "open",
+    "haze": [
+     0.8,
+     0.8
+    ],
+    "morning": true,
+    "clock": "7:30",
+    "ppm": [
+     2400,
+     2400
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "SIGN 3",
+     "x": 150,
+     "y": 30,
+     "at": "three",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 16
+    },
+    {
+     "k": "pill",
+     "txt": "stuffy!",
+     "x": 150,
+     "y": 80,
+     "at": "stuffy",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "rot": 5
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Okay, but wait. Isn't an open window how you *catch a cold*?",
+   "cam": "window",
+   "st": {
+    "pose": "none",
+    "haze": [
+     0.3,
+     0.3
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "MYTH #1",
+     "x": 30,
+     "y": 30,
+     "at": "wait",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 16
+    },
+    {
+     "k": "ic",
+     "ic": "virus",
+     "x": 30,
+     "y": 80,
+     "at": "cold",
+     "size": 56,
+     "bg": "#E9F7E4"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Nope. Colds come from *viruses*, not from cool air. Fresh air won't make you sick.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "virus",
+     "x": 200,
+     "y": 100,
+     "at": "viruses",
+     "size": 60,
+     "bg": "#E9F7E4"
+    },
+    {
+     "k": "ic",
+     "ic": "wind",
+     "x": 310,
+     "y": 100,
+     "at": "cool",
+     "size": 60
+    },
+    {
+     "k": "stamp",
+     "v": "x",
+     "x": 340,
+     "y": 90,
+     "at": "won't",
+     "size": 34
+    },
+    {
+     "k": "pill",
+     "txt": "BUSTED",
+     "x": 260,
+     "y": 200,
+     "at": "nope",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 20,
+     "rot": 6
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "In fact, sleep experts say the best bedroom temperature is around *sixty to sixty seven* degrees.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "thermo",
+     "txt": "60–67°F",
+     "x": 220,
+     "y": 100,
+     "at": "sixty",
+     "size": 34
+    },
+    {
+     "k": "pill",
+     "txt": "best for sleep ✓",
+     "x": 250,
+     "y": 190,
+     "at": "degrees",
+     "bg": "#2FA866",
+     "fg": "#fff"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Here's why. At night, your body temperature *naturally drops*. That's the signal that tells your brain it's time to sleep.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "bars",
+     "x": 170,
+     "y": 40,
+     "w": 200,
+     "h": 110,
+     "at": "drops",
+     "title": "○○○ body temp",
+     "items": [
+      [
+       "evening",
+       98.6,
+       "#E5322D",
+       "98.6°"
+      ],
+      [
+       "night",
+       97.5,
+       "#3E8EDE",
+       "97.5°"
+      ]
+     ],
+     "max": 100
+    },
+    {
+     "k": "ic",
+     "ic": "moon",
+     "x": 400,
+     "y": 70,
+     "at": "sleep",
+     "size": 54
+    },
+    {
+     "k": "ic",
+     "ic": "brain",
+     "x": 400,
+     "y": 150,
+     "at": "brain",
+     "size": 50
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "A warm, stuffy room *fights* that signal. So you lie there, hot and restless, staring at the ceiling.",
+   "cam": "bed",
+   "st": {
+    "pose": "toss",
+    "heat": true,
+    "lamp": "off",
+    "haze": [
+     0.6,
+     0.8
+    ],
+    "clock": "1:40",
+    "ppm": [
+     1300,
+     1400
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "🔥 hot & restless",
+     "x": 40,
+     "y": 40,
+     "at": "restless",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "rot": 4
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "A cooler room actually helps your body *fall asleep faster* and stay asleep longer.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "snow",
+     "x": 190,
+     "y": 100,
+     "at": "cooler",
+     "size": 56
+    },
+    {
+     "k": "ic",
+     "ic": "zzz",
+     "x": 290,
+     "y": 100,
+     "at": "faster",
+     "size": 56
+    },
+    {
+     "k": "ic",
+     "ic": "bolt",
+     "x": 390,
+     "y": 100,
+     "at": "longer",
+     "size": 56
+    },
+    {
+     "k": "pill",
+     "txt": "fall asleep faster",
+     "x": 230,
+     "y": 200,
+     "at": "faster",
+     "bg": "#2FA866",
+     "fg": "#fff",
+     "size": 16
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "And this gets even worse in *winter*. Windows stay shut for months, and the heat makes the air feel heavier and drier.",
+   "cam": "wide",
+   "st": {
+    "pose": "toss",
+    "heat": true,
+    "lamp": "off",
+    "haze": [
+     0.8,
+     0.9
+    ],
+    "clock": "2:30",
+    "ppm": [
+     1800,
+     2000
+    ]
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "snow",
+     "x": 30,
+     "y": 30,
+     "at": "winter",
+     "size": 50
+    },
+    {
+     "k": "pill",
+     "txt": "shut for months",
+     "x": 30,
+     "y": 100,
+     "at": "months",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "rot": -3
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Myth number two. What about leaving the bedroom door open? It helps a little. But on its own, it's *usually not enough*.",
+   "cam": "wide",
+   "st": {
+    "pose": "sleep",
+    "door": "open",
+    "lamp": "off",
+    "haze": [
+     0.8,
+     0.65
+    ],
+    "clock": "3:00",
+    "ppm": [
+     1800,
+     1600
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "MYTH #2",
+     "x": 30,
+     "y": 30,
+     "at": "myth",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 16
+    },
+    {
+     "k": "pill",
+     "txt": "helps a little",
+     "x": 30,
+     "y": 80,
+     "at": "little",
+     "bg": "#fff",
+     "fg": "#1d1d2b"
+    },
+    {
+     "k": "pill",
+     "txt": "not enough",
+     "x": 30,
+     "y": 130,
+     "at": "enough",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "rot": 5
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Myth number three. Plants! Sorry, but you'd need *hundreds of plants* to make a real difference.",
+   "cam": "wide",
+   "st": {
+    "pose": "sleep",
+    "plants": true,
+    "lamp": "off",
+    "haze": [
+     0.8,
+     0.78
+    ],
+    "clock": "3:00",
+    "ppm": [
+     1800,
+     1780
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "MYTH #3",
+     "x": 30,
+     "y": 30,
+     "at": "myth",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 16
+    },
+    {
+     "k": "pill",
+     "txt": "× hundreds?!",
+     "x": 30,
+     "y": 80,
+     "at": "hundreds",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "rot": 6
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Myth number four. An air purifier. It catches dust and pollen, but most of them *don't remove* carbon dioxide at all.",
+   "cam": "wide",
+   "st": {
+    "pose": "sleep",
+    "purifier": true,
+    "lamp": "off",
+    "haze": [
+     0.8,
+     0.8
+    ],
+    "clock": "3:00",
+    "ppm": [
+     1800,
+     1800
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "MYTH #4",
+     "x": 30,
+     "y": 30,
+     "at": "myth",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 16
+    },
+    {
+     "k": "stk",
+     "txt": "dust ✓",
+     "x": 30,
+     "y": 80,
+     "at": "dust"
+    },
+    {
+     "k": "stk",
+     "txt": "pollen ✓",
+     "x": 30,
+     "y": 125,
+     "at": "pollen"
+    },
+    {
+     "k": "stk",
+     "txt": "CO₂",
+     "x": 30,
+     "y": 170,
+     "at": "remove",
+     "ic": "co2"
+    },
+    {
+     "k": "stamp",
+     "v": "x",
+     "x": 100,
+     "y": 162,
+     "at": "remove",
+     "size": 30
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Myth number five. I'll just open the window *in the morning*. Nice try. By then, you've already breathed stale air all night long.",
+   "cam": "window",
+   "st": {
+    "pose": "window",
+    "win": "opening",
+    "morning": true,
+    "haze": [
+     0.9,
+     0.6
+    ],
+    "clock": "7:15",
+    "ppm": [
+     2400,
+     1800
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "MYTH #5",
+     "x": 30,
+     "y": 30,
+     "at": "five",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 16
+    },
+    {
+     "k": "pill",
+     "txt": "too late ⏰",
+     "x": 30,
+     "y": 80,
+     "at": "stale",
+     "bg": "#fff",
+     "fg": "#1d1d2b",
+     "rot": 4
+    }
+   ],
+   "pause": 0.6
+  },
+  {
+   "text": "And what about central air? Most home AC systems just *recirculate* the same indoor air. They cool it down, but they don't bring much fresh air in.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "AC = same air ↻",
+     "x": 230,
+     "y": 90,
+     "at": "recirculate",
+     "bg": "#3E8EDE",
+     "fg": "#fff",
+     "size": 18,
+     "rot": -3
+    },
+    {
+     "k": "stk",
+     "txt": "cools ✓",
+     "x": 230,
+     "y": 150,
+     "at": "cool",
+     "size": 14
+    },
+    {
+     "k": "stk",
+     "txt": "fresh air ✗",
+     "x": 340,
+     "y": 150,
+     "at": "fresh",
+     "size": 14
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "The only thing that really works is simple. *Fresh air* coming in, stale air going out.",
+   "cam": "window",
+   "st": {
+    "pose": "none",
+    "win": "open",
+    "haze": [
+     0.7,
+     0
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "fresh air IN",
+     "x": 30,
+     "y": 30,
+     "at": "coming",
+     "bg": "#3E8EDE",
+     "fg": "#fff",
+     "rot": -4
+    },
+    {
+     "k": "pill",
+     "txt": "stale air OUT",
+     "x": 30,
+     "y": 80,
+     "at": "going",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "rot": 4
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Sure, screens and bedtime habits matter too. But fresh air is the easiest win, because it takes *zero willpower*.",
+   "cam": "wide",
+   "st": {
+    "pose": "none",
+    "win": "open",
+    "haze": [
+     0,
+     0
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "zero willpower 💪",
+     "x": 30,
+     "y": 30,
+     "at": "zero",
+     "bg": "#2FA866",
+     "fg": "#fff",
+     "rot": -3
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "So here's the easy fix. Just three steps. *Save this video* so you don't forget.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "save",
+     "x": 180,
+     "y": 70,
+     "at": "save",
+     "size": 70,
+     "bg": "#E9F7E4"
+    },
+    {
+     "k": "list",
+     "x": 290,
+     "y": 60,
+     "w": 200,
+     "at": 0.05,
+     "title": "○○○ 3 steps",
+     "icons": false,
+     "rows": [
+      [
+       "air out",
+       "three"
+      ],
+      [
+       "crack it",
+       "three"
+      ],
+      [
+       "cool + blanket",
+       "three"
+      ]
+     ]
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Step one. About ten minutes before bed, open the window *all the way*. Let the whole room air out.",
+   "cam": "window",
+   "st": {
+    "pose": "window",
+    "win": "opening",
+    "haze": [
+     0.7,
+     0
+    ],
+    "clock": "10:50",
+    "ppm": [
+     1200,
+     500
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "STEP 1",
+     "x": 30,
+     "y": 30,
+     "at": "step",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 20,
+     "rot": -5
+    },
+    {
+     "k": "clock",
+     "time": "10 min",
+     "h": 0,
+     "m": 10,
+     "x": 30,
+     "y": 90,
+     "at": "ten"
+    }
+   ],
+   "pause": 1.5
+  },
+  {
+   "text": "Step two. Before you lie down, leave the window *cracked open*, just an inch or two, all night long.",
+   "cam": "window",
+   "st": {
+    "pose": "window",
+    "win": "crack",
+    "haze": [
+     0,
+     0
+    ],
+    "clock": "11:00",
+    "ppm": [
+     500,
+     500
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "STEP 2",
+     "x": 30,
+     "y": 30,
+     "at": "step",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 20,
+     "rot": -5
+    },
+    {
+     "k": "pill",
+     "txt": "1–2 inches",
+     "x": 30,
+     "y": 90,
+     "at": "inch",
+     "bg": "#fff",
+     "fg": "#1d1d2b",
+     "rot": 5
+    }
+   ],
+   "pause": 0.8
+  },
+  {
+   "text": "Even a tiny gap lets the stale air escape. And no, you *won't freeze*. I promise.",
+   "cam": "wide",
+   "st": {
+    "pose": "sleep",
+    "win": "crack",
+    "lamp": "off",
+    "haze": [
+     0.05,
+     0
+    ],
+    "clock": "2:00",
+    "ppm": [
+     650,
+     620
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "won't freeze 👍",
+     "x": 470,
+     "y": 40,
+     "at": "freeze",
+     "bg": "#2FA866",
+     "fg": "#fff",
+     "rot": 5
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "In winter, just ten minutes with the window wide open can swap out *most of the air* in the room.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "snow",
+     "x": 170,
+     "y": 90,
+     "at": "winter",
+     "size": 56
+    },
+    {
+     "k": "clock",
+     "time": "10 min",
+     "h": 0,
+     "m": 10,
+     "x": 250,
+     "y": 100,
+     "at": "ten"
+    },
+    {
+     "k": "meter",
+     "from": 1800,
+     "to": 600,
+     "x": 360,
+     "y": 80,
+     "at": "most",
+     "w": 150,
+     "dur": 3,
+     "title": "CO₂"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Step three. Turn the heat down a little, and grab a *warmer blanket* instead.",
+   "cam": "bed",
+   "st": {
+    "pose": "sleep",
+    "warm": true,
+    "win": "crack",
+    "lamp": "off",
+    "haze": [
+     0,
+     0
+    ],
+    "clock": "11:30",
+    "ppm": [
+     550,
+     560
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "STEP 3",
+     "x": 30,
+     "y": 30,
+     "at": "step",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 20,
+     "rot": -5
+    },
+    {
+     "k": "thermo",
+     "txt": "heat ↓",
+     "x": 30,
+     "y": 90,
+     "at": "heat",
+     "size": 18
+    },
+    {
+     "k": "stk",
+     "txt": "blanket",
+     "x": 30,
+     "y": 160,
+     "at": "blanket",
+     "ic": "blanket"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Warm body, cool fresh air. That's the *perfect combo* for deep sleep.",
+   "cam": "face",
+   "st": {
+    "pose": "sleep",
+    "warm": true,
+    "win": "crack",
+    "lamp": "off",
+    "haze": [
+     0,
+     0
+    ],
+    "clock": "3:00",
+    "ppm": [
+     620,
+     640
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "= DEEP SLEEP",
+     "x": 30,
+     "y": 40,
+     "at": "combo",
+     "bg": "#2FA866",
+     "fg": "#fff",
+     "size": 18
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Live on a noisy street, or have bad allergies? Run a *ventilation fan*, and keep the bedroom door open.",
+   "cam": "wide",
+   "st": {
+    "pose": "sleep",
+    "door": "open",
+    "fan": true,
+    "lamp": "off",
+    "haze": [
+     0.4,
+     0.1
+    ],
+    "clock": "1:00",
+    "ppm": [
+     1000,
+     700
+    ]
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "noise",
+     "x": 30,
+     "y": 30,
+     "at": "noisy",
+     "size": 46
+    },
+    {
+     "k": "ic",
+     "ic": "pollen",
+     "x": 30,
+     "y": 100,
+     "at": "allergies",
+     "size": 46
+    },
+    {
+     "k": "pill",
+     "txt": "fan ON",
+     "x": 30,
+     "y": 170,
+     "at": "fan",
+     "bg": "#3E8EDE",
+     "fg": "#fff",
+     "rot": 5
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "In summer, it's even easier. Put a *box fan* in the window, and let it pull cool air in all night.",
+   "cam": "window",
+   "st": {
+    "pose": "none",
+    "win": "open",
+    "fan": true,
+    "haze": [
+     0.3,
+     0
+    ]
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "sun",
+     "x": 30,
+     "y": 30,
+     "at": "summer",
+     "size": 50
+    },
+    {
+     "k": "pill",
+     "txt": "box fan",
+     "x": 30,
+     "y": 100,
+     "at": "box",
+     "bg": "#3E8EDE",
+     "fg": "#fff",
+     "rot": 5
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Got little kids? Use a *window lock* or a guard, so it only opens a few inches. Safe and fresh.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "kid",
+     "x": 180,
+     "y": 90,
+     "at": "kids",
+     "size": 56
+    },
+    {
+     "k": "ic",
+     "ic": "lock",
+     "x": 280,
+     "y": 90,
+     "at": "lock",
+     "size": 56
+    },
+    {
+     "k": "pill",
+     "txt": "opens a few inches",
+     "x": 180,
+     "y": 180,
+     "at": "inches",
+     "bg": "#fff",
+     "fg": "#1d1d2b"
+    },
+    {
+     "k": "pill",
+     "txt": "safe + fresh ✓",
+     "x": 350,
+     "y": 180,
+     "at": "safe",
+     "bg": "#2FA866",
+     "fg": "#fff"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "And if the air outside is really bad, like during wildfire smoke, keep the window closed that night and run a good filter instead.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "wildfire smoke?",
+     "x": 200,
+     "y": 70,
+     "at": "wildfire",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 16,
+     "rot": -3
+    },
+    {
+     "k": "stk",
+     "txt": "window closed",
+     "x": 200,
+     "y": 130,
+     "at": "closed",
+     "ic": "window"
+    },
+    {
+     "k": "stk",
+     "txt": "run a filter",
+     "x": 360,
+     "y": 130,
+     "at": "filter",
+     "ic": "purifier"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Want proof? Grab a cheap *carbon dioxide monitor*. You can find one for about thirty bucks.",
+   "cam": "monitor",
+   "st": {
+    "pose": "stand",
+    "haze": [
+     0.2,
+     0.2
+    ],
+    "morning": true,
+    "clock": "6:00",
+    "ppm": [
+     800,
+     800
+    ]
+   },
+   "els": [
+    {
+     "k": "stk",
+     "txt": "~$30",
+     "x": 40,
+     "y": 40,
+     "at": "thirty",
+     "size": 20,
+     "rot": 4,
+     "ic": "dollar"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Put it next to your bed and watch the number climb. Once you see it, you'll *never sleep* with the window shut again.",
+   "cam": "monitor",
+   "st": {
+    "pose": "sleep",
+    "lamp": "off",
+    "haze": [
+     0.2,
+     0.9
+    ],
+    "clock": "3:00",
+    "ppm": [
+     700,
+     2200
+    ],
+    "beep": true
+   },
+   "els": [],
+   "pause": 0.0
+  },
+  {
+   "text": "Let me know in the comments what your monitor shows. I bet you'll be *surprised*.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "stk",
+     "txt": "your number? 👇",
+     "x": 240,
+     "y": 100,
+     "at": "comments",
+     "size": 16,
+     "ic": "monitor"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "So Jake tried it. Window cracked, door open, heat down, warmer blanket. Seven nights in a row.",
+   "cam": "wide",
+   "st": {
+    "pose": "sleep",
+    "win": "crack",
+    "door": "open",
+    "warm": true,
+    "lamp": "off",
+    "haze": [
+     0,
+     0
+    ],
+    "clock": "2:00",
+    "ppm": [
+     650,
+     650
+    ]
+   },
+   "els": [
+    {
+     "k": "clock",
+     "time": "night 1 → 7",
+     "h": 11,
+     "m": 0,
+     "x": 30,
+     "y": 30,
+     "at": "seven"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "On night one, he noticed he wasn't waking up at three a.m. anymore. By night four, the morning *headaches* were gone.",
+   "cam": "bed",
+   "st": {
+    "pose": "sleep",
+    "win": "crack",
+    "warm": true,
+    "lamp": "off",
+    "haze": [
+     0,
+     0
+    ],
+    "clock": "3:00",
+    "ppm": [
+     650,
+     650
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "night 1: no 3 AM wake-ups",
+     "x": 30,
+     "y": 30,
+     "at": "one",
+     "bg": "#fff",
+     "fg": "#1d1d2b",
+     "size": 13
+    },
+    {
+     "k": "pill",
+     "txt": "night 4: no headaches ✓",
+     "x": 30,
+     "y": 80,
+     "at": "four",
+     "bg": "#2FA866",
+     "fg": "#fff",
+     "size": 13
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Look at the monitor now. Under eight hundred. All night long.",
+   "cam": "monitor",
+   "st": {
+    "pose": "sleep",
+    "win": "crack",
+    "warm": true,
+    "lamp": "off",
+    "haze": [
+     0,
+     0
+    ],
+    "clock": "4:00",
+    "ppm": [
+     760,
+     720
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "< 800 ✓",
+     "x": 40,
+     "y": 40,
+     "at": "eight",
+     "bg": "#2FA866",
+     "fg": "#fff",
+     "size": 20
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "And the mornings? Totally different. No headache. Real energy. Jake actually wakes up *before* his alarm.",
+   "cam": "window",
+   "st": {
+    "pose": "window",
+    "win": "opening",
+    "morning": true,
+    "haze": [
+     0,
+     0
+    ],
+    "clock": "6:50",
+    "ppm": [
+     600,
+     480
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "no headache ✓",
+     "x": 30,
+     "y": 30,
+     "at": "headache",
+     "bg": "#2FA866",
+     "fg": "#fff"
+    },
+    {
+     "k": "pill",
+     "txt": "real energy ⚡",
+     "x": 30,
+     "y": 80,
+     "at": "energy",
+     "bg": "#F7C948",
+     "fg": "#1d1d2b"
+    }
+   ],
+   "pause": 1.0
+  },
+  {
+   "text": "Let's recap. *Air out* before bed. Leave the window cracked. Turn the heat down, and use a warmer blanket.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "list",
+     "x": 170,
+     "y": 40,
+     "w": 300,
+     "at": 0.05,
+     "title": "○○○ recap",
+     "icons": true,
+     "rows": [
+      [
+       "air out before bed",
+       "air",
+       "check"
+      ],
+      [
+       "window cracked",
+       "cracked",
+       "check"
+      ],
+      [
+       "heat down",
+       "heat",
+       "check"
+      ],
+      [
+       "warmer blanket",
+       "blanket",
+       "check"
+      ]
+     ]
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Think about it. You spend about *a third of your life* in that bedroom. Make the air in there count.",
+   "cam": "wide",
+   "st": {
+    "pose": "sleep",
+    "win": "crack",
+    "warm": true,
+    "lamp": "off",
+    "haze": [
+     0,
+     0
+    ],
+    "clock": "2:00",
+    "ppm": [
+     640,
+     640
+    ]
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "⅓ of your life",
+     "x": 30,
+     "y": 40,
+     "at": "third",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 18,
+     "rot": -4
+    },
+    {
+     "k": "pill",
+     "txt": "make it count",
+     "x": 30,
+     "y": 100,
+     "at": "count",
+     "bg": "#2FA866",
+     "fg": "#fff"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Try it for just *one week*. And pay attention to how you feel in the morning.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "ic",
+     "ic": "cal",
+     "x": 190,
+     "y": 90,
+     "at": "week",
+     "size": 70
+    },
+    {
+     "k": "stk",
+     "txt": "how do you feel?",
+     "x": 290,
+     "y": 110,
+     "at": "morning",
+     "size": 16,
+     "ic": "sun"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "Fewer headaches. More energy. A *better mood*. All from something that costs you nothing.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "stk",
+     "txt": "fewer headaches",
+     "x": 170,
+     "y": 60,
+     "at": "fewer",
+     "size": 15,
+     "ic": "head"
+    },
+    {
+     "k": "stk",
+     "txt": "more energy",
+     "x": 330,
+     "y": 100,
+     "at": "energy",
+     "size": 15,
+     "ic": "bolt"
+    },
+    {
+     "k": "stk",
+     "txt": "better mood",
+     "x": 190,
+     "y": 150,
+     "at": "mood",
+     "size": 15,
+     "ic": "heart"
+    },
+    {
+     "k": "pill",
+     "txt": "$0",
+     "x": 380,
+     "y": 170,
+     "at": "nothing",
+     "bg": "#2FA866",
+     "fg": "#fff",
+     "size": 22,
+     "rot": 6
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "And if this video helped you, hit that *like* button. It really helps the channel.",
+   "cam": "wide",
+   "st": {
+    "dim": true
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "👍 LIKE",
+     "x": 270,
+     "y": 110,
+     "at": "like",
+     "bg": "#3E8EDE",
+     "fg": "#fff",
+     "size": 24,
+     "anim": "btn"
+    }
+   ],
+   "pause": 0.0
+  },
+  {
+   "text": "*Subscribe for more* simple tricks that actually work. And send this to someone who always sleeps with the window shut!",
+   "cam": "wide",
+   "st": {
+    "dim": true,
+    "pose": "window",
+    "win": "open",
+    "morning": true
+   },
+   "els": [
+    {
+     "k": "pill",
+     "txt": "🔔 SUBSCRIBE FOR MORE",
+     "x": 190,
+     "y": 90,
+     "at": "subscribe",
+     "bg": "#E5322D",
+     "fg": "#fff",
+     "size": 22,
+     "anim": "btn"
+    },
+    {
+     "k": "stk",
+     "txt": "send to a friend who sleeps window-shut",
+     "x": 180,
+     "y": 170,
+     "at": "send",
+     "size": 13,
+     "ic": "window"
+    }
+   ],
+   "pause": 0.0
+  }
+ ]
+}
