@@ -37,6 +37,11 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#0A1330}
 #like{background:#fff;color:var(--ink)} #subs{background:var(--red);color:#fff}
 #cursor{position:absolute;width:44px;height:44px;opacity:0}
 #share{left:0;right:0;top:175px;text-align:center}
+#lsbar{position:absolute;left:0;right:0;top:16px;display:flex;justify-content:center;gap:8px}
+.mb{display:inline-block;font:900 italic 13px MS;padding:6px 11px;border:2.5px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);background:#fff;color:var(--ink);transform-origin:50% 50%}
+#msub{background:var(--red);color:#fff} #bell{display:inline-block;font-style:normal;transform-origin:50% 10%}
+#mcur{position:absolute;width:30px;height:30px;opacity:0;pointer-events:none}
+#head{top:74px}
 #disc{position:absolute;left:0;right:0;bottom:118px;text-align:center;font:600 10.5px MS;color:#9fb0e0;opacity:0}
 </style></head><body><div id="stage">
 <svg id="world" viewBox="0 0 360 640" width="360" height="640" style="overflow:visible">
@@ -62,11 +67,13 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#0A1330}
 </defs>
 <g id="cam">
  <g id="grid" stroke="#25387A" stroke-width="1" opacity=".55"></g>
+ <g id="bokeh"></g>
  <ellipse cx="180" cy="560" rx="190" ry="70" fill="#000" opacity=".25"/>
  <g id="jake"></g>
  <g id="counter"></g>
  <g id="items"></g>
  <g id="arms"></g>
+ <g id="stream"></g>
  <g id="fx"></g>
 </g>
 <g id="lens" opacity="0"></g>
@@ -79,6 +86,8 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#0A1330}
  <div style="font:900 italic 22px/1.15 MS;color:#fff;margin-top:14px;text-shadow:2px 2px 0 #0B1020">to someone who still<br><span style="color:#FFD84A">washes chicken</span></div></div>
 <svg id="cursor" viewBox="0 0 44 44"><path d="M12 4 L12 30 L18 25 L23 37 L28 35 L23 23 L31 23 Z" fill="#fff" stroke="#0B1020" stroke-width="3" stroke-linejoin="round"/></svg>
 <div id="pills"></div>
+<div id="lsbar"><span class="mb" id="mlike">👍 LIKE</span><span class="mb" id="msub">SUBSCRIBE <i id="bell">🔔</i></span></div>
+<svg id="mcur" viewBox="0 0 44 44"><path d="M12 4 L12 30 L18 25 L23 37 L28 35 L23 23 L31 23 Z" fill="#fff" stroke="#0B1020" stroke-width="3" stroke-linejoin="round"/></svg>
 <div id="head"></div>
 <div id="sub"></div>
 <div id="disc">Animated illustration. Not medical advice.</div>
@@ -126,24 +135,29 @@ function build(){
  el('polygon',{points:pts([P(0,0),P(200,0),P(200,100),P(0,100)]),fill:'#E8EDF8',stroke:'#0B1020','stroke-width':3.5,'stroke-linejoin':'round'},c);
  el('polygon',{points:pts([P(0,100),P(200,100),P(200,100,7),P(0,100,7)]),fill:'#C3CCE6',stroke:'#0B1020','stroke-width':2.5},c);
  el('polygon',{points:pts([P(200,0),P(200,100),P(200,100,7),P(200,0,7)]),fill:'#AAB5D6',stroke:'#0B1020','stroke-width':2.5},c);
- // sink
- el('polygon',{points:pts([P(22,18),P(98,18),P(98,82),P(22,82)]),fill:'#B9C3DE',stroke:'#0B1020','stroke-width':3},c);
- el('polygon',{points:pts([P(28,24),P(92,24),P(92,76),P(28,76)]),fill:'#5E6E9E',stroke:'#0B1020','stroke-width':2.5},c);
- el('polygon',{points:pts([P(28,24),P(92,24),P(92,24,16),P(28,24,16)]),fill:'#7F8EBB',stroke:'none'},c);
- el('polygon',{points:pts([P(28,24),P(28,76),P(28,76,16),P(28,24,16)]),fill:'#93A1CB',stroke:'none'},c);
- const dr=P(60,50,16); el('ellipse',{cx:dr[0],cy:dr[1],rx:5,ry:3,fill:'#2A3563'},c);
+ // sink (big stainless basin)
+ el('polygon',{points:pts([P(14,12),P(108,12),P(108,90),P(14,90)]),fill:'#F4F7FD',stroke:'#0B1020','stroke-width':3.5,'stroke-linejoin':'round'},c);
+ el('polygon',{points:pts([P(22,20),P(100,20),P(100,82),P(22,82)]),fill:'#8E9CC6',stroke:'#0B1020','stroke-width':3},c);
+ el('polygon',{points:pts([P(22,20),P(100,20),P(100,20,26),P(22,20,26)]),fill:'#B6C2E2',stroke:'#0B1020','stroke-width':1.5},c);
+ el('polygon',{points:pts([P(22,20),P(22,82),P(22,82,26),P(22,20,26)]),fill:'#CBD5EE',stroke:'#0B1020','stroke-width':1.5},c);
+ el('polygon',{points:pts([P(22,20,26),P(100,20,26),P(100,82,26),P(22,82,26)]),fill:'#A7B4DA',stroke:'none'},c);
+ for(let k=0;k<3;k++){const a=P(30+k*10,30,26),b=P(30+k*10,72,26); el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#fff','stroke-width':2,opacity:.35},c);}
+ const dr=P(61,51,26); el('ellipse',{cx:dr[0],cy:dr[1],rx:8,ry:4.5,fill:'#3A4677',stroke:'#0B1020','stroke-width':2},c);
+ el('g',{id:'pool'},c);
+ el('polygon',{points:pts([P(14,12),P(108,12),P(108,90),P(14,90)]),fill:'none',stroke:'#fff','stroke-width':1.5,opacity:.6,transform:'translate(0,-2)'},c);
  // burner on the right
- const bc=P(158,52); el('ellipse',{cx:bc[0],cy:bc[1],rx:44,ry:25,fill:'#1E2645',stroke:'#0B1020','stroke-width':3},c);
- el('ellipse',{cx:bc[0],cy:bc[1],rx:30,ry:17,fill:'none',stroke:'#3B4778','stroke-width':3},c);
+ const bc=P(165,60); el('ellipse',{cx:bc[0],cy:bc[1],rx:38,ry:22,fill:'#1E2645',stroke:'#0B1020','stroke-width':3},c);
+ el('ellipse',{cx:bc[0],cy:bc[1],rx:26,ry:15,fill:'none',stroke:'#3B4778','stroke-width':3},c);
  // items: faucet, towel, salad bowl, pan, thermometers
  const it=$('#items');
- const fb=P(60,10), sp=P(60,44);
+ const fb=P(112,22), sp=[150,332];
  it.innerHTML=`
- <g id="faucet"><path d="M${fb[0]} ${fb[1]} L${fb[0]} ${fb[1]-62} Q${fb[0]} ${fb[1]-80} ${fb[0]+12} ${sp[1]-84} L${sp[0]} ${sp[1]-72}" fill="none" stroke="#0B1020" stroke-width="13" stroke-linecap="round"/>
-  <path d="M${fb[0]} ${fb[1]} L${fb[0]} ${fb[1]-62} Q${fb[0]} ${fb[1]-80} ${fb[0]+12} ${sp[1]-84} L${sp[0]} ${sp[1]-72}" fill="none" stroke="#D7DEEE" stroke-width="7" stroke-linecap="round"/>
+ <g id="faucet"><path d="M${fb[0]} ${fb[1]} L${fb[0]} ${sp[1]+8} Q${fb[0]} ${sp[1]-28} ${(fb[0]+sp[0])/2} ${sp[1]-28} Q${sp[0]} ${sp[1]-28} ${sp[0]} ${sp[1]-4}" fill="none" stroke="#0B1020" stroke-width="14" stroke-linecap="round"/>
+  <path d="M${fb[0]} ${fb[1]} L${fb[0]} ${sp[1]+8} Q${fb[0]} ${sp[1]-28} ${(fb[0]+sp[0])/2} ${sp[1]-28} Q${sp[0]} ${sp[1]-28} ${sp[0]} ${sp[1]-4}" fill="none" stroke="#E3E9F6" stroke-width="8" stroke-linecap="round"/>
+  <path d="M${fb[0]-2} ${fb[1]-4} L${fb[0]-2} ${sp[1]+8}" stroke="#fff" stroke-width="2" opacity=".7"/>
   <ellipse cx="${fb[0]}" cy="${fb[1]}" rx="10" ry="5" fill="#AEB8D6" stroke="#0B1020" stroke-width="2.5"/>
-  <rect x="${fb[0]+9}" y="${fb[1]-30}" width="16" height="6" rx="3" fill="#E5322D" stroke="#0B1020" stroke-width="2"/></g>
- <g id="stream"></g>
+  <rect x="${fb[0]+6}" y="${fb[1]-40}" width="18" height="7" rx="3.5" fill="#3E8EDE" stroke="#0B1020" stroke-width="2"/></g>
+ 
  <g id="towel"><path d="M${P(0,100)[0]+40} ${P(0,100)[1]+16} l-0.5 0 L${P(40,100)[0]} ${P(40,100)[1]-2} L${P(40,100,52)[0]} ${P(40,100,52)[1]} L${P(10,100,46)[0]} ${P(10,100,46)[1]} Z" fill="#F7F7F7" stroke="#0B1020" stroke-width="3" stroke-linejoin="round"/>
   <path d="M${P(14,100,20)[0]} ${P(14,100,20)[1]} L${P(38,100,24)[0]} ${P(38,100,24)[1]}" stroke="#E5322D" stroke-width="3"/>
   <path d="M${P(14,100,28)[0]} ${P(14,100,28)[1]} L${P(38,100,32)[0]} ${P(38,100,32)[1]}" stroke="#E5322D" stroke-width="3"/></g>
@@ -176,25 +190,25 @@ function setup(data){D=data; build();
 }
 // splash droplets
 const DROPS=[...Array(30)].map((_,i)=>{const a=Math.PI*(1.05+0.9*rnd(i)), sp=70+120*rnd(i+50);return {vx:Math.cos(a)*sp*1.2,vy:Math.sin(a)*sp-40,germ:rnd(i+90)<.45,r:2+3*rnd(i+7),d:.05*rnd(i+3)}});
-const TARGETS={sink:P(28,40,-2),counter:P(150,92,-2),towel:P(25,100,26),salad:[P(120,86)[0],P(120,86)[1]-18]};
+const TARGETS={sink:P(16,52,-2),counter:P(150,92,-2),towel:P(25,100,26),salad:[P(120,86)[0],P(120,86)[1]-18]};
 function draw(t){
  const si=Math.max(0,D.scenes.findIndex((s,i)=>t>=s.t0&&t<s.t1)), s=D.scenes[si]||D.scenes[D.scenes.length-1], ts=t-s.t0, act=s.act;
  const prev=D.scenes[si-1];
  // camera
  const c1=camOf(s), c0=prev?camOf(prev):c1, k=eio(clamp(ts/0.7)); const push=1+0.025*clamp(ts/4);
- const cx=lerp(c0[0],c1[0],k), cy=lerp(c0[1],c1[1],k), z=lerp(c0[2],c1[2],k)*push;
+ const punch=1+0.06*Math.exp(-ts*6); const cx=lerp(c0[0],c1[0],k)+Math.sin(t*0.7)*5, cy=lerp(c0[1],c1[1],k)+Math.sin(t*0.9+1)*4, z=lerp(c0[2],c1[2],k)*push*punch*(1+0.015*Math.sin(t*1.1));
  $('#cam').setAttribute('transform',`translate(180 330) scale(${z}) translate(${-cx} ${-cy})`);
  const shake=(act==='splash'&&ts<0.5)?Math.sin(t*90)*2*(1-ts/0.5):0;
  $('#world').style.transform=`translate(${shake}px,0)`;
  // headline
  const h=$('#head'); if(h.dataset.s!=si){h.dataset.s=si; h.innerHTML=(s.head||'').replace(/\*\*([^*]+)\*\*/g,'<b class="r">$1</b>').replace(/\*([^*]+)\*/g,'<b>$1</b>');}
- const hk=clamp(ts/0.3); h.style.opacity=s.head?clamp(hk*3):0; h.style.transform=`scale(${0.55+0.45*eob(hk)}) rotate(${-2+2*hk}deg)`;
+ const hk=clamp(ts/0.3); h.style.opacity=s.head?clamp(hk*3):0; h.style.transform=`scale(${(0.55+0.45*eob(hk))*(1+0.03*Math.sin(t*5))}) rotate(${-2+2*hk+Math.sin(t*2.3)*1.5}deg)`;
  // subtitles: chunks of up to 3 words
  const ws=s.words; let ci=0; const ch=[]; for(let i=0;i<ws.length;i+=3) ch.push(ws.slice(i,i+3));
  for(let i=0;i<ch.length;i++) if(t>=ch[i][0].t-0.08) ci=i;
  const cur=ch[ci]||[]; const sub=$('#sub');
  sub.innerHTML=cur.map(w=>{const p=clamp((t-w.t)/0.14);return `<span class="${w.e?'e':''}" style="opacity:${0.35+0.65*p};transform:scale(${t>=w.t?1+0.12*(1-p):1})">${w.w}${w.p||''}</span>`}).join(' ');
- const subTop={stat:520,end:520,end2:520}[act]||452; sub.style.top=subTop+'px';
+ const subTop={stat:520,end:520,end2:520}[act]||486; sub.style.top=subTop+'px';
  // dim + overlays
  const dimOn={stat:.78,end:.8,end2:.8}[act]||0; const dk=clamp(ts/0.35); const dprev=prev?({stat:.78,end:.8,end2:.8}[prev.act]||0):0;
  $('#dim').style.opacity=lerp(dprev,dimOn,dk);
@@ -215,10 +229,11 @@ function draw(t){
  drawLens(t,s,ts,act);
  drawCook(t,s,ts,act,prev);
  drawPills(t,s,ts,act);
+ drawBar(t,act); drawBokeh(t);
 }
 function ov(q,on,ts){const e=$(q); const k=clamp(ts/0.35); e.style.opacity=on?k:0; e.style.transform=`scale(${on?0.7+0.3*eob(k):1})`}
 function chickPos(t,s,ts,act){
- const sink=[P(60,48)[0],P(60,48)[1]-34], pan=[P(158,52)[0],P(158,52)[1]-14];
+ const sink=[150,380], pan=[P(165,60)[0],P(165,60)[1]-14];
  if(act==='cook'||act==='hands'||act==='end'||act==='end2'){ if(act!=='cook') return pan; const k=eio(clamp((ts-0.3)/0.7)); return [lerp(sink[0],pan[0],k),lerp(sink[1],pan[1],k)-Math.sin(Math.PI*k)*40]}
  return sink;
 }
@@ -226,13 +241,13 @@ function drawJake(t,s,ts,act,prev){
  const env=D.env[Math.min(D.env.length-1,Math.floor(t*D.fps))]||0; const op=Math.round(env*11);
  $('#mouth').setAttribute('d',`M140 283 Q150 ${284+op} 160 283 Q150 ${285+Math.min(3,op*.3)} 140 283Z`);
  const blink=((t%3.4)<0.12)?0.1:1; $('#eyes').setAttribute('transform',`translate(0 ${265*(1-blink)}) scale(1 ${blink})`);
- const bob=Math.sin(t*2.2)*1.5; $('#jhead').setAttribute('transform',`translate(0 ${bob}) rotate(${Math.sin(t*1.3)*2} 150 290)`);
+ const bob=Math.sin(t*2.2)*1.5; $('#jhead').setAttribute('transform',`translate(${Math.sin(t*1.1)*2} ${bob}) rotate(${Math.sin(t*1.3)*3+(env>.3?Math.sin(t*9)*1.5:0)} 150 290)`); $('#jbody').setAttribute('transform',`translate(${Math.sin(t*1.1)*1.5} ${Math.sin(t*2.2+.5)*1}) `);
  const shocked=['cold','stat','spread'].includes(act); $('#browL').setAttribute('d',shocked?'M131 252 Q138 246 145 251':'M131 255 Q138 251 145 254'); $('#browR').setAttribute('d',shocked?'M155 251 Q162 246 169 252':'M155 254 Q162 251 169 255');
  // arms
  const SL=[122,326], SR=[178,326]; const cp=chickPos(t,s,ts,act);
  let L,R; const holding=['wash','micro','splash','spread','cold'].includes(act)||(act==='cook'&&ts<1.0);
  if(holding){L=[cp[0]-30,cp[1]+4]; R=[cp[0]+30,cp[1]+4];}
- else if(act==='hands'){const r=Math.sin(t*14)*6; const hc=[P(60,48)[0],P(60,48)[1]-26]; L=[hc[0]-12+r,hc[1]]; R=[hc[0]+12-r,hc[1]+2];}
+ else if(act==='hands'){const r=Math.sin(t*14)*6; const hc=[150,382]; L=[hc[0]-12+r,hc[1]]; R=[hc[0]+12-r,hc[1]+2];}
  else if(act==='cook'){L=[118,392]; R=[lerp(cp[0]+30,232,clamp((ts-1)/0.4)),lerp(cp[1],388,clamp((ts-1)/0.4))];}
  else {L=[120,396]; R=[206+Math.sin(t*3)*6,300+Math.sin(t*2.4)*8];}
  const A=$('#arms'); let html='';
@@ -242,18 +257,25 @@ function drawJake(t,s,ts,act,prev){
  const showChick=!(act==='cook'&&ts>=1.0)&&!['cook','hands','end','end2'].includes(act)||(act==='cook'&&ts<1.0);
  if(showChick) html+=`<use href="#chick" transform="translate(${cp[0]},${cp[1]}) rotate(${holding?Math.sin(t*5)*4:0})"/>`;
  for(const Hd of [L,R]) html+=`<circle cx="${Hd[0]}" cy="${Hd[1]}" r="8.5" fill="#F2C29B" stroke="#0B1020" stroke-width="3"/>`;
- if(act==='hands'){for(let i=0;i<9;i++){const ph=(t*0.9+rnd(i))%1; const x=P(60,48)[0]-24+48*rnd(i+20)+Math.sin(t*3+i)*4, y=P(60,48)[1]-20-ph*50;
+ if(act==='hands'){for(let i=0;i<9;i++){const ph=(t*0.9+rnd(i))%1; const x=126+48*rnd(i+20)+Math.sin(t*3+i)*4, y=382-ph*55;
   html+=`<circle cx="${x}" cy="${y}" r="${3+5*rnd(i+5)}" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-width="1.6" opacity="${1-ph}"/>`;}}
  A.innerHTML=html;
 }
 function drawWater(t,s,ts,act){
- const on=['wash','micro','splash','spread','cold','hands'].includes(act); const sp=P(60,44); const top=sp[1]-70, cp=chickPos(t,s,ts,act);
- const bot=act==='hands'?P(60,48)[1]-20:cp[1]-18; const g=$('#stream');
+ const on=['wash','micro','splash','spread','cold','hands'].includes(act); const sp=[150,332]; const top=sp[1]+2, cp=chickPos(t,s,ts,act);
+ const bot=act==='hands'?372:cp[1]-20; const g=$('#stream'); const pool=$('#pool'); const fl=P(61,51,26);
+ let ph='';
+ if(on){ for(let i=0;i<3;i++){const q=((t*0.8+i/3)%1); ph+=`<ellipse cx="${fl[0]}" cy="${fl[1]}" rx="${8+q*40}" ry="${4.5+q*22}" fill="none" stroke="#DDF3FF" stroke-width="2" opacity="${(1-q)*0.8}"/>`;}
+  ph=`<ellipse cx="${fl[0]}" cy="${fl[1]}" rx="${34+2*Math.sin(t*3)}" ry="19" fill="#8FD3FF" opacity=".45"/>`+ph; }
+ pool.innerHTML=ph;
  if(!on){g.innerHTML='';return}
+ let dh=''; const by=act==='hands'?394:cp[1]+22; for(let i=0;i<3;i++){const x=(act==='hands'?140:cp[0]-16)+i*(act==='hands'?10:16);
+  dh+=`<line x1="${x}" y1="${by}" x2="${x+(fl[0]-x)*.2}" y2="${fl[1]-4}" stroke="url(#water)" stroke-width="${3.5-i*0.5}" stroke-linecap="round" opacity=".85"/>`;
+  for(let k=0;k<2;k++){const q=(t*2.4+i*.3+k*.5)%1; dh+=`<circle cx="${x+(fl[0]-x)*.2*q}" cy="${by+(fl[1]-4-by)*q}" r="2" fill="#fff"/>`;}}
  let h=`<path d="M${sp[0]-4} ${top} L${sp[0]-5} ${bot} L${sp[0]+5} ${bot} L${sp[0]+4} ${top}Z" fill="url(#water)" stroke="#9ED9FF" stroke-width="1"/>`;
  for(let i=0;i<4;i++){const y=top+((t*160+i*22)%(bot-top)); h+=`<line x1="${sp[0]-1}" y1="${y}" x2="${sp[0]-1}" y2="${y+8}" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`}
  for(let i=0;i<6;i++){const ph=(t*2.2+rnd(i))%1, a=Math.PI*(1.1+0.8*rnd(i+3)); h+=`<circle cx="${sp[0]+Math.cos(a)*ph*26}" cy="${bot+Math.sin(a)*ph*16+ph*ph*20}" r="2.2" fill="#BFE8FF" opacity="${1-ph}"/>`}
- g.innerHTML=h;
+ g.innerHTML=dh+h;
 }
 function drawSplash(t,s,ts,act){
  const g=$('#fx'); if(act!=='splash'&&act!=='spread'){g.innerHTML='';return}
@@ -288,10 +310,10 @@ function drawLens(t,s,ts,act){
  h+='</g>'; g.innerHTML=h;
 }
 function drawCook(t,s,ts,act,prev){
- const fl=$('#flame'), th=$('#therm'); const bc=P(158,52);
+ const fl=$('#flame'), th=$('#therm'); const bc=P(165,60);
  const cooking=act==='cook', after=['hands','end','end2'].includes(act);
  fl.setAttribute('opacity',cooking?clamp(ts/0.4):after?1:0);
- let f=''; for(let i=0;i<10;i++){const a=i/10*Math.PI*2; const x=bc[0]+Math.cos(a)*34, y=bc[1]+Math.sin(a)*19+6; const hh=10+5*Math.sin(t*18+i*1.7);
+ let f=''; for(let i=0;i<10;i++){const a=i/10*Math.PI*2; const x=bc[0]+Math.cos(a)*30, y=bc[1]+Math.sin(a)*17+6; const hh=10+5*Math.sin(t*18+i*1.7);
   f+=`<path d="M${x-5} ${y} Q${x} ${y-hh*1.6} ${x+5} ${y} Z" fill="#FF8A1E" stroke="#0B1020" stroke-width="1.5"/><path d="M${x-2.5} ${y} Q${x} ${y-hh*.8} ${x+2.5} ${y} Z" fill="#FFE04A"/>`;}
  f+=`<ellipse cx="${bc[0]}" cy="${bc[1]}" rx="60" ry="34" fill="url(#glowO)"/>`; fl.innerHTML=f;
  // chicken in pan
@@ -313,9 +335,29 @@ function drawCook(t,s,ts,act,prev){
    <text x="8" y="6" text-anchor="middle" font-family="MS" font-weight="900" font-size="17" fill="#fff">${deg}°F</text></g>`;}
  else th.setAttribute('opacity',0);
 }
+function drawBar(t,act){
+ const bar=$('#lsbar'); bar.style.opacity=(act==='end')?0:1;
+ const tl=0.55, tsb=1.25; const L=$('#mlike'), S=$('#msub'), cur=$('#mcur');
+ const pulse=k=>1+0.22*Math.sin(Math.PI*clamp(k));
+ const per=(t%5.5)/5.5; const beat=t>2?pulse((t%5.5)/0.35):1; const beat2=t>2?pulse(((t+0.4)%5.5)/0.35):1;
+ L.style.transform=`scale(${(t<tl+0.3?pulse((t-tl)/0.3):1)*beat})`; S.style.transform=`scale(${(t<tsb+0.3?pulse((t-tsb)/0.3):1)*beat2})`;
+ const liked=t>=tl; L.style.background=liked?'#3E8EDE':'#fff'; L.style.color=liked?'#fff':'#0B1020';
+ $('#bell').style.transform=`rotate(${Math.sin(t*18)*18*Math.max(0,1-((t%5.5)/0.8))}deg)`;
+ // cursor taps like then subscribe at the start, then again every 5.5 s
+ let ph=t<2.2?t:((t-2.2)%5.5); let x=null,y=null;
+ if(t<2.2){ const a=[300,120], b=[150,30], c=[236,30]; if(t<tl){const k=eio(clamp(t/tl));x=lerp(a[0],b[0],k);y=lerp(a[1],b[1],k);} else if(t<tsb){const k=eio(clamp((t-tl-0.15)/(tsb-tl-0.15)));x=lerp(b[0],c[0],k);y=lerp(b[1],c[1],k);} else {const k=eio(clamp((t-tsb-0.3)/0.5));x=lerp(c[0],340,k);y=lerp(c[1],140,k);} cur.style.opacity=t<tsb+0.6?1:clamp(1-(t-tsb-0.6)/0.2);}
+ else if(ph>4.6&&ph<5.5&&act!=='end'&&act!=='end2'){const k=(ph-4.6)/0.9; x=lerp(320,240,eio(clamp(k*1.6))); y=lerp(110,30,eio(clamp(k*1.6))); cur.style.opacity=k<0.85?1:clamp((1-k)/0.15);}
+ else cur.style.opacity=0;
+ if(x!==null){cur.style.left=x+'px'; cur.style.top=y+'px';}
+}
+function drawBokeh(t){let h='';for(let i=0;i<26;i++){const sp=8+14*rnd(i+200); const y=700-((t*sp+rnd(i+210)*800)%820); const x=-60+480*rnd(i+220)+Math.sin(t*0.6+i)*12;
+  h+=`<circle cx="${x}" cy="${y}" r="${1.2+2.6*rnd(i+230)}" fill="${i%5===0?'#FF6B6B':'#7FA6FF'}" opacity="${0.25+0.35*rnd(i+240)}"/>`;} $('#bokeh').innerHTML=h;
+ const tw=$('#towel'); if(tw) tw.setAttribute('transform',`rotate(${Math.sin(t*2.1)*2.5} ${P(25,100)[0]} ${P(25,100)[1]})`);
+ const bw=$('#bowl'); if(bw){const b=P(120,86); bw.setAttribute('transform',`translate(${b[0]},${b[1]-6+Math.sin(t*2.6)*1.5}) rotate(${Math.sin(t*1.7)*2})`);}
+}
 function drawPills(t,s,ts,act){
  const box=$('#pills'); const key=D.scenes.indexOf(s); if(box.dataset.s!=key){box.dataset.s=key; box.innerHTML=(s.pills||[]).map((p,i)=>`<div class="pill ${p.c||''}" style="left:${p.x}px;top:${p.y}px">${p.txt}</div>`).join('');}
- [...box.children].forEach((e,i)=>{const p=s.pills[i]; const at=p.at?wt(s,p.at):s.t0+0.4; const k=clamp((t-at)/0.3); e.style.opacity=clamp(k*3); e.style.transform=`scale(${0.4+0.6*eob(k)}) rotate(${p.rot||0}deg)`;});
+ [...box.children].forEach((e,i)=>{const p=s.pills[i]; const at=p.at?wt(s,p.at):s.t0+0.4; const k=clamp((t-at)/0.3); e.style.opacity=clamp(k*3); e.style.transform=`scale(${(0.4+0.6*eob(k))*(1+0.04*Math.sin(t*6+i))}) rotate(${(p.rot||0)+Math.sin(t*3+i)*3}deg)`;});
 }
 window.setup=setup; window.draw=draw;
 </script></body></html>
