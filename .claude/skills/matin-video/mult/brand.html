@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:MS;font-weight:800;font-style:normal;unicode-range:U+0000-024F,U+2000-206F,U+203A;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:MS;font-weight:800;font-style:normal;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;src:url(fonts/montserrat-cyrillic-800-normal.woff2)}
+@font-face{font-family:MS;font-weight:800;font-style:normal;unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;src:url(fonts/montserrat-cyrillic-ext-800-normal.woff2)}
+@font-face{font-family:MS;font-weight:900;font-style:italic;unicode-range:U+0000-024F,U+2000-206F;src:url(fonts/montserrat-latin-900-italic.woff2)}
+@font-face{font-family:MS;font-weight:900;font-style:italic;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1;src:url(fonts/montserrat-cyrillic-900-italic.woff2)}
+@font-face{font-family:MS;font-weight:900;font-style:italic;unicode-range:U+0460-052F;src:url(fonts/montserrat-cyrillic-ext-900-italic.woff2)}
+@font-face{font-family:MS;font-weight:600;font-style:normal;unicode-range:U+0000-024F,U+2000-206F;src:url(fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:MS;font-weight:600;font-style:normal;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1;src:url(fonts/montserrat-cyrillic-600-normal.woff2)}
+@font-face{font-family:MS;font-weight:600;font-style:normal;unicode-range:U+0460-052F;src:url(fonts/montserrat-cyrillic-ext-600-normal.woff2)}
+*{box-sizing:border-box} html,body{margin:0;overflow:hidden;background:#F6EBDD}
+</style></head><body><svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const SK='#F2C29B',HR='#4A2E1C',INK='#1d1d2b',Y='#FFD84A',R='#E5322D',XB='#0E2A55',XC='#7FE3FF';
+const DEFS=`<defs><pattern id="stripe" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#6FA8DC"/><path d="M0 0 V9" stroke="#fff" stroke-width="2.6"/></pattern>
+<pattern id="xg" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="${XB}"/><path d="M0 0 H10 M0 0 V10" stroke="#2E5A92" stroke-width=".8"/></pattern>
+<pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#FBF3E8"/><path d="M0 0 H40 M0 0 V40" stroke="#E8D8C2" stroke-width="2"/></pattern>
+<radialGradient id="rays"><stop offset="0" stop-color="#FFF1B0"/><stop offset="1" stop-color="${Y}"/></radialGradient></defs>`;
+function germ(x,y,s=1,r=0){return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" stroke="${INK}" stroke-width="2.4" stroke-linecap="round">
+ <path d="M14 0 q6 -5 11 0 t11 0 M-14 0 q-6 5 -11 0 t-11 0" fill="none" stroke="#FF8A8A" stroke-width="2.4"/>
+ <rect x="-16" y="-8" width="32" height="16" rx="8" fill="${R}"/><ellipse cx="-4" cy="-3" rx="7" ry="2" fill="#fff" opacity=".5" stroke="none"/></g>`}
+// Jake head + shoulders, local units like the videos; lens over his left eye (viewer's right)
+function jake(x,y,s,body=true){return `<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-linejoin="round" stroke-width="1.7">
+ ${body?`<path d="M-36 90 Q-36 38 0 32 Q36 38 36 90Z" fill="url(#stripe)" stroke-width="1.6"/><path d="M-7 32 L0 41 L7 32" fill="none" stroke-width="1.4"/>
+ <rect x="-5" y="17" width="10" height="16" fill="${SK}" stroke-width="1.4"/>`:''}
+ <ellipse cx="-17" cy="2" rx="4" ry="6" fill="${SK}"/><ellipse cx="17" cy="2" rx="4" ry="6" fill="${SK}"/>
+ <path d="M-17 -2 C-17 18 -9 24 0 24 C9 24 17 18 17 -2 C17 -16 9 -22 0 -22 C-9 -22 -17 -16 -17 -2Z" fill="${SK}"/>
+ <path d="M-19 0 C-22 -22 -4 -30 6 -28 C18 -26 24 -14 20 0 C18 -8 14 -12 8 -14 C0 -8 -10 -9 -14 -12 C-16 -8 -18 -4 -19 0Z" fill="${HR}"/>
+ <path d="M-10 -24 C-6 -34 12 -36 18 -26 C12 -28 4 -28 -2 -24Z" fill="${HR}"/>
+ <path d="M-11 -9 Q-7 -12 -3 -9" fill="none" stroke-width="2"/><path d="M3 -12 Q7 -16 11 -12" fill="none" stroke-width="2"/>
+ <ellipse cx="-6" cy="0" rx="3" ry="3.6" fill="#fff" stroke-width="1.4"/><circle cx="-5.3" cy="0.4" r="1.7" fill="${INK}" stroke="none"/>
+ <path d="M-6 11 Q0 17.5 6 11 Q0 13 -6 11Z" fill="#8E2430" stroke-width="1.4"/>
+ <ellipse cx="-10" cy="8" rx="3" ry="1.8" fill="#F0907E" stroke="none" opacity=".5"/>
+ ${body?`<path d="M30 60 Q30 40 24 26" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M30 60 Q30 40 24 26" fill="none" stroke="url(#stripe)" stroke-width="6" stroke-linecap="round"/>`:''}
+ <path d="M13 8 L23 22" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M13 8 L23 22" stroke="#F7C948" stroke-width="2.6" stroke-linecap="round"/>
+ ${body?`<circle cx="23" cy="23" r="4.6" fill="${SK}" stroke-width="1.4"/>`:''}
+ <circle cx="7" cy="-1" r="10.5" fill="url(#xg)" stroke-width="2.4"/>
+ <ellipse cx="7" cy="-1" rx="6" ry="7" fill="#fff" stroke="${XC}" stroke-width="1.2"/><circle cx="7.8" cy="-0.2" r="3.4" fill="${INK}" stroke="none"/><circle cx="9" cy="-1.8" r="1.1" fill="#fff" stroke="none"/>
+ <circle cx="7" cy="-1" r="10.5" fill="none" stroke="#C9D1E6" stroke-width="1.6"/><circle cx="7" cy="-1" r="12" fill="none" stroke-width="1.4"/>
+ <path d="M0 -7 A9 9 0 0 1 6 -10" fill="none" stroke="#fff" stroke-width="1.4" opacity=".7"/></g>`}
+// chicken seen through x-ray: skeleton + germs
+function xchick(x,y,r){return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="url(#xg)" stroke="${INK}" stroke-width="7"/>
+ <clipPath id="xc"><circle r="${r-4}"/></clipPath><g clip-path="url(#xc)">
+ <g transform="scale(${r/70})" fill="none" stroke="${XC}" stroke-width="3" stroke-linecap="round" opacity=".95">
+  <ellipse rx="44" ry="30" stroke-dasharray="6 5" opacity=".6"/><path d="M-30 0 H30"/><path d="M-20 -12 Q-20 0 -20 14 M-8 -16 V18 M4 -16 V18 M16 -12 V14"/>
+  <path d="M-16 16 L-28 34 M16 16 L28 34"/><circle cx="-30" cy="36" r="4"/><circle cx="30" cy="36" r="4"/></g>
+ ${germ(-r*.35,-r*.3,r/90,-20)}${germ(r*.4,-r*.05,r/110,25)}${germ(-r*.05,r*.42,r/100,10)}</g>
+ <circle r="${r}" fill="none" stroke="#C9D1E6" stroke-width="5"/>
+ <path d="M${r*.72} ${r*.72} L${r*1.25} ${r*1.25}" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M${r*.74} ${r*.74} L${r*1.23} ${r*1.23}" stroke="#F7C948" stroke-width="12" stroke-linecap="round"/></g>`}
+function banner(){ // 1280x720 (x2 = 2560x1440). Safe zone 253..1027 x 254..466
+ const s=document.getElementById('s'); s.setAttribute('viewBox','0 0 1280 720'); s.setAttribute('width',1280); s.setAttribute('height',720);
+ let h=DEFS+`<rect width="1280" height="720" fill="url(#tile)"/>
+ <rect y="0" width="1280" height="232" fill="#F6EBDD"/><rect y="488" width="1280" height="232" fill="#C79A6C"/><path d="M0 488 H1280" stroke="${INK}" stroke-width="5"/>
+ <path d="M0 232 H1280" stroke="${INK}" stroke-width="4"/>
+ <rect x="0" y="254" width="1280" height="212" fill="#7BAE8E"/><path d="M0 254 H1280 M0 466 H1280" stroke="${INK}" stroke-width="5"/>
+ <g opacity=".22" stroke="${INK}" stroke-width="3" fill="none">${[...Array(14)].map((_,i)=>`<path d="M${i*96+20} 254 V466"/>`).join('')}</g>
+ <g transform="translate(100 60)" stroke="${INK}" stroke-width="4"><rect width="190" height="140" fill="#BFE1F7"/><path d="M95 0 V140 M0 70 H190" stroke="#fff" stroke-width="8"/><rect width="190" height="140" fill="none"/>
+  <path d="M30 40 q20 -12 40 0 t40 0 M60 100 q20 -12 40 0 t40 0" fill="none" stroke="#5CA9D8" stroke-width="5" stroke-linecap="round"/></g>
+ <g transform="translate(1010 40)" stroke="${INK}" stroke-width="4"><rect x="0" y="120" width="210" height="16" fill="#C79A6C"/>
+  <rect x="20" y="70" width="28" height="50" rx="5" fill="${Y}"/><rect x="60" y="56" width="28" height="64" rx="5" fill="#5CB8B2"/><circle cx="128" cy="100" r="20" fill="#4CAF6A"/><rect x="160" y="80" width="30" height="40" rx="6" fill="${R}"/></g>`;
+ h+=xchick(150,360,78);
+ // thermometer right
+ h+=`<g transform="translate(1140 360) rotate(18)" stroke="${INK}" stroke-width="5"><rect x="-16" y="-90" width="32" height="150" rx="16" fill="#fff"/><rect x="-6" y="-60" width="12" height="110" rx="6" fill="${R}" stroke="none"/><circle cy="70" r="28" fill="${R}"/></g>
+ <g transform="translate(1180 300) rotate(-6)"><rect x="-58" y="-22" width="116" height="44" rx="22" fill="${Y}" stroke="${INK}" stroke-width="4"/><text text-anchor="middle" y="11" font-family="MS" font-weight="900" font-style="italic" font-size="30" fill="${INK}">165°F</text></g>`;
+ h+=germ(1000,190,1.3,-15)+germ(330,570,1.2,20)+germ(860,600,1.4,-8)+germ(560,180,1,12);
+ // Jake in the safe zone
+ h+=jake(345,368,3.4);
+ // title
+ const T=(x,y,size,txt,fill)=>`<text x="${x}" y="${y}" font-family="MS" font-weight="900" font-style="italic" font-size="${size}" letter-spacing="-1" fill="${fill}" stroke="${INK}" stroke-width="${size*.16}" stroke-linejoin="round" paint-order="stroke">${txt}</text>`;
+ h+=`<g transform="rotate(-3 720 350)">`+T(470,330,74,'EVERYTHING','#fff')+
+  `<rect x="474" y="346" width="372" height="88" rx="14" fill="${INK}" transform="translate(7 7)"/><rect x="474" y="346" width="372" height="88" rx="14" fill="${Y}" stroke="${INK}" stroke-width="5"/>`+
+  `<text x="496" y="417" font-family="MS" font-weight="900" font-style="italic" font-size="76" letter-spacing="-1" fill="${INK}">X-RAYED</text></g>`;
+ h+=`<g transform="translate(872 400) rotate(-3)"><rect x="-6" y="-24" width="150" height="66" rx="12" fill="${R}" stroke="${INK}" stroke-width="4"/>
+  <text x="69" y="-1" text-anchor="middle" font-family="MS" font-weight="800" font-size="17" fill="#fff">Simple science</text><text x="69" y="25" text-anchor="middle" font-family="MS" font-weight="800" font-size="17" fill="#fff">for everyday life</text></g>`;
+ s.innerHTML=h;}
+function avatar(){ // 800x800
+ const s=document.getElementById('s'); s.setAttribute('viewBox','0 0 800 800'); s.setAttribute('width',800); s.setAttribute('height',800);
+ let h=DEFS+`<rect width="800" height="800" fill="url(#rays)"/>
+ <g opacity=".35" fill="#fff">${[...Array(16)].map((_,i)=>`<path d="M400 400 L${400+700*Math.cos(i*Math.PI/8)} ${400+700*Math.sin(i*Math.PI/8)} L${400+700*Math.cos(i*Math.PI/8+.18)} ${400+700*Math.sin(i*Math.PI/8+.18)}Z"/>`).join('')}</g>`;
+ h+=jake(380,420,10.5,false);
+ s.innerHTML=h;}
+window.mode=location.hash.slice(1); (mode==='avatar'?avatar:banner)();
+</script></body></html>
