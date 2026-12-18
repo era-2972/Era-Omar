@@ -80,5 +80,49 @@ function avatar(){ // 800x800
  <g opacity=".35" fill="#fff">${[...Array(16)].map((_,i)=>`<path d="M400 400 L${400+700*Math.cos(i*Math.PI/8)} ${400+700*Math.sin(i*Math.PI/8)} L${400+700*Math.cos(i*Math.PI/8+.18)} ${400+700*Math.sin(i*Math.PI/8+.18)}Z"/>`).join('')}</g>`;
  h+=jake(380,420,10.5,false);
  s.innerHTML=h;}
-window.mode=location.hash.slice(1); (mode==='avatar'?avatar:banner)();
+
+// ===== serious variants =====
+const NV='#0A1830', CY='#5FD4F5';
+function icons(col,sw){return {
+ chick:(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${col}" stroke-width="${sw/k}" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse rx="36" ry="24"/><path d="M-34 6 Q-46 -6 -36 -16 Q-30 -22 -22 -18 M34 6 Q46 -6 36 -16 Q30 -22 22 -18 M-14 14 Q-22 30 -36 26 M14 14 Q22 30 36 26 M-20 -6 V12 M-7 -12 V16 M7 -12 V16 M20 -6 V12"/></g>`,
+ win:(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${col}" stroke-width="${sw/k}" stroke-linecap="round"><rect x="-34" y="-28" width="68" height="56"/><path d="M0 -28 V28 M-34 0 H34 M-26 -14 q8 -6 16 0 t16 0 M-6 14 q8 -6 16 0 t16 0"/></g>`,
+ fan:(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${col}" stroke-width="${sw/k}" stroke-linejoin="round"><circle r="30"/><circle r="5"/>${[0,120,240].map(a=>`<path transform="rotate(${a})" d="M0 -5 Q-14 -18 -4 -27 Q8 -20 3 -5Z"/>`).join('')}<path d="M0 30 V44 M-16 44 H16"/></g>`,
+ therm:(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${col}" stroke-width="${sw/k}"><path d="M-7 16 V-30 A7 7 0 0 1 7 -30 V16"/><circle cy="24" r="11"/><path d="M0 -18 V22" stroke-width="${sw*1.6/k}"/><path d="M10 -24 H16 M10 -14 H16 M10 -4 H16"/></g>`,
+ germ:(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${col}" stroke-width="${sw/k}" stroke-linecap="round"><rect x="-16" y="-8" width="32" height="16" rx="8"/><path d="M16 0 q6 -5 11 0 t11 0 M-16 0 q-6 5 -11 0 t-11 0"/></g>`}}
+const TT=(x,y,size,txt,fill,w=800,anchor='start',ls=-1)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="MS" font-weight="${w}" font-size="${size}" letter-spacing="${ls}" fill="${fill}">${txt}</text>`;
+const MONO=(x,y,size,txt,fill,anchor='start',ls=4)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="DejaVu Sans Mono" font-weight="700" font-size="${size}" letter-spacing="${ls}" fill="${fill}">${txt}</text>`;
+function corners(x0,y0,x1,y1,c,l=26,w=3){return `<g stroke="${c}" stroke-width="${w}" fill="none"><path d="M${x0} ${y0+l} V${y0} H${x0+l} M${x1-l} ${y0} H${x1} V${y0+l} M${x1} ${y1-l} V${y1} H${x1-l} M${x0+l} ${y1} H${x0} V${y1-l}"/></g>`}
+function jakeX(x,y,s){return jake(x,y,s,true).replace(/fill="[^"]*"/g,`fill="${NV}"`).replace(/stroke="#1d1d2b"/g,`stroke="${CY}"`).replace(/stroke="url\(#stripe\)"/g,`stroke="${NV}"`).replace(/stroke="#F7C948"/g,`stroke="${NV}"`).replace(/stroke="#fff"/g,`stroke="${CY}"`).replace(/stroke="#C9D1E6"/g,`stroke="${CY}"`)}
+const DARKBG=()=>`<defs><pattern id="bp" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0 H0 V32" fill="none" stroke="${CY}" stroke-opacity=".09" stroke-width="1"/></pattern>
+ <radialGradient id="gl" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#14315C"/><stop offset="1" stop-color="${NV}"/></radialGradient>
+ <linearGradient id="scan" x1="0" x2="1"><stop offset="0" stop-color="${CY}" stop-opacity="0"/><stop offset=".5" stop-color="${CY}" stop-opacity=".55"/><stop offset="1" stop-color="${CY}" stop-opacity="0"/></linearGradient></defs>`;
+function setV(w,h){const s=document.getElementById('s');s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.setAttribute('width',w);s.setAttribute('height',h);return s}
+function bannerA(jk){const s=setV(1280,720), I=icons(CY,2.6);
+ let h=DEFS+DARKBG()+`<rect width="1280" height="720" fill="url(#gl)"/><rect width="1280" height="720" fill="url(#bp)"/>`;
+ h+=`<g opacity=".55">${I.chick(150,360,1.7)}${I.win(1130,330,1.25)}${I.therm(1210,410,1)}${I.fan(110,170,1.1)}${I.germ(1080,560,1.3)}${I.win(250,590,.9)}${I.fan(1170,140,.9)}${I.germ(420,150,1)}${I.therm(880,600,.9)}</g>`;
+ h+=`<rect x="0" y="252" width="1280" height="3" fill="url(#scan)"/><rect x="0" y="466" width="1280" height="3" fill="url(#scan)"/>`;
+ const x0=jk?470:300;
+ if(jk){h+=jakeX(360,372,3.1).replace('<g ','<g opacity=".95" ')}
+ h+=corners(x0-16,266,1012,454,CY,22,3);
+ h+=MONO(x0+6,300,13,'● SCAN COMPLETE',CY);
+ h+=TT(x0+2,370,jk?62:74,'EVERYTHING','#fff')+TT(x0+2,jk?432:446,jk?62:74,'X-RAYED',CY);
+ if(jk) h+=MONO(992,300,12,'SIMPLE SCIENCE FOR EVERYDAY LIFE','#C9E9F7','end',2);
+ else h+=`<path d="M660 424 H992" stroke="${CY}" stroke-opacity=".5" stroke-width="2"/>`+MONO(992,446,14,'SIMPLE SCIENCE FOR EVERYDAY LIFE','#C9E9F7','end',2);
+ s.innerHTML=h}
+function bannerB(){const s=setV(1280,720), I=icons('#1d1d2b',2.4); const BG='#F3EFE7', RD='#D7322D';
+ let h=`<defs><pattern id="bg2" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0 H0 V32" fill="none" stroke="#1d1d2b" stroke-opacity=".06"/></pattern></defs><rect width="1280" height="720" fill="${BG}"/><rect width="1280" height="720" fill="url(#bg2)"/>`;
+ h+=`<g opacity=".7">${I.chick(150,360,1.6)}${I.win(1140,330,1.2)}${I.therm(1215,415,1)}${I.fan(110,170,1)}${I.germ(1090,570,1.2)}${I.fan(1170,140,.85)}${I.win(240,600,.85)}</g>`;
+ h+=`<rect x="300" y="276" width="10" height="178" fill="${RD}"/>`;
+ h+=TT(334,334,72,'EVERYTHING','#1d1d2b')+TT(334,410,72,'X-RAYED',RD);
+ h+=MONO(338,446,14,'SIMPLE SCIENCE FOR EVERYDAY LIFE','#1d1d2b','start',3);
+ s.innerHTML=h}
+function avatarA(){const s=setV(800,800);let h=DEFS+DARKBG()+`<rect width="800" height="800" fill="url(#gl)"/><rect width="800" height="800" fill="url(#bp)"/>`;
+ h+=`<g transform="translate(372 372)" fill="none" stroke="${CY}"><circle r="200" stroke-width="26"/><path d="M142 142 L250 250" stroke-width="54" stroke-linecap="round"/>
+ <path d="M-80 -80 L80 80 M80 -80 L-80 80" stroke="#fff" stroke-width="46" stroke-linecap="round"/></g>`; s.innerHTML=h}
+function avatarB(){const s=setV(800,800);let h=`<rect width="800" height="800" fill="#1d1d2b"/>`+TT(400,470,250,'XR','#F3EFE7',800,'middle',-8)+`<rect x="250" y="520" width="300" height="22" fill="#D7322D"/>`; s.innerHTML=h}
+function avatarC(){const s=setV(800,800);let h=DEFS+DARKBG()+`<rect width="800" height="800" fill="url(#gl)"/><rect width="800" height="800" fill="url(#bp)"/>`;
+ h+=jake(380,420,10.5,false).replace(/fill="[^"]*"/g,`fill="${NV}"`).replace(/stroke="#1d1d2b"/g,`stroke="${CY}"`).replace(/stroke="#F7C948"/g,`stroke="${NV}"`).replace(/stroke="#fff"/g,`stroke="${CY}"`).replace(/stroke="#C9D1E6"/g,`stroke="${CY}"`); s.innerHTML=h}
+const MODES={banner,avatar,bannerA:()=>bannerA(false),bannerC:()=>bannerA(true),bannerB,avatarA,avatarB,avatarC};
+window.mode=location.hash.slice(1); (MODES[mode]||banner)();
 </script></body></html>
