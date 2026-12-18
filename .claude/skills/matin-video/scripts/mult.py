@@ -270,11 +270,14 @@ def bath_events(data):
     for sc in data["scenes"]:
         a, t0, t1 = sc.get("act"), sc["t0"], sc["t1"]; d = t1 - t0
         if a == "hook":
-            ev += [(t0 + 0.02, "splash", 0), (t0 + 0.02, "thud", 0), (t0, "water", min(2.5, d), 0.55)]
+            ev += [(t0 + 0.02, "splash", 0), (t0 + 0.02, "thud", 0), (t0, "flush", min(3.0, d), 0.95)]
         if a in ("flush", "nodiff"):
-            ev += [(t0 + 0.05, "click", 0), (t0 + 0.15, "splash", 0), (t0 + 0.1, "water", min(3.0, d), 0.5)]
+            ev += [(t0 + 0.05, "click", 0), (t0 + 0.15, "splash", 0), (t0 + 0.1, "flush", min(3.2, d), 0.95)]
         if a == "preflush":
-            ev += [(t0 + 0.5, "water", 1.0, 0.18), (t0 + 1.6, "click", 0), (t0 + 1.7, "water", max(0.5, d - 1.7), 0.45)]
+            ev += [(t0 + 0.5, "water", 1.0, 0.18), (t0 + 1.6, "click", 0), (t0 + 1.7, "flush", max(0.6, d - 1.7), 0.8)]
+        if a in ("end", "end2"):
+            k = 0.0
+            while k < d - 0.3: ev.append((t0 + k, "spray", 0)); k += 1.5
         if a in ("brushonly", "clean"):
             k = 0.2
             while k < d - 0.2: ev.append((t0 + k, "rustle", 0)); k += 0.35
@@ -336,6 +339,21 @@ def room_sfx(dur, events, seed=11):
         elif kind == "splash":
             ln = int(0.45 * SR); tt = np.arange(ln) / SR; nz = rng.standard_normal(ln); nz = nz - lp(nz, 4)
             put(t, nz * np.exp(-tt * 9) * (1 + 0.5 * np.sin(2 * np.pi * 37 * tt)) * 0.22)
+        elif kind == "spray":
+            ln = int(0.5 * SR); tt = np.arange(ln) / SR; nz = rng.standard_normal(ln); nz = nz - lp(nz, 3)
+            put(t, nz * np.minimum(1, tt / 0.03) * np.exp(-np.maximum(0, tt - 0.3) * 18) * 0.16)
+        elif kind == "flush":
+            L, vol = max(0.5, e[2]), e[3]; ln = int(L * SR); tt = np.arange(ln) / SR
+            nz = rng.standard_normal(ln); rush = lp(nz, 3) - lp(nz, 40); rush /= (np.abs(rush).max() + 1e-9)
+            swell = np.minimum(1, tt / 0.25) * (0.75 + 0.25 * np.sin(2 * np.pi * 1.3 * tt)) * np.clip((L - tt) / 0.6, 0, 1)
+            low = lp(lp(nz, 60), 30); low /= (np.abs(low).max() + 1e-9)
+            sig = rush * 0.7 + low * 0.5
+            k = L * 0.45  # бульканье слива в конце
+            while k < L - 0.15:
+                bl = int(0.07 * SR); bt = np.arange(bl) / SR; f0 = rng.uniform(180, 520); i = int(k * SR)
+                sig[i:i + bl] += np.sin(2 * np.pi * (f0 * bt + 2500 * bt ** 2)) * np.exp(-bt * 45) * 1.2
+                k += rng.uniform(0.05, 0.14)
+            sig /= (np.abs(sig).max() + 1e-9); put(t, sig * swell * vol)
         elif kind in ("water", "sizzle"):
             L, vol = max(0.1, e[2]), e[3]; ln = int(L * SR); tt = np.arange(ln) / SR
             nz = rng.standard_normal(ln)
