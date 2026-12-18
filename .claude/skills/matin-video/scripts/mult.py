@@ -244,6 +244,25 @@ def room_events(data):
     return ev
 
 
+def kitchen_events(data):
+    """kitchen.html: су, шашырау, қуыру, басулар."""
+    ev = []; S = data["scenes"]
+    for sc in S:
+        a, t0, t1 = sc.get("act"), sc["t0"], sc["t1"]; d = t1 - t0
+        if a in ("wash", "micro", "splash", "spread", "cold", "hands"): ev.append((t0, "water", d, 0.16))
+        if a == "splash":
+            k = 0.05
+            while k < d: ev.append((t0 + k, "splash", 0)); k += 0.9
+        if a == "spread": ev.append((t0 + 0.1, "splash", 0))
+        if a == "stat": ev.append((t0 + 0.3, "thud", 0))
+        if a == "cook": ev += [(t0 + 1.0, "thud", 0), (t0 + 1.0, "sizzle", d - 1.0, 0.2)]
+        if a in ("hands", "end", "end2") and any(x.get("act") == "cook" for x in S): ev.append((t0, "sizzle", d, 0.06))
+    ev += [(0.55, "click", 0), (1.25, "click", 0)]
+    t = 2.2 + 4.6 + 0.6
+    while t < data["dur"] - 4: ev.append((t, "click", 0)); t += 5.5
+    return ev
+
+
 def room_sfx(dur, events, seed=11):
     rng = np.random.default_rng(seed); n = int((dur + 1) * SR); out = np.zeros(n)
     def put(t, x):
@@ -289,6 +308,16 @@ def room_sfx(dur, events, seed=11):
             ln = int(0.7 * SR); tt = np.arange(ln) / SR
             nz = rng.standard_normal(ln); nz = nz - lp(nz, 6)
             put(t, nz * np.sin(np.pi * tt / 0.7) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * tt)) * 0.08)
+        elif kind == "splash":
+            ln = int(0.45 * SR); tt = np.arange(ln) / SR; nz = rng.standard_normal(ln); nz = nz - lp(nz, 4)
+            put(t, nz * np.exp(-tt * 9) * (1 + 0.5 * np.sin(2 * np.pi * 37 * tt)) * 0.22)
+        elif kind in ("water", "sizzle"):
+            L, vol = max(0.1, e[2]), e[3]; ln = int(L * SR); tt = np.arange(ln) / SR
+            nz = rng.standard_normal(ln)
+            if kind == "water": nz = lp(nz, 3) - lp(nz, 40); nz *= 0.8 + 0.2 * np.sin(2 * np.pi * 5.3 * tt)
+            else: nz = (nz - lp(nz, 3)) * (rng.random(ln) < 0.08) * 3 + (nz - lp(nz, 6)) * 0.4
+            nz /= (np.abs(nz).max() + 1e-9); fade = np.minimum(1, np.minimum(tt / 0.3, (L - tt) / 0.3))
+            put(t, nz * fade * vol)
         elif kind in ("wind", "hum"):
             L, vol = max(0.1, e[2]), e[3]; ln = int(L * SR); tt = np.arange(ln) / SR
             if kind == "wind":
@@ -350,6 +379,7 @@ def mixdown(plan, data=None):
         bed = np.zeros(int((data["dur"] + 1) * SR))
         if P.get("sfx"): bed += sfx(data["dur"], ev) * P.get("sfx_volume", 0.5)
         if P.get("room_sfx"): bed += room_sfx(data["dur"], room_events(data))
+        if P.get("kitchen_sfx"): bed += room_sfx(data["dur"], kitchen_events(data))
         mus = os.path.join(wd, "music.wav")
         if P.get("music") == "auto": write_wav(mus, music(data["dur"] + 1))
         write_wav(mix, bed)
