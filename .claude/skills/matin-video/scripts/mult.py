@@ -249,14 +249,15 @@ def kitchen_events(data):
     ev = []; S = data["scenes"]
     for sc in S:
         a, t0, t1 = sc.get("act"), sc["t0"], sc["t1"]; d = t1 - t0
-        if a in ("wash", "micro", "splash", "spread", "cold", "hands"): ev.append((t0, "water", d, 0.16))
+        if a in ("wash", "micro", "splash", "spread", "cold", "double", "hands"): ev.append((t0, "water", d, 0.16))
+        if a in ("sinkstat", "stat"): ev.append((t0, "water", d, 0.05))
         if a == "splash":
             k = 0.05
             while k < d: ev.append((t0 + k, "splash", 0)); k += 0.9
         if a == "spread": ev.append((t0 + 0.1, "splash", 0))
-        if a == "stat": ev.append((t0 + 0.3, "thud", 0))
+        if a in ("stat", "sinkstat"): ev.append((t0 + 0.3, "thud", 0))
         if a == "cook": ev += [(t0 + 1.0, "thud", 0), (t0 + 1.0, "sizzle", d - 1.0, 0.2)]
-        if a in ("hands", "end", "end2") and any(x.get("act") == "cook" for x in S): ev.append((t0, "sizzle", d, 0.06))
+        if a in ("color", "board", "hands", "end", "end2") and any(x.get("act") == "cook" for x in S): ev.append((t0, "sizzle", d, 0.06))
     ev += [(0.55, "click", 0), (1.25, "click", 0)]
     t = 2.2 + 4.6 + 0.6
     while t < data["dur"] - 4: ev.append((t, "click", 0)); t += 5.5

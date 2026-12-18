@@ -7,8 +7,8 @@
  "vh": 640,
  "voice": {
   "model": "en_US-ryan-high",
-  "speed": 1.12,
-  "gap": 0.22
+  "speed": 1.03,
+  "gap": 0.3
  },
  "music": "auto",
  "music_volume": 0.12,
@@ -23,17 +23,25 @@
    "head": "YOU WASH *RAW CHICKEN?*"
   },
   {
-   "text": "Stop! Raw chicken can carry *salmonella.*",
+   "text": "Stop! About one in every twenty five packages of chicken at the store has *salmonella.*",
    "act": "micro",
    "cam": "sink",
    "head": "**STOP!** 🦠",
    "pills": [
     {
-     "txt": "SALMONELLA",
-     "x": 112,
+     "txt": "1 IN 25 PACKAGES",
+     "x": 96,
      "y": 134,
-     "at": "salmonella",
+     "at": "twenty",
      "rot": -4
+    },
+    {
+     "txt": "SALMONELLA",
+     "x": 120,
+     "y": 434,
+     "at": "salmonella",
+     "c": "w",
+     "rot": 3
     }
    ]
   },
@@ -73,13 +81,68 @@
    ]
   },
   {
-   "text": "In a USDA study, *26 percent* of people who washed chicken got its germs into their salad.",
-   "act": "stat",
-   "cam": "far",
-   "head": ""
+   "text": "Between forty and a hundred forty degrees, bacteria can *double* in as little as twenty minutes.",
+   "act": "double",
+   "cam": "sink",
+   "head": "*×2* EVERY 20 MIN",
+   "pills": [
+    {
+     "txt": "40–140°F = DANGER ZONE",
+     "x": 70,
+     "y": 134,
+     "at": "forty",
+     "rot": -3
+    },
+    {
+     "txt": "⏱ 20 MIN",
+     "x": 128,
+     "y": 432,
+     "at": "twenty",
+     "c": "w",
+     "rot": 3
+    }
+   ]
   },
   {
-   "text": "So *don't* wash it. Cook it to *165 degrees* inside.",
+   "text": "In a USDA test kitchen, germs were found in the sink *sixty percent* of the time after washing chicken. Even after cleaning, *fourteen percent* still had them.",
+   "act": "sinkstat",
+   "cam": "far",
+   "head": "",
+   "stat": [
+    {
+     "n": 60,
+     "of": 5,
+     "red": 3,
+     "txt": "of the time, germs were found<br>in the <b>SINK</b> after washing chicken",
+     "src": "USDA test-kitchen study · 2019"
+    },
+    {
+     "n": 14,
+     "of": 7,
+     "red": 1,
+     "at": "fourteen",
+     "txt": "still had germs<br>even <b>AFTER CLEANING</b>",
+     "src": "USDA test-kitchen study · 2019"
+    }
+   ]
+  },
+  {
+   "text": "And *twenty six percent* of people who washed it got germs into their salad.",
+   "act": "stat",
+   "cam": "far",
+   "head": "",
+   "stat": [
+    {
+     "n": 26,
+     "of": 4,
+     "red": 1,
+     "txt": "of people who washed raw chicken got its germs into their <b>SALAD</b>",
+     "src": "USDA test-kitchen study · 2019"
+    }
+   ]
+  },
+  {
+   "text": "So *don't* wash it. Cook it to *165 degrees* inside. Heat kills the germs.",
    "act": "cook",
    "cam": "pan",
    "head": "*DON'T* WASH IT",
@@ -95,10 +158,49 @@
    ]
   },
   {
-   "text": "Then wash your *hands.*",
+   "text": "And don't trust the *color.* Only a food thermometer can tell you it's safe.",
+   "act": "color",
+   "cam": "pan",
+   "head": "COLOR *≠* SAFE",
+   "pills": [
+    {
+     "txt": "👀 COLOR? ✗",
+     "x": 40,
+     "y": 160,
+     "at": "color",
+     "rot": -4
+    },
+    {
+     "txt": "🌡 THERMOMETER ✓",
+     "x": 150,
+     "y": 204,
+     "at": "thermometer",
+     "c": "g",
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "text": "Use a *separate* cutting board for raw meat.",
+   "act": "board",
+   "cam": "far",
+   "head": ""
+  },
+  {
+   "text": "Then wash your *hands* with soap for twenty seconds.",
    "act": "hands",
    "cam": "sink",
-   "head": "WASH YOUR *HANDS* 🧼"
+   "head": "WASH YOUR *HANDS* 🧼",
+   "pills": [
+    {
+     "txt": "🧼 SOAP + 20 SEC",
+     "x": 110,
+     "y": 432,
+     "at": "twenty",
+     "c": "g",
+     "rot": -3
+    }
+   ]
   },
   {
    "text": "*Like* and *subscribe* for more!",

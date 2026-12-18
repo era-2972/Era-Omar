@@ -31,8 +31,12 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#0A1330}
 #stat .t{font:800 17px/1.25 MS;margin-top:4px}
 #stat .t b{color:var(--yel)}
 #stat .src{display:inline-block;margin-top:10px;font:600 11px 'DejaVu Sans Mono',monospace;color:#9fb0e0;border:1.5px solid #3a4c8a;border-radius:6px;padding:3px 8px}
-#ppl{display:flex;justify-content:center;gap:14px;margin:12px 0 4px}
+#ppl{display:flex;justify-content:center;gap:8px;margin:12px 0 4px}
 #end{left:0;right:0;top:170px;text-align:center}
+#boards{left:0;right:0;top:170px;text-align:center}
+.bd{display:inline-block;width:132px;height:150px;margin:0 6px;border:4px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);color:#fff;font:900 italic 18px/1.25 MS;padding-top:30px;position:relative}
+.bd:after{content:'';position:absolute;right:14px;top:12px;width:16px;height:16px;border-radius:50%;background:#0B1020;opacity:.5}
+.bd{font-size:17px}
 .btn{display:inline-flex;align-items:center;gap:9px;font:900 italic 24px MS;padding:12px 22px;border:3.5px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);margin:10px}
 #like{background:#fff;color:var(--ink)} #subs{background:var(--red);color:#fff}
 #cursor{position:absolute;width:44px;height:44px;opacity:0}
@@ -61,6 +65,7 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#0A1330}
   <g fill="#E07F90"><circle cx="-12" cy="2" r="1.6"/><circle cx="-4" cy="9" r="1.6"/><circle cx="8" cy="3" r="1.6"/><circle cx="16" cy="10" r="1.6"/><circle cx="2" cy="-6" r="1.6"/><circle cx="-18" cy="10" r="1.6"/></g>
   <ellipse cx="-10" cy="-10" rx="10" ry="4" fill="#fff" opacity=".45"/>
  </g>
+ <pattern id="stripe" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#6FA8DC"/><path d="M0 0 V9" stroke="#fff" stroke-width="2.6"/></pattern>
  <g id="germ"><path d="M14 0 q6 -5 11 0 t11 0" fill="none" stroke="#FF8A8A" stroke-width="2" stroke-linecap="round"/><path d="M-14 0 q-6 5 -11 0 t-11 0" fill="none" stroke="#FF8A8A" stroke-width="2" stroke-linecap="round"/>
   <rect x="-16" y="-7" width="32" height="14" rx="7" fill="#E5322D" stroke="#0B1020" stroke-width="2.4"/><ellipse cx="-4" cy="-3" rx="7" ry="2" fill="#fff" opacity=".5"/></g>
  <clipPath id="lensClip"><circle cx="0" cy="0" r="1"/></clipPath>
@@ -79,8 +84,9 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#0A1330}
 <g id="lens" opacity="0"></g>
 </svg>
 <div id="dim"></div>
-<div id="stat" class="ov"><div class="n" id="statN">0%</div><div id="ppl"></div>
- <div class="t">of people who washed raw chicken got its germs into their <b>SALAD</b></div><div class="src">USDA test-kitchen study · 2019</div></div>
+<div id="stat" class="ov"><div class="n" id="statN">0%</div><div id="ppl"></div><div class="t" id="statT"></div><div class="src" id="statS"></div></div>
+<div id="boards" class="ov"><div class="bd" id="bd1" style="background:#E5322D">🍗<br>RAW MEAT</div><div class="bd" id="bd2" style="background:#2FA866">🥬<br>VEGGIES</div>
+ <div style="font:900 italic 24px/1.1 MS;color:#fff;margin-top:18px;text-shadow:2px 2px 0 #0B1020">SEPARATE <span style="color:#FFD84A">BOARDS</span></div></div>
 <div id="end" class="ov"><div><span class="btn" id="like">👍 LIKE</span></div><div><span class="btn" id="subs">SUBSCRIBE 🔔</span></div></div>
 <div id="share" class="ov"><div class="btn" style="background:#fff;color:#0B1020;font-size:27px">📲 SEND THIS</div>
  <div style="font:900 italic 22px/1.15 MS;color:#fff;margin-top:14px;text-shadow:2px 2px 0 #0B1020">to someone who still<br><span style="color:#FFD84A">washes chicken</span></div></div>
@@ -108,24 +114,23 @@ function build(){
   el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},g); el('line',{x1:c[0],y1:c[1],x2:d[0],y2:d[1]},g);}
  // Jake (behind counter)
  const j=$('#jake');
- j.innerHTML=`<g id="jbody">
-  <path d="M104 372 Q104 318 150 312 Q196 318 196 372 Z" fill="#3E8EDE" stroke="#0B1020" stroke-width="3.5"/>
-  <path d="M128 318 L128 372 L172 372 L172 318 Q150 326 128 318Z" fill="#F4F4F4" stroke="#0B1020" stroke-width="3"/>
-  <path d="M128 318 Q150 300 172 318" fill="none" stroke="#0B1020" stroke-width="3"/>
-  <rect x="142" y="292" width="16" height="18" fill="#F2C29B" stroke="#0B1020" stroke-width="3"/>
+ const SK='#F2C29B', HR='#4A2E1C';
+ j.innerHTML=`<g id="jbody" stroke="#0B1020" stroke-linejoin="round">
+  <path d="M106 376 Q104 320 150 312 Q196 320 194 376 Z" fill="url(#stripe)" stroke-width="3.5"/>
+  <path d="M138 312 L150 326 L162 312" fill="none" stroke-width="3"/>
+  <rect x="143" y="294" width="14" height="18" fill="${SK}" stroke-width="3"/>
   </g>
-  <g id="jhead">
-  <circle cx="150" cy="266" r="29" fill="#F2C29B" stroke="#0B1020" stroke-width="3.5"/>
-  <circle cx="121" cy="270" r="6" fill="#F2C29B" stroke="#0B1020" stroke-width="3"/><circle cx="179" cy="270" r="6" fill="#F2C29B" stroke="#0B1020" stroke-width="3"/>
-  <path d="M120 262 Q118 232 148 232 Q182 230 181 262 Q172 246 152 250 Q134 244 120 262Z" fill="#5A3420" stroke="#0B1020" stroke-width="3.2" stroke-linejoin="round"/>
-  <path d="M146 233 Q150 222 160 226" fill="none" stroke="#0B1020" stroke-width="3" stroke-linecap="round"/>
-  <path id="browL" d="M131 255 Q138 251 145 254" fill="none" stroke="#3a2214" stroke-width="3.2" stroke-linecap="round"/>
-  <path id="browR" d="M155 254 Q162 251 169 255" fill="none" stroke="#3a2214" stroke-width="3.2" stroke-linecap="round"/>
-  <g id="eyes"><ellipse cx="139" cy="265" rx="4.2" ry="5" fill="#0B1020"/><ellipse cx="161" cy="265" rx="4.2" ry="5" fill="#0B1020"/>
-   <circle cx="140.5" cy="263" r="1.4" fill="#fff"/><circle cx="162.5" cy="263" r="1.4" fill="#fff"/></g>
-  <circle cx="132" cy="277" r="4" fill="#F08A7A" opacity=".45"/><circle cx="168" cy="277" r="4" fill="#F08A7A" opacity=".45"/>
-  <path id="mouth" d="" fill="#8E1E2E" stroke="#0B1020" stroke-width="2.6" stroke-linejoin="round"/>
-  </g>`;
+  <g id="jhead" stroke="#0B1020"><g transform="translate(150 266) scale(1.62)" stroke-width="1.9">
+  <ellipse cx="-17" cy="2" rx="4" ry="6" fill="${SK}"/><ellipse cx="17" cy="2" rx="4" ry="6" fill="${SK}"/>
+  <path d="M-17 -2 C-17 18 -9 24 0 24 C9 24 17 18 17 -2 C17 -16 9 -22 0 -22 C-9 -22 -17 -16 -17 -2Z" fill="${SK}"/>
+  <path d="M-19 0 C-22 -22 -4 -30 6 -28 C18 -26 24 -14 20 0 C18 -8 14 -12 8 -14 C0 -8 -10 -9 -14 -12 C-16 -8 -18 -4 -19 0Z" fill="${HR}"/>
+  <path d="M-10 -24 C-6 -34 12 -36 18 -26 C12 -28 4 -28 -2 -24Z" fill="${HR}"/>
+  <path id="browL" d="M-11 -8 Q-7 -11 -3 -8" fill="none" stroke-width="2"/><path id="browR" d="M3 -8 Q7 -11 11 -8" fill="none" stroke-width="2"/>
+  <g id="eyes"><ellipse cx="-6" cy="0" rx="3" ry="3.6" fill="#fff" stroke-width="1.4"/><ellipse cx="6" cy="0" rx="3" ry="3.6" fill="#fff" stroke-width="1.4"/>
+   <circle cx="-5.5" cy="0.6" r="1.7" fill="#1d1d2b" stroke="none"/><circle cx="6.5" cy="0.6" r="1.7" fill="#1d1d2b" stroke="none"/></g>
+  <path id="mouth" d="" fill="#8E2430" stroke-width="1.4"/>
+  <ellipse cx="-10" cy="8" rx="3" ry="1.8" fill="#F0907E" stroke="none" opacity=".5"/><ellipse cx="10" cy="8" rx="3" ry="1.8" fill="#F0907E" stroke="none" opacity=".5"/>
+  </g></g>`;
  // counter island
  const c=$('#counter'), H=105;
  el('polygon',{points:pts([P(0,100),P(200,100),P(200,100,H),P(0,100,H)]),fill:'#4A5C96',stroke:'#0B1020','stroke-width':3.5,'stroke-linejoin':'round'},c);
@@ -182,7 +187,7 @@ function wt(s,w){const x=s.words.find(o=>o.w.toLowerCase().replace(/[^a-z0-9%]/g
 function setup(data){D=data; build();
  for(const s of D.scenes){s.els=[]; if(s.head) s.els.push({t:s.t0+0.12,kind:'pop'});
   if(s.act==='spread') for(const w of ['sink','counter','towel','salad']) s.els.push({t:wt(s,w),kind:'pop'});
-  if(s.act==='stat') s.els.push({t:s.t0+0.35,kind:'stamp'});
+  if(s.stat) for(const p of s.stat) s.els.push({t:p.at?wt(s,p.at):s.t0+0.35,kind:'stamp'});
   if(s.act==='cook') s.els.push({t:s.t1-1.0,kind:'stamp'});
   if(s.act==='end'){s.els.push({t:wt(s,'like'),kind:'pop'}); s.els.push({t:wt(s,'subscribe'),kind:'pop'});}
  }
@@ -208,13 +213,19 @@ function draw(t){
  for(let i=0;i<ch.length;i++) if(t>=ch[i][0].t-0.08) ci=i;
  const cur=ch[ci]||[]; const sub=$('#sub');
  sub.innerHTML=cur.map(w=>{const p=clamp((t-w.t)/0.14);return `<span class="${w.e?'e':''}" style="opacity:${0.35+0.65*p};transform:scale(${t>=w.t?1+0.12*(1-p):1})">${w.w}${w.p||''}</span>`}).join(' ');
- const subTop={stat:520,end:520,end2:520}[act]||486; sub.style.top=subTop+'px';
+ const subTop={stat:520,sinkstat:520,board:520,end:520,end2:520}[act]||486; sub.style.top=subTop+'px';
  // dim + overlays
- const dimOn={stat:.78,end:.8,end2:.8}[act]||0; const dk=clamp(ts/0.35); const dprev=prev?({stat:.78,end:.8,end2:.8}[prev.act]||0):0;
+ const dimOn={stat:.78,sinkstat:.78,board:.72,end:.8,end2:.8}[act]||0; const dk=clamp(ts/0.35); const dprev=prev?({stat:.78,sinkstat:.78,board:.72,end:.8,end2:.8}[prev.act]||0):0;
  $('#dim').style.opacity=lerp(dprev,dimOn,dk);
- ov('#stat',act==='stat',ts); ov('#end',act==='end',ts); ov('#share',act==='end2',ts);
+ ov('#stat',act==='stat'||act==='sinkstat',ts); ov('#boards',act==='board',ts); ov('#end',act==='end',ts); ov('#share',act==='end2',ts);
  $('#disc').style.opacity=(act==='end'||act==='end2')?clamp(ts/0.4):0;
- if(act==='stat'){const n=Math.round(26*eo(clamp((ts-0.2)/0.9))); $('#statN').textContent=n+'%';}
+ if(s.stat){const ph=s.stat.filter(p=>!p.at||t>=wt(s,p.at)-0.15); const p=ph[ph.length-1]||s.stat[0]; const pi=s.stat.indexOf(p); const t0=pi?wt(s,p.at)-0.15:s.t0+0.2;
+  const n=Math.round(p.n*eo(clamp((t-t0)/0.8))); $('#statN').textContent=n+'%';
+  const key=si+'_'+pi; const st=$('#stat'); if(st.dataset.k!=key){st.dataset.k=key; $('#statT').innerHTML=p.txt; $('#statS').textContent=p.src||'';
+   let pp=''; for(let i=0;i<p.of;i++){const red=i<p.red; pp+=`<svg width="34" height="46" viewBox="0 0 40 54"><circle cx="20" cy="12" r="10" fill="${red?'#E5322D':'#DCE4FA'}" stroke="#0B1020" stroke-width="3"/><path d="M3 52 Q3 26 20 26 Q37 26 37 52Z" fill="${red?'#E5322D':'#DCE4FA'}" stroke="#0B1020" stroke-width="3"/></svg>`} $('#ppl').innerHTML=pp;}
+  $('#statN').style.transform=`scale(${1+0.15*Math.exp(-(t-t0)*5)})`;
+  [...$('#ppl').children].forEach((e,i)=>{const k=clamp((t-t0-0.3-i*0.08)/0.25); e.style.transform=`translateY(${(1-eob(k))*20}px) scale(${0.5+0.5*eob(k)})`; e.style.opacity=k;});}
+ if(act==='board'){const k1=eob(clamp((ts-0.1)/0.4)), k2=eob(clamp((ts-0.35)/0.4)); $('#bd1').style.transform=`translateX(${(1-k1)*-220}px) rotate(${-4+Math.sin(t*2)*2}deg)`; $('#bd2').style.transform=`translateX(${(1-k2)*220}px) rotate(${4+Math.sin(t*2+1)*2}deg)`;}
  if(act==='end'){const tl=wt(s,'like'), tsb=wt(s,'subscribe'); const cur=$('#cursor'); cur.style.opacity=clamp(ts/0.3);
   const tgt=t<tsb-0.35?[150,212]:[232,292]; const from=t<tsb-0.35?[280,420]:[150,212]; const mk=eio(clamp((t-(t<tsb-0.35?tl-0.6:tsb-0.6))/0.5));
   cur.style.left=lerp(from[0],tgt[0],mk)+'px'; cur.style.top=lerp(from[1],tgt[1],mk)+'px';
@@ -234,27 +245,27 @@ function draw(t){
 function ov(q,on,ts){const e=$(q); const k=clamp(ts/0.35); e.style.opacity=on?k:0; e.style.transform=`scale(${on?0.7+0.3*eob(k):1})`}
 function chickPos(t,s,ts,act){
  const sink=[150,380], pan=[P(165,60)[0],P(165,60)[1]-14];
- if(act==='cook'||act==='hands'||act==='end'||act==='end2'){ if(act!=='cook') return pan; const k=eio(clamp((ts-0.3)/0.7)); return [lerp(sink[0],pan[0],k),lerp(sink[1],pan[1],k)-Math.sin(Math.PI*k)*40]}
+ if(['cook','color','board','hands','end','end2'].includes(act)){ if(act!=='cook') return pan; const k=eio(clamp((ts-0.3)/0.7)); return [lerp(sink[0],pan[0],k),lerp(sink[1],pan[1],k)-Math.sin(Math.PI*k)*40]}
  return sink;
 }
 function drawJake(t,s,ts,act,prev){
  const env=D.env[Math.min(D.env.length-1,Math.floor(t*D.fps))]||0; const op=Math.round(env*11);
- $('#mouth').setAttribute('d',`M140 283 Q150 ${284+op} 160 283 Q150 ${285+Math.min(3,op*.3)} 140 283Z`);
- const blink=((t%3.4)<0.12)?0.1:1; $('#eyes').setAttribute('transform',`translate(0 ${265*(1-blink)}) scale(1 ${blink})`);
+ const o2=env*7; $('#mouth').setAttribute('d',`M-5 12 Q0 ${14+o2} 5 12 Q0 ${12.5+o2*.25} -5 12Z`);
+ const blink=((t%3.4)<0.12)?0.1:1; $('#eyes').setAttribute('transform',`scale(1 ${blink})`);
  const bob=Math.sin(t*2.2)*1.5; $('#jhead').setAttribute('transform',`translate(${Math.sin(t*1.1)*2} ${bob}) rotate(${Math.sin(t*1.3)*3+(env>.3?Math.sin(t*9)*1.5:0)} 150 290)`); $('#jbody').setAttribute('transform',`translate(${Math.sin(t*1.1)*1.5} ${Math.sin(t*2.2+.5)*1}) `);
- const shocked=['cold','stat','spread'].includes(act); $('#browL').setAttribute('d',shocked?'M131 252 Q138 246 145 251':'M131 255 Q138 251 145 254'); $('#browR').setAttribute('d',shocked?'M155 251 Q162 246 169 252':'M155 254 Q162 251 169 255');
+ const shocked=['cold','stat','spread','sinkstat','double'].includes(act); $('#browL').setAttribute('d',shocked?'M-11 -11 Q-7 -15 -3 -11':'M-11 -8 Q-7 -11 -3 -8'); $('#browR').setAttribute('d',shocked?'M3 -11 Q7 -15 11 -11':'M3 -8 Q7 -11 11 -8');
  // arms
  const SL=[122,326], SR=[178,326]; const cp=chickPos(t,s,ts,act);
- let L,R; const holding=['wash','micro','splash','spread','cold'].includes(act)||(act==='cook'&&ts<1.0);
+ let L,R; const holding=['wash','micro','splash','spread','cold','double','sinkstat','stat'].includes(act)||(act==='cook'&&ts<1.0);
  if(holding){L=[cp[0]-30,cp[1]+4]; R=[cp[0]+30,cp[1]+4];}
  else if(act==='hands'){const r=Math.sin(t*14)*6; const hc=[150,382]; L=[hc[0]-12+r,hc[1]]; R=[hc[0]+12-r,hc[1]+2];}
- else if(act==='cook'){L=[118,392]; R=[lerp(cp[0]+30,232,clamp((ts-1)/0.4)),lerp(cp[1],388,clamp((ts-1)/0.4))];}
+ else if(act==='cook'||act==='color'){L=[118,392]; R=act==='color'?[232+Math.sin(t*3)*4,388]:[lerp(cp[0]+30,232,clamp((ts-1)/0.4)),lerp(cp[1],388,clamp((ts-1)/0.4))];}
  else {L=[120,396]; R=[206+Math.sin(t*3)*6,300+Math.sin(t*2.4)*8];}
  const A=$('#arms'); let html='';
  for(const [S,Hd,sd] of [[SL,L,-1],[SR,R,1]]){const ex=(S[0]+Hd[0])/2+sd*14, ey=(S[1]+Hd[1])/2+12;
   const d=`M${S[0]} ${S[1]} Q${ex} ${ey} ${Hd[0]} ${Hd[1]}`;
-  html+=`<path d="${d}" fill="none" stroke="#0B1020" stroke-width="17" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#3E8EDE" stroke-width="11" stroke-linecap="round"/>`;}
- const showChick=!(act==='cook'&&ts>=1.0)&&!['cook','hands','end','end2'].includes(act)||(act==='cook'&&ts<1.0);
+  html+=`<path d="${d}" fill="none" stroke="#0B1020" stroke-width="17" stroke-linecap="round"/><path d="${d}" fill="none" stroke="url(#stripe)" stroke-width="11" stroke-linecap="round"/>`;}
+ const showChick=!['cook','color','board','hands','end','end2'].includes(act)||(act==='cook'&&ts<1.0);
  if(showChick) html+=`<use href="#chick" transform="translate(${cp[0]},${cp[1]}) rotate(${holding?Math.sin(t*5)*4:0})"/>`;
  for(const Hd of [L,R]) html+=`<circle cx="${Hd[0]}" cy="${Hd[1]}" r="8.5" fill="#F2C29B" stroke="#0B1020" stroke-width="3"/>`;
  if(act==='hands'){for(let i=0;i<9;i++){const ph=(t*0.9+rnd(i))%1; const x=126+48*rnd(i+20)+Math.sin(t*3+i)*4, y=382-ph*55;
@@ -262,7 +273,7 @@ function drawJake(t,s,ts,act,prev){
  A.innerHTML=html;
 }
 function drawWater(t,s,ts,act){
- const on=['wash','micro','splash','spread','cold','hands'].includes(act); const sp=[150,332]; const top=sp[1]+2, cp=chickPos(t,s,ts,act);
+ const on=['wash','micro','splash','spread','cold','double','sinkstat','stat','hands'].includes(act); const sp=[150,332]; const top=sp[1]+2, cp=chickPos(t,s,ts,act);
  const bot=act==='hands'?372:cp[1]-20; const g=$('#stream'); const pool=$('#pool'); const fl=P(61,51,26);
  let ph='';
  if(on){ for(let i=0;i<3;i++){const q=((t*0.8+i/3)%1); ph+=`<ellipse cx="${fl[0]}" cy="${fl[1]}" rx="${8+q*40}" ry="${4.5+q*22}" fill="none" stroke="#DDF3FF" stroke-width="2" opacity="${(1-q)*0.8}"/>`;}
@@ -297,21 +308,22 @@ function drawSpots(t,s,ts,act){
  g.innerHTML=h;
 }
 function drawLens(t,s,ts,act){
- const g=$('#lens'); const on=act==='micro'||act==='cold'; if(!on){g.setAttribute('opacity',0);return}
- const k=eob(clamp(ts/0.5)); const R=act==='micro'?128:70; const cx=act==='micro'?180:268, cy=act==='micro'?300:262;
+ const g=$('#lens'); const on=act==='micro'||act==='cold'||act==='double'; if(!on){g.setAttribute('opacity',0);return}
+ const k=eob(clamp(ts/0.5)); const big=act!=='cold'; const R=big?128:70; const cx=big?180:268, cy=big?300:262;
  g.setAttribute('opacity',clamp(ts/0.2));
  let h=`<g transform="translate(${cx},${cy}) scale(${k})"><circle r="${R+8}" fill="#0B1020"/><clipPath id="lc"><circle r="${R}"/></clipPath><g clip-path="url(#lc)">
   <rect x="${-R}" y="${-R}" width="${2*R}" height="${2*R}" fill="#F2A3B1"/>`;
  for(let i=-6;i<7;i++){const o=(t*6)%22; h+=`<path d="M${-R-20+i*22+o} ${R} Q${-R+i*22+o} 0 ${-R+30+i*22+o} ${-R}" fill="none" stroke="#F8C3CC" stroke-width="7" opacity=".8"/>`;}
- const n=act==='micro'?6:3; for(let i=0;i<n;i++){const gx=(rnd(i+1)-.5)*R*1.3+Math.sin(t*2+i)*6, gy=(rnd(i+11)-.5)*R*1.2+Math.cos(t*1.7+i)*5, sc=act==='micro'?1.5:1.1;
+ const dbl=act==='double'?Math.pow(2,Math.min(5,Math.floor(clamp((ts-0.4)/(s.t1-s.t0-1.0))*6))):0; const n=act==='micro'?6:act==='double'?dbl:3; for(let i=0;i<n;i++){const gx=(rnd(i+1)-.5)*R*1.3+Math.sin(t*2+i)*6, gy=(rnd(i+11)-.5)*R*1.2+Math.cos(t*1.7+i)*5, sc=act==='micro'?1.5:act==='double'?Math.max(0.7,1.5-n*0.025):1.1;
   h+=`<circle cx="${gx}" cy="${gy}" r="${26*sc}" fill="url(#glowR)"/><use href="#germ" transform="translate(${gx},${gy}) rotate(${rnd(i+4)*180+Math.sin(t*4+i)*12}) scale(${sc})"/>`;}
  h+=`</g><circle r="${R}" fill="none" stroke="#DCE6FF" stroke-width="5"/><circle r="${R+8}" fill="none" stroke="#0B1020" stroke-width="3"/>`;
- if(act==='micro') h+=`<g transform="translate(${-R+30},${R-26})"><line x1="0" y1="0" x2="34" y2="0" stroke="#0B1020" stroke-width="3"/><text x="40" y="5" font-family="DejaVu Sans Mono" font-size="12" font-weight="700" fill="#0B1020">1 µm</text></g>`;
+ if(act==='double') h+=`<g transform="translate(0,${R-34})"><rect x="-38" y="-18" width="76" height="34" rx="10" fill="#0B1020"/><text x="0" y="8" text-anchor="middle" font-family="MS" font-weight="900" font-style="italic" font-size="22" fill="#FFD84A">×${dbl}</text></g>`;
+ if(act==='micro'||act==='double') h+=`<g transform="translate(${-R+30},${R-26})"><line x1="0" y1="0" x2="34" y2="0" stroke="#0B1020" stroke-width="3"/><text x="40" y="5" font-family="DejaVu Sans Mono" font-size="12" font-weight="700" fill="#0B1020">1 µm</text></g>`;
  h+='</g>'; g.innerHTML=h;
 }
 function drawCook(t,s,ts,act,prev){
  const fl=$('#flame'), th=$('#therm'); const bc=P(165,60);
- const cooking=act==='cook', after=['hands','end','end2'].includes(act);
+ const cooking=act==='cook', after=['color','board','hands','end','end2'].includes(act);
  fl.setAttribute('opacity',cooking?clamp(ts/0.4):after?1:0);
  let f=''; for(let i=0;i<10;i++){const a=i/10*Math.PI*2; const x=bc[0]+Math.cos(a)*30, y=bc[1]+Math.sin(a)*17+6; const hh=10+5*Math.sin(t*18+i*1.7);
   f+=`<path d="M${x-5} ${y} Q${x} ${y-hh*1.6} ${x+5} ${y} Z" fill="#FF8A1E" stroke="#0B1020" stroke-width="1.5"/><path d="M${x-2.5} ${y} Q${x} ${y-hh*.8} ${x+2.5} ${y} Z" fill="#FFE04A"/>`;}
