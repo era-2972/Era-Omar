@@ -249,8 +249,8 @@ def kitchen_events(data):
     ev = []; S = data["scenes"]
     for sc in S:
         a, t0, t1 = sc.get("act"), sc["t0"], sc["t1"]; d = t1 - t0
-        if a in ("wash", "micro", "splash", "spread", "cold", "double", "hands"): ev.append((t0, "water", d, 0.16))
-        if a in ("sinkstat", "stat"): ev.append((t0, "water", d, 0.05))
+        if a in ("wash", "micro", "splash", "spread", "cold", "double", "hands"): ev.append((t0, "water", d, 0.32))
+        if a in ("sinkstat", "stat"): ev.append((t0, "water", d, 0.1))
         if a == "splash":
             k = 0.05
             while k < d: ev.append((t0 + k, "splash", 0)); k += 0.9
@@ -315,7 +315,14 @@ def room_sfx(dur, events, seed=11):
         elif kind in ("water", "sizzle"):
             L, vol = max(0.1, e[2]), e[3]; ln = int(L * SR); tt = np.arange(ln) / SR
             nz = rng.standard_normal(ln)
-            if kind == "water": nz = lp(nz, 3) - lp(nz, 40); nz *= 0.8 + 0.2 * np.sin(2 * np.pi * 5.3 * tt)
+            if kind == "water":
+                nz = lp(nz, 2) - lp(nz, 24); nz *= 0.75 + 0.25 * np.sin(2 * np.pi * 5.3 * tt) * np.sin(2 * np.pi * 0.9 * tt + 1)
+                nz /= (np.abs(nz).max() + 1e-9)
+                k = 0.0  # бульканье: короткие «плюх»-чирпы, как вода бьётся о раковину
+                while k < L - 0.1:
+                    bl = int(0.05 * SR); bt = np.arange(bl) / SR; f0 = rng.uniform(350, 1100)
+                    i = int(k * SR); nz[i:i + bl] += np.sin(2 * np.pi * (f0 * bt + 4000 * bt ** 2)) * np.exp(-bt * 70) * 0.9
+                    k += rng.uniform(0.06, 0.2)
             else: nz = (nz - lp(nz, 3)) * (rng.random(ln) < 0.08) * 3 + (nz - lp(nz, 6)) * 0.4
             nz /= (np.abs(nz).max() + 1e-9); fade = np.minimum(1, np.minimum(tt / 0.3, (L - tt) / 0.3))
             put(t, nz * fade * vol)
