@@ -161,9 +161,9 @@ const CAM={wide:[180,330,1.0],toilet:[205,342,1.18],sink:[282,250,1.35],seat:[21
 function camOf(s){return CAM[s.cam]||CAM.wide}
 function wt(s,w){const x=s.words.find(o=>o.w.toLowerCase().replace(/[^a-z0-9%]/g,'').startsWith(w));return x?x.t:s.t0+0.3}
 function setup(data){D=data; build();
- if(D.cover){const st=document.createElement('style'); st.textContent=`#sub,#mcur,#pills,#timer{visibility:hidden!important}
-  #head{top:64px!important;font-size:37px!important;line-height:1.04!important;opacity:1!important}
-  #cvl{position:absolute;left:50%;top:572px;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;background:#E5322D;color:#fff;font:900 italic 17px MS;padding:9px 16px;border:3.5px solid #1d1d2b;border-radius:999px;box-shadow:5px 5px 0 #1d1d2b}`;
+ if(D.cover){const st=document.createElement("style"); st.textContent=`#sub,#mcur,#pills,#timer,#meter{visibility:hidden!important}
+  #head{top:64px!important;font-size:31px!important;line-height:1.04!important;opacity:1!important}
+  #cvl{position:absolute;left:50%;top:574px;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;background:#E5322D;color:#fff;font:900 italic 15px MS;padding:9px 16px;border:3.5px solid #1d1d2b;border-radius:999px;box-shadow:5px 5px 0 #1d1d2b}`;
   document.head.appendChild(st); const l=document.createElement('div'); l.id='cvl'; l.textContent=D.coverLabel||''; $('#stage').appendChild(l);}
  for(const s of D.scenes){s.els=[]; if(s.head) s.els.push({t:s.t0+0.12,kind:'pop'});
   for(const p of (s.pills||[])) s.els.push({t:p.at?wt(s,p.at):s.t0+0.4,kind:'pop'});
