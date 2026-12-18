@@ -1,0 +1,128 @@
+{
+ "name": "toilet-flush-40",
+ "lang": "en",
+ "audio": ".matin/toilet-flush-40/voice.wav",
+ "page": "bathroom.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.0,
+  "gap": 0.38
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "bath_sfx": true,
+ "scenes": [
+  {
+   "text": "Closing the toilet lid *doesn't do* what you think.",
+   "act": "hook",
+   "cam": "wide",
+   "head": "THE LID *WON'T SAVE YOU* 🤢"
+  },
+  {
+   "text": "Do you flush with the *lid up?*",
+   "act": "intro",
+   "cam": "bowl",
+   "head": "YOU FLUSH WITH THE *LID UP?*"
+  },
+  {
+   "text": "Every flush shoots an *invisible cloud* of tiny droplets into the air.",
+   "act": "flush",
+   "cam": "toilet",
+   "head": "**INVISIBLE CLOUD**"
+  },
+  {
+   "text": "Scientists at CU Boulder lit it up with *green lasers.*",
+   "act": "laser",
+   "cam": "wide",
+   "head": "*GREEN LASERS* 🟢",
+   "pills": [
+    {
+     "txt": "CU BOULDER · 2022",
+     "x": 22,
+     "y": 176,
+     "at": "boulder",
+     "c": "w",
+     "rot": -4
+    }
+   ]
+  },
+  {
+   "text": "The droplets shot up *five feet* in just *eight seconds.*",
+   "act": "height",
+   "cam": "wide",
+   "head": "*1.5 m* IN **8 SEC**"
+  },
+  {
+   "text": "So just *close the lid,* right?",
+   "act": "lid",
+   "cam": "toilet",
+   "head": "JUST CLOSE *THE LID?*"
+  },
+  {
+   "text": "*Not so fast.* In a 2024 study from the University of Arizona...",
+   "act": "twist",
+   "cam": "wide",
+   "head": "**NOT SO FAST**",
+   "pills": [
+    {
+     "txt": "UNIV. OF ARIZONA · 2024",
+     "x": 22,
+     "y": 176,
+     "at": "university",
+     "c": "w",
+     "rot": -4
+    }
+   ]
+  },
+  {
+   "text": "...closing the lid made *no real difference* to germs on bathroom surfaces.",
+   "act": "nodiff",
+   "cam": "wide",
+   "head": "**NO REAL DIFFERENCE**"
+  },
+  {
+   "text": "The dirtiest spot? *The toilet seat.*",
+   "act": "seat",
+   "cam": "seat",
+   "head": "DIRTIEST: **THE SEAT**"
+  },
+  {
+   "text": "What actually worked: *disinfectant* plus the brush. It removed more than *ninety nine point nine nine percent* of the test virus.",
+   "act": "clean",
+   "cam": "toilet",
+   "head": "*DISINFECTANT* + BRUSH",
+   "pills": [
+    {
+     "txt": "🧴 DISINFECTANT",
+     "x": 22,
+     "y": 176,
+     "at": "disinfectant",
+     "c": "b",
+     "rot": -4
+    },
+    {
+     "txt": "99.99% GONE ✓",
+     "x": 186,
+     "y": 420,
+     "at": "ninety",
+     "c": "g",
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "text": "Like and subscribe for more.",
+   "act": "end",
+   "cam": "wide"
+  },
+  {
+   "text": "Send this to someone who thinks the lid is enough.",
+   "act": "end2",
+   "cam": "wide"
+  }
+ ]
+}
