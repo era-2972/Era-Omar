@@ -187,6 +187,10 @@ const CAM={wide:[180,330,1.04],sink:[180,402,1.13],counter:[180,400,1.06],pan:[2
 function camOf(s){return CAM[s.cam]||CAM.wide}
 function wt(s,w){const x=s.words.find(o=>o.w.toLowerCase().replace(/[^a-z0-9%]/g,'').startsWith(w));return x?x.t:s.t0+0.3}
 function setup(data){D=data; build();
+ if(D.cover){const st=document.createElement('style'); st.textContent=`#sub,#mcur,#pills{visibility:hidden!important}
+  #head{top:64px!important;font-size:37px!important;line-height:1.04!important;opacity:1!important}
+  #cvl{position:absolute;left:50%;top:572px;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;background:#E5322D;color:#fff;font:900 italic 17px MS;padding:9px 16px;border:3.5px solid #1d1d2b;border-radius:999px;box-shadow:5px 5px 0 #1d1d2b}`;
+  document.head.appendChild(st); const l=document.createElement('div'); l.id='cvl'; l.textContent=D.coverLabel||''; $('#stage').appendChild(l);}
  for(const s of D.scenes){s.els=[]; if(s.head) s.els.push({t:s.t0+0.12,kind:'pop'});
   if(s.act==='spread') for(const w of ['sink','counter','towel','salad']) s.els.push({t:wt(s,w),kind:'pop'});
   if(s.stat) for(const p of s.stat) s.els.push({t:p.at?wt(s,p.at):s.t0+0.35,kind:'stamp'});
@@ -208,7 +212,7 @@ function draw(t){
  const shake=(act==='splash'&&ts<0.5)?Math.sin(t*90)*2*(1-ts/0.5):0;
  $('#world').style.transform=`translate(${shake}px,0)`;
  // headline
- const h=$('#head'); if(h.dataset.s!=si){h.dataset.s=si; h.innerHTML=(s.head||'').replace(/\*\*([^*]+)\*\*/g,'<b class="r">$1</b>').replace(/\*([^*]+)\*/g,'<b>$1</b>');}
+ const h=$('#head'); if(h.dataset.s!=si){h.dataset.s=si; h.innerHTML=((D.cover&&D.coverTitle)||s.head||'').replace(/\*\*([^*]+)\*\*/g,'<b class="r">$1</b>').replace(/\*([^*]+)\*/g,'<b>$1</b>');}
  const hk=clamp(ts/0.3); h.style.opacity=s.head?clamp(hk*3):0; h.style.transform=`scale(${(0.55+0.45*eob(hk))*(1+0.03*Math.sin(t*5))}) rotate(${-2+2*hk+Math.sin(t*2.3)*1.5}deg)`;
  // subtitles: chunks of up to 3 words
  const ws=s.words; let ci=0; const ch=[]; for(let i=0;i<ws.length;i+=3) ch.push(ws.slice(i,i+3));
