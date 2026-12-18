@@ -124,5 +124,10 @@ function avatarB(){const s=setV(800,800);let h=`<rect width="800" height="800" f
 function avatarC(){const s=setV(800,800);let h=DEFS+DARKBG()+`<rect width="800" height="800" fill="url(#gl)"/><rect width="800" height="800" fill="url(#bp)"/>`;
  h+=jake(380,420,10.5,false).replace(/fill="[^"]*"/g,`fill="${NV}"`).replace(/stroke="#1d1d2b"/g,`stroke="${CY}"`).replace(/stroke="#F7C948"/g,`stroke="${NV}"`).replace(/stroke="#fff"/g,`stroke="${CY}"`).replace(/stroke="#C9D1E6"/g,`stroke="${CY}"`); s.innerHTML=h}
 const MODES={banner,avatar,bannerA:()=>bannerA(false),bannerC:()=>bannerA(true),bannerB,avatarA,avatarB,avatarC};
+
+function jakeLine(bg,ln,acc){return jake(380,420,10.5,false).replace(/fill="#1d1d2b" stroke="none"/g,'PUPIL').replace(/fill="#fff" stroke="none"/g,'GLINT').replace(/ fill="#F0907E"[^/]*\/>/g,' fill="none" stroke="none"\/>').replace(/stroke="#7FE3FF"/g,`stroke="${ln}"`).replace(/fill="none"/g,"NOFILL").replace(/fill="[^"]*"/g,`fill="${bg}"`).replace(/NOFILL/g,`fill="none"`).replace(/stroke="#1d1d2b"/g,`stroke="${ln}"`).replace(/stroke="#F7C948"/g,`stroke="${bg}"`).replace(/stroke="#fff"/g,`stroke="${acc}"`).replace(/stroke="#C9D1E6"/g,`stroke="${acc}"`).replace(/PUPIL/g,`fill="${ln}" stroke="none"`).replace(/GLINT/g,`fill="${bg}" stroke="none"`)}
+function avatarW(){const s=setV(800,800);s.innerHTML=`<defs><pattern id="bg2" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0 H0 V32" fill="none" stroke="#1d1d2b" stroke-opacity=".06"/></pattern></defs><rect width="800" height="800" fill="#F3EFE7"/><rect width="800" height="800" fill="url(#bg2)"/>`+jakeLine('#F3EFE7','#1d1d2b','#D7322D')}
+function avatarD(){const s=setV(800,800);s.innerHTML=`<rect width="800" height="800" fill="#1d1d2b"/>`+jakeLine('#1d1d2b','#F3EFE7','#D7322D')}
+MODES.avatarW=avatarW; MODES.avatarD=avatarD;
 window.mode=location.hash.slice(1); (MODES[mode]||banner)();
 </script></body></html>
