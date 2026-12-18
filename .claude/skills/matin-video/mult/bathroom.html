@@ -48,6 +48,8 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#0A1330}
 #disc{position:absolute;left:0;right:0;bottom:118px;text-align:center;font:600 10.5px MS;color:#9fb0e0;opacity:0}
 #head{top:70px}
 #timer{position:absolute;left:22px;top:176px;font:900 italic 18px MS;color:#fff;background:#0B1020;padding:6px 12px;border:3px solid #fff;border-radius:12px;opacity:0;box-shadow:3px 3px 0 #0B1020}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(10,16,36,.38) 100%)}
+#world{transform-origin:50% 50%}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #meter{position:absolute;left:40px;right:40px;top:600px;height:22px;border:3px solid #0B1020;border-radius:999px;background:#fff;box-shadow:3px 3px 0 #0B1020;overflow:hidden}
 #meter i{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
@@ -62,21 +64,29 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#0A1330}
  <linearGradient id="laser" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3CFF6B" stop-opacity=".6"/><stop offset="1" stop-color="#3CFF6B" stop-opacity="0"/></linearGradient>
  <radialGradient id="gglow"><stop offset="0" stop-color="#7CFF9A" stop-opacity=".9"/><stop offset="1" stop-color="#3CFF6B" stop-opacity="0"/></radialGradient>
  <radialGradient id="glowR"><stop offset="0" stop-color="#FF3B3B" stop-opacity=".75"/><stop offset="1" stop-color="#FF3B3B" stop-opacity="0"/></radialGradient>
+ <radialGradient id="porc" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F1F5FA"/><stop offset="1" stop-color="#C9D5E6"/></radialGradient>
+ <linearGradient id="porcT" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F0F4F9"/><stop offset="1" stop-color="#CBD6E6"/></linearGradient>
+ <linearGradient id="robeShade" x1="0" x2="1"><stop offset="0" stop-color="#1d2a4a" stop-opacity=".16"/><stop offset=".35" stop-color="#1d2a4a" stop-opacity="0"/><stop offset=".7" stop-color="#1d2a4a" stop-opacity="0"/><stop offset="1" stop-color="#1d2a4a" stop-opacity=".22"/></linearGradient>
+ <linearGradient id="wallShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1424" stop-opacity=".12"/><stop offset=".5" stop-color="#0d1424" stop-opacity="0"/><stop offset="1" stop-color="#0d1424" stop-opacity=".1"/></linearGradient>
+ <filter id="blur1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1"/></filter>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
  <radialGradient id="glowB"><stop offset="0" stop-color="#9FE8FF" stop-opacity=".9"/><stop offset="1" stop-color="#9FE8FF" stop-opacity="0"/></radialGradient>
  <g id="germ"><path d="M14 0 q6 -5 11 0 t11 0 M-14 0 q-6 5 -11 0 t-11 0" fill="none" stroke="#FF8A8A" stroke-width="2" stroke-linecap="round"/>
   <rect x="-16" y="-7" width="32" height="14" rx="7" fill="#E5322D" stroke="#0B1020" stroke-width="2.4"/><ellipse cx="-4" cy="-3" rx="7" ry="2" fill="#fff" opacity=".5"/></g>
 </defs>
-<g id="cam">
- <g id="room" stroke="#1d1d2b" stroke-width="2.2" stroke-linejoin="round"></g>
+<g id="cam"><g id="L0">
+ <g id="room" stroke="#1d1d2b" stroke-width="2.2" stroke-linejoin="round"></g></g>
+ <g id="L1"><g id="floorItems" stroke="#1d1d2b" stroke-width="2.2" stroke-linejoin="round"></g>
  <g id="toilet" stroke="#1d1d2b" stroke-width="2.2" stroke-linejoin="round"></g>
  <rect id="dark" x="-200" y="-200" width="760" height="1040" fill="#0D1424" opacity="0"/>
  <g id="plume"></g>
- <g id="spots"></g>
+ <g id="spots"></g></g>
+ <g id="L2"><ellipse cx="96" cy="600" rx="90" ry="14" fill="#1d1d2b" opacity=".12"/>
  <g id="jake" stroke="#1d1d2b" stroke-linejoin="round"><g id="jbody"></g><g id="jhead"></g></g>
  <g id="arm" stroke="#1d1d2b" stroke-linejoin="round"></g>
- <g id="fx"></g>
+ <g id="fx"></g></g>
 </g>
-</svg>
+</svg><div id="vig"></div>
 <div id="dim"></div>
 <div id="boards" class="ov"><div class="bd" style="background:#E5322D">⬆️<br>LID UP<br>🦠🦠🦠</div><div class="bd" style="background:#E5322D">⬇️<br>LID DOWN<br>🦠🦠🦠</div>
  <div style="font:900 italic 24px/1.1 MS;color:#fff;margin-top:18px;text-shadow:2px 2px 0 #0B1020">ABOUT <span style="color:#FFD84A">THE SAME</span></div></div>
@@ -105,7 +115,7 @@ function build(){
  $('#room').innerHTML=`
  <path d="M-80 -80 H440 L320 60 H40Z" fill="#EEF6F7"/>
  <path d="M-80 -80 L40 60 V370 L-80 520Z" fill="#B9DCE2"/><path d="M440 -80 L320 60 V370 L440 520Z" fill="#AED4DB"/>
- <rect x="40" y="60" width="280" height="310" fill="url(#wt)"/>
+ <rect x="40" y="60" width="280" height="310" fill="url(#wt)"/><rect x="40" y="60" width="280" height="310" fill="url(#wallShade)" stroke="none"/>
  <path d="M-80 520 L40 370 H320 L440 520 V760 H-80Z" fill="url(#ft)"/>
  <path d="M40 370 H320" stroke-width="3"/>
  <g id="lamp"><path d="M180 -80 V20" stroke-width="2"/><circle cx="180" cy="28" r="9" fill="#FFE08A"/></g>
@@ -115,12 +125,14 @@ function build(){
  <g id="brushes"><rect x="300" y="218" width="13" height="20" rx="2" fill="#5CB8B2"/><path d="M303 218 L299 198 M309 218 L313 200" stroke-width="2.4"/><rect x="296" y="194" width="6" height="7" rx="1" fill="#E5322D" stroke-width="1.2"/><rect x="311" y="196" width="6" height="7" rx="1" fill="#F7C948" stroke-width="1.2"/></g>
  <path d="M48 150 H96" stroke-width="3"/><g id="towel"><path d="M54 150 H90 V212 H54Z" fill="#E5322D"/><path d="M54 198 H90" stroke="#fff" stroke-width="3"/></g>
  <path d="M150 236 H170" stroke-width="3"/><circle cx="160" cy="248" r="12" fill="#fff"/><circle cx="160" cy="248" r="4" fill="#C79A6C"/><path d="M148 248 V272 H158 V254" fill="#fff"/>
+`;
+ $('#floorItems').innerHTML=`<ellipse cx="214" cy="470" rx="86" ry="20" fill="#1d1d2b" opacity=".14" filter="url(#soft)" stroke="none"/>
  <path d="M140 448 Q134 486 214 490 Q294 486 288 448 Q282 432 250 436 Q236 446 214 446 Q192 446 178 436 Q146 432 140 448Z" fill="#7FC8B4" stroke-width="2.4"/>
  <path d="M148 450 Q144 480 214 483 Q284 480 280 450 Q275 440 252 442 Q236 452 214 452 Q192 452 176 442 Q153 440 148 450Z" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 3" opacity=".8"/>
  <g fill="#5FAE99" stroke="none">${[...Array(10)].map((_,i)=>`<circle cx="${160+i*11}" cy="${466+(i%2?4:0)}" r="1.6"/>`).join('')}</g>
  <path d="M282 400 V448" stroke="#C79A6C" stroke-width="5"/><path d="M282 400 V448" stroke-width="1.4" fill="none"/><path d="M268 460 Q268 444 282 444 Q296 444 296 460Z" fill="#E5322D"/>`;
  $('#jbody').innerHTML=`
- <path d="M30 560 Q28 380 96 364 Q164 380 162 560Z" fill="url(#robe)" stroke-width="3"/>
+ <path d="M30 560 Q28 380 96 364 Q164 380 162 560Z" fill="url(#robe)" stroke-width="3"/><path d="M30 560 Q28 380 96 364 Q164 380 162 560Z" fill="url(#robeShade)" stroke="none"/>
  <path d="M80 364 L96 430 L112 364" fill="#C9DAEC" stroke-width="2.4"/><path d="M84 366 L96 414 L108 366" fill="${SK}" stroke-width="1.8"/>
  <path d="M70 372 L96 470 M122 372 L104 440" fill="none" stroke="#9FB8D4" stroke-width="7"/><path d="M70 372 L96 470 M122 372 L104 440" fill="none" stroke-width="1.6"/>
  <path d="M34 470 H158" stroke="#9FB8D4" stroke-width="9"/><path d="M34 470 H158" stroke-width="1.6" fill="none"/><path d="M118 470 l10 28 M126 470 l16 24" stroke="#9FB8D4" stroke-width="6"/>
@@ -168,7 +180,10 @@ function draw(t){
  const c1=camOf(s), c0=prev?camOf(prev):c1, k=eio(clamp(ts/0.7)); const push=1+0.025*clamp(ts/4);
  const punch=1+0.06*Math.exp(-ts*6); const cx=lerp(c0[0],c1[0],k)+Math.sin(t*0.7)*4, cy=lerp(c0[1],c1[1],k)+Math.sin(t*0.9+1)*3, z=lerp(c0[2],c1[2],k)*push*punch*(1+0.012*Math.sin(t*1.1));
  const flushShake=((act==='flush'||act==='nodiff')&&ts<0.8)?Math.sin(t*80)*1.6*(1-ts/0.8):(act==='hook'&&ts<1.2)?Math.sin(t*70)*5*(1-ts/1.2):0;
- $('#cam').setAttribute('transform',`translate(${180+flushShake} 330) scale(${z}) translate(${-cx} ${-cy})`);
+ const sway=Math.sin(t*0.55)*10, swayY=Math.sin(t*0.4+1)*4;
+ for(const [id,dp] of [['#L0',0.85],['#L1',1],['#L2',1.08]]){const zz=z*(1+(dp-1)*0.3); const px=cx+sway*(dp-1)*5, py=cy+swayY*(dp-1)*5;
+  $(id).setAttribute('transform',`translate(${180+flushShake} 330) scale(${zz}) translate(${-px} ${-py})`);}
+ const kick=Math.exp(-ts*3.5)*(si%2?1:-1)*7; $('#world').style.transform=`perspective(900px) rotateY(${kick+Math.sin(t*0.5)*2}deg) rotateX(${Math.sin(t*0.37)*1.5}deg)`;
  // headline
  const h=$('#head'); if(h.dataset.s!=si){h.dataset.s=si; h.innerHTML=((D.cover&&D.coverTitle)||s.head||'').replace(/\*\*([^*]+)\*\*/g,'<b class="r">$1</b>').replace(/\*([^*]+)\*/g,'<b>$1</b>');}
  const hk=clamp(ts/0.3); h.style.opacity=(D.cover||s.head)?clamp(hk*3):0; h.style.transform=`scale(${(0.55+0.45*eob(hk))*(1+0.03*Math.sin(t*5))}) rotate(${-2+2*hk+Math.sin(t*2.3)*1.5}deg)`;
@@ -223,13 +238,13 @@ function drawToilet(t,s,ts,act,dur,ld){
  // water colour: blue disinfectant in clean / preflush
  let blue=0; if(act==='clean') blue=clamp((t-wt(s,'disinfectant'))/0.6); if(act==='preflush') blue=clamp((ts-0.6)/0.8); if(['hands','end','end2'].includes(act)) blue=1;
  const wc=`rgb(${Math.round(lerp(143,79,blue))},${Math.round(lerp(211,141,blue))},${Math.round(lerp(255,245,blue))})`;
- let h=`<path d="M178 250 H250 V318 H178Z" fill="#fff"/><rect x="172" y="244" width="84" height="12" rx="4" fill="#F4F6FA"/>
+ let h=`<path d="M178 250 H250 V318 H178Z" fill="url(#porcT)"/><rect x="172" y="244" width="84" height="12" rx="4" fill="#F4F6FA"/>
  <g id="lever"><rect x="180" y="262" width="14" height="6" rx="2" fill="#C9D1E6" stroke-width="1.4"/></g>`;
  const lidUp=`<path d="M180 270 Q180 238 214 236 Q248 238 248 270 L246 330 H182Z" fill="#F4F6FA"/><path d="M192 272 Q192 252 214 250 Q236 252 236 272 L235 320 H193Z" fill="none" stroke="#DCE2EE" stroke-width="2"/>`;
  // in-between lid (swinging down): ellipse squashing
  const lidMid=k=>{const cy=lerp(285,346,k), ry=Math.abs(lerp(48,18,k)), rx=lerp(34,48,k); return `<ellipse cx="214" cy="${cy}" rx="${rx}" ry="${ry}" fill="#F4F6FA" stroke-width="2.4"/>`};
  if(ld<0.02) h+=lidUp; else if(ld<0.5) h+=lidMid(ld);
- h+=`<path d="M168 352 Q168 334 214 334 Q260 334 260 352 L246 420 Q240 436 214 436 Q188 436 182 420Z" fill="#fff"/>
+ h+=`<path d="M168 352 Q168 334 214 334 Q260 334 260 352 L246 420 Q240 436 214 436 Q188 436 182 420Z" fill="url(#porc)"/><path d="M186 372 Q190 410 204 426" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
  <ellipse cx="214" cy="350" rx="48" ry="17" fill="#fff" stroke-width="2.6"/>
  <ellipse cx="214" cy="352" rx="38" ry="11" fill="${wc}"/>`;
  // swirl
@@ -261,7 +276,7 @@ function drawPlume(t,s,ts,act,dur,ld){
  if(lz){const sk=act==='laser'?eo(clamp((t-wt(s,'green'))/0.5)):act==='hook'?eo(clamp(ts/0.3)):1; h+=`<path d="M176 352 L${lerp(176,120,sk)} ${lerp(352,150,sk)} H${lerp(252,308,sk)} L252 352Z" fill="url(#laser)" stroke="none" opacity="${sk}"/>`;
 }
  // plume particles
- let H=0, alpha=0, col='#B9FFC9', speed=0.55, spreadK=1;
+ let H=0, alpha=0, col='#B9FFC9', speed=0.55, spreadK=1; let near='';
  if(act==='flush'){H=200*clamp((ts-0.3)/2.5); alpha=0.35; col='#FFFFFF';}
  if(act==='laser'){H=200; alpha=clamp((t-wt(s,'green'))/0.5);}
  if(act==='hook'){H=230*eob(clamp(ts/0.7)); alpha=1; speed=0.9; spreadK=1.2;}
@@ -271,7 +286,8 @@ function drawPlume(t,s,ts,act,dur,ld){
  if(act==='linger'){H=210; alpha=1; speed=0.12; spreadK=1.4;}
  if(alpha>0){for(let i=0;i<140;i++){const p=((t*speed*(0.6+0.8*rnd(i+400))+rnd(i))%1); const y=350-p*H; if(act==='height'&&false) continue;
    const sp=(18+p*75)*spreadK; const x=214+(rnd(i+50)-.5)*2*sp+Math.sin(t*1.5+i)*(act==='linger'?6:2); const r=.8+rnd(i+90)*1.8;
-   h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${col}" opacity="${(alpha*(0.95-p*0.45)).toFixed(2)}"/>`;}
+   const zd=rnd(i+700); const c=`<circle cx="${(214+(x-214)*(0.8+zd*0.5)).toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*(0.5+zd*1.4)).toFixed(2)}" fill="${col}" opacity="${(alpha*(0.95-p*0.45)*(0.55+zd*0.45)).toFixed(2)}"/>`; if(zd>0.82) near+=c; else h+=c;}
+  h+=`<g filter="url(#blur1)">${near}</g>`; near='';
   if(lz) h+=`<circle cx="214" cy="330" r="46" fill="url(#gglow)" opacity="${0.7*alpha}"/>`;
   // wide drift: droplets spread out toward the walls and sink, then fade (no spots on walls)
   if(lz&&act!=='laser'&&act!=='hook'||act==='laser'&&alpha>0.5){const wk=act==='height'?clamp((ts-0.8)/1.5):1;
