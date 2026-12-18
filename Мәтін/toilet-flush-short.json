@@ -25,7 +25,7 @@
   {
    "text": "Do you flush with the *lid up?*",
    "act": "intro",
-   "cam": "wide",
+   "cam": "bowl",
    "head": "YOU FLUSH WITH THE *LID UP?*"
   },
   {
