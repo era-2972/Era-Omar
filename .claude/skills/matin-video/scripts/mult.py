@@ -100,7 +100,8 @@ def prep(plan):
         sc["t1"] = scenes[si + 1]["t0"] if si + 1 < len(scenes) else dur + 1
     data = {"fps": FPS, "dur": round(dur, 3), "env": [round(float(x), 3) for x in env], "scenes": scenes,
             "character": P.get("character", "mysyk"), "nocat": bool(P.get("nocat")),
-            **({"page": "room.html", "vw": 640, "vh": 360} if P.get("orient") == "h" else {})}
+            **({"page": "room.html", "vw": 640, "vh": 360} if P.get("orient") == "h" else {}),
+            **({"page": P["page"], "vw": P.get("vw", 360), "vh": P.get("vh", 640)} if P.get("page") else {})}
     json.dump(data, open(os.path.join(wd, "data.json"), "w"), ensure_ascii=False)
     for sc in scenes:
         print(f"{sc['t0']:6.2f}  " + " ".join(f"{w['w']}@{w['t']:.1f}" for w in sc["words"][:6]) + " …")
