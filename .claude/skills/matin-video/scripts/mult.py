@@ -264,6 +264,28 @@ def kitchen_events(data):
     return ev
 
 
+def bath_events(data):
+    """bathroom.html: смыв, вода, ёршик, крышка."""
+    ev = []
+    for sc in data["scenes"]:
+        a, t0, t1 = sc.get("act"), sc["t0"], sc["t1"]; d = t1 - t0
+        if a in ("flush", "nodiff"):
+            ev += [(t0 + 0.05, "click", 0), (t0 + 0.15, "splash", 0), (t0 + 0.1, "water", min(3.0, d), 0.5)]
+        if a == "preflush":
+            ev += [(t0 + 0.5, "water", 1.0, 0.18), (t0 + 1.6, "click", 0), (t0 + 1.7, "water", max(0.5, d - 1.7), 0.45)]
+        if a in ("brushonly", "clean"):
+            k = 0.2
+            while k < d - 0.2: ev.append((t0 + k, "rustle", 0)); k += 0.35
+        if a == "hands": ev.append((t0, "water", d, 0.3))
+        if a == "lid": ev.append((t0 + 1.15, "thud", 0))
+        if a == "seat": ev.append((t0 + 0.6, "latch", 0))
+        if a == "laser": ev.append((t0 + 0.9, "beep", 0))
+    ev += [(0.55, "click", 0), (1.25, "click", 0)]
+    t = 2.2 + 4.6 + 0.6
+    while t < data["dur"] - 4: ev.append((t, "click", 0)); t += 5.5
+    return ev
+
+
 def room_sfx(dur, events, seed=11):
     rng = np.random.default_rng(seed); n = int((dur + 1) * SR); out = np.zeros(n)
     def put(t, x):
@@ -388,6 +410,7 @@ def mixdown(plan, data=None):
         if P.get("sfx"): bed += sfx(data["dur"], ev) * P.get("sfx_volume", 0.5)
         if P.get("room_sfx"): bed += room_sfx(data["dur"], room_events(data))
         if P.get("kitchen_sfx"): bed += room_sfx(data["dur"], kitchen_events(data))
+        if P.get("bath_sfx"): bed += room_sfx(data["dur"], bath_events(data))
         mus = os.path.join(wd, "music.wav")
         if P.get("music") == "auto": write_wav(mus, music(data["dur"] + 1))
         write_wav(mix, bed)
