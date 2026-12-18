@@ -269,6 +269,8 @@ def bath_events(data):
     ev = []
     for sc in data["scenes"]:
         a, t0, t1 = sc.get("act"), sc["t0"], sc["t1"]; d = t1 - t0
+        if a == "hook":
+            ev += [(t0 + 0.02, "splash", 0), (t0 + 0.02, "thud", 0), (t0, "water", min(2.5, d), 0.55)]
         if a in ("flush", "nodiff"):
             ev += [(t0 + 0.05, "click", 0), (t0 + 0.15, "splash", 0), (t0 + 0.1, "water", min(3.0, d), 0.5)]
         if a == "preflush":

@@ -17,7 +17,13 @@
  "bath_sfx": true,
  "scenes": [
   {
-   "text": "You flush with the *lid up?*",
+   "text": "Closing the toilet lid *doesn't do* what you think.",
+   "act": "hook",
+   "cam": "wide",
+   "head": "THE LID *WON'T SAVE YOU* 🤢"
+  },
+  {
+   "text": "Do you flush with the *lid up?*",
    "act": "intro",
    "cam": "wide",
    "head": "YOU FLUSH WITH THE *LID UP?*"

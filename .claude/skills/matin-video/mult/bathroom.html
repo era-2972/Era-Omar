@@ -48,6 +48,10 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#0A1330}
 #disc{position:absolute;left:0;right:0;bottom:118px;text-align:center;font:600 10.5px MS;color:#9fb0e0;opacity:0}
 #head{top:70px}
 #timer{position:absolute;left:22px;top:176px;font:900 italic 18px MS;color:#fff;background:#0B1020;padding:6px 12px;border:3px solid #fff;border-radius:12px;opacity:0;box-shadow:3px 3px 0 #0B1020}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#meter{position:absolute;left:40px;right:40px;top:600px;height:22px;border:3px solid #0B1020;border-radius:999px;background:#fff;box-shadow:3px 3px 0 #0B1020;overflow:hidden}
+#meter i{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+#meter b{position:absolute;left:0;right:0;top:1px;text-align:center;font:900 italic 12px/18px MS;color:#0B1020;letter-spacing:.5px}
 #vs{position:absolute;left:0;right:0;top:206px;text-align:center;font:900 italic 44px MS;color:#FFD84A;text-shadow:3px 3px 0 #0B1020}
 </style></head><body><div id="stage">
 <svg id="world" viewBox="0 0 360 640" width="360" height="640" style="overflow:visible">
@@ -80,7 +84,7 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#0A1330}
 <div id="share" class="ov"><div class="btn" style="background:#fff;color:#0B1020;font-size:27px">📲 SEND THIS</div>
  <div style="font:900 italic 22px/1.15 MS;color:#fff;margin-top:14px;text-shadow:2px 2px 0 #0B1020">to someone who thinks<br><span style="color:#FFD84A">the lid is enough</span></div></div>
 <svg id="cursor" viewBox="0 0 44 44"><path d="M12 4 L12 30 L18 25 L23 37 L28 35 L23 23 L31 23 Z" fill="#fff" stroke="#0B1020" stroke-width="3" stroke-linejoin="round"/></svg>
-<div id="timer"></div>
+<div id="timer"></div><div id="meter"><i id="mfill"></i><b id="mtxt">🤢 GROSS-O-METER</b></div><div id="flash"></div>
 <div id="pills"></div>
 <div id="lsbar"><span class="mb" id="mlike">👍 LIKE</span><span class="mb" id="msub">SUBSCRIBE <i id="bell">🔔</i></span></div>
 <svg id="mcur" viewBox="0 0 44 44"><path d="M12 4 L12 30 L18 25 L23 37 L28 35 L23 23 L31 23 Z" fill="#fff" stroke="#0B1020" stroke-width="3" stroke-linejoin="round"/></svg>
@@ -95,8 +99,8 @@ const eo=k=>1-Math.pow(1-k,3), eio=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2, eob=k
 function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
 const SK='#F2C29B',HR='#4A2E1C',GL='#6E9BF0',INK='#1d1d2b';
 let D;
-const LASER=['laser','speed','height','sink','linger'];
-const SHOCK=['flush','laser','speed','height','sink','linger','twist','nodiff','seat','brushonly'];
+const LASER=['hook','laser','speed','height','sink','linger'];
+const SHOCK=['hook','flush','laser','speed','height','sink','linger','twist','nodiff','seat','brushonly'];
 function build(){
  $('#room').innerHTML=`
  <path d="M-80 -80 H440 L320 60 H40Z" fill="#EEF6F7"/>
@@ -163,7 +167,7 @@ function draw(t){
  const prev=D.scenes[si-1];
  const c1=camOf(s), c0=prev?camOf(prev):c1, k=eio(clamp(ts/0.7)); const push=1+0.025*clamp(ts/4);
  const punch=1+0.06*Math.exp(-ts*6); const cx=lerp(c0[0],c1[0],k)+Math.sin(t*0.7)*4, cy=lerp(c0[1],c1[1],k)+Math.sin(t*0.9+1)*3, z=lerp(c0[2],c1[2],k)*push*punch*(1+0.012*Math.sin(t*1.1));
- const flushShake=((act==='flush'||act==='nodiff')&&ts<0.8)?Math.sin(t*80)*1.6*(1-ts/0.8):0;
+ const flushShake=((act==='flush'||act==='nodiff')&&ts<0.8)?Math.sin(t*80)*1.6*(1-ts/0.8):(act==='hook'&&ts<1.2)?Math.sin(t*70)*5*(1-ts/1.2):0;
  $('#cam').setAttribute('transform',`translate(${180+flushShake} 330) scale(${z}) translate(${-cx} ${-cy})`);
  // headline
  const h=$('#head'); if(h.dataset.s!=si){h.dataset.s=si; h.innerHTML=((D.cover&&D.coverTitle)||s.head||'').replace(/\*\*([^*]+)\*\*/g,'<b class="r">$1</b>').replace(/\*([^*]+)\*/g,'<b>$1</b>');}
@@ -192,6 +196,7 @@ function draw(t){
  if(act==='height'){const pr=clamp((ts-0.3)/(dur-0.8)); tm.style.opacity=clamp(ts/0.3); tm.textContent='⏱ '+(pr*8).toFixed(1)+' s'; tm.style.background=pr>=1?'#2FA866':'#0B1020';}
  else if(act==='hands'){const pr=clamp((ts-0.2)/(dur-0.5)); tm.style.opacity=clamp(ts/0.3); tm.textContent='🧼 '+Math.round(pr*20)+' s'; tm.style.background=pr>=1?'#2FA866':'#0B1020';}
  else tm.style.opacity=0;
+ drawMeter(t,s,ts,act,prev); $('#flash').style.opacity=act==='hook'?0.9*(1-clamp(ts/0.25)):0;
  const ld=lidState(t,s,ts,act,dur);
  drawToilet(t,s,ts,act,dur,ld);
  drawPlume(t,s,ts,act,dur,ld);
@@ -248,17 +253,18 @@ function drawToilet(t,s,ts,act,dur,ld){
 function drawPlume(t,s,ts,act,dur,ld){
  const g=$('#plume'); const dark=$('#dark');
  const lz=LASER.includes(act); const pl=prevAct(s);
- let dk=0; if(lz) dk=LASER.includes(pl)?0.55:0.55*clamp(ts/0.4); else if(LASER.includes(pl)) dk=0.55*(1-clamp(ts/0.4));
+ let dk=0; if(lz) dk=(LASER.includes(pl)||act==='hook')?0.55:0.55*clamp(ts/0.4); else if(LASER.includes(pl)) dk=0.55*(1-clamp(ts/0.4));
  if(act==='nodiff') dk=0.4*clamp(ts/0.4)*(1-clamp((ts-2.2)/0.5));
  dark.setAttribute('opacity',dk);
  let h='';
  // laser sheet
- if(lz){const sk=act==='laser'?eo(clamp((t-wt(s,'green'))/0.5)):1; h+=`<path d="M176 352 L${lerp(176,120,sk)} ${lerp(352,150,sk)} H${lerp(252,308,sk)} L252 352Z" fill="url(#laser)" stroke="none" opacity="${sk}"/>`;
+ if(lz){const sk=act==='laser'?eo(clamp((t-wt(s,'green'))/0.5)):act==='hook'?eo(clamp(ts/0.3)):1; h+=`<path d="M176 352 L${lerp(176,120,sk)} ${lerp(352,150,sk)} H${lerp(252,308,sk)} L252 352Z" fill="url(#laser)" stroke="none" opacity="${sk}"/>`;
 }
  // plume particles
  let H=0, alpha=0, col='#B9FFC9', speed=0.55, spreadK=1;
  if(act==='flush'){H=200*clamp((ts-0.3)/2.5); alpha=0.35; col='#FFFFFF';}
  if(act==='laser'){H=200; alpha=clamp((t-wt(s,'green'))/0.5);}
+ if(act==='hook'){H=230*eob(clamp(ts/0.7)); alpha=1; speed=0.9; spreadK=1.2;}
  if(act==='speed'){H=200; alpha=1; speed=0.95;}
  if(act==='height'){H=200*eo(clamp((ts-0.3)/(dur-0.8))); alpha=1;}
  if(act==='sink'){H=230; alpha=1; spreadK=1.25;}
@@ -268,7 +274,7 @@ function drawPlume(t,s,ts,act,dur,ld){
    h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${col}" opacity="${(alpha*(0.95-p*0.45)).toFixed(2)}"/>`;}
   if(lz) h+=`<circle cx="214" cy="330" r="46" fill="url(#gglow)" opacity="${0.7*alpha}"/>`;
   // wide drift: droplets spread out toward the walls and sink, then fade (no spots on walls)
-  if(lz&&act!=='laser'||act==='laser'&&alpha>0.5){const wk=act==='height'?clamp((ts-0.8)/1.5):1;
+  if(lz&&act!=='laser'&&act!=='hook'||act==='laser'&&alpha>0.5){const wk=act==='height'?clamp((ts-0.8)/1.5):1;
    for(let i=0;i<60;i++){const side=i%2?1:-1; const p=((t*0.22*(0.6+0.8*rnd(i+600))+rnd(i+610))%1);
     const y0=350-H*(0.35+0.6*rnd(i+620)); const x=214+side*(30+p*(side>0?110:165)); const y=y0+Math.sin(p*3+i)*10+p*25;
     h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.7+rnd(i+630)*1.4).toFixed(2)}" fill="#B9FFC9" opacity="${(alpha*wk*(1-p)*0.9).toFixed(2)}"/>`;}}
@@ -350,6 +356,11 @@ function drawFx(t,s,ts,act,dur){
   for(let i=0;i<10;i++){const ph=(t*0.9+rnd(i))%1; const x=276+32*rnd(i+20)+Math.sin(t*3+i)*3, y=246-ph*30; h+=`<circle cx="${x}" cy="${y}" r="${1.6+3*rnd(i+5)}" fill="#fff" fill-opacity=".45" stroke="#fff" stroke-width="1.2" opacity="${1-ph}"/>`;}}
  g.innerHTML=h;
 }
+const GROSS={hook:.35,intro:.45,flush:.55,laser:.6,speed:.66,height:.72,sink:.8,linger:.86,lid:.5,twist:.7,nodiff:.88,seat:1,brushonly:.92,clean:.15,preflush:.1,hands:.05};
+function drawMeter(t,s,ts,act,prev){const m=$('#meter'); const on=act in GROSS; m.style.opacity=on?1:clamp(1-ts/0.3);
+ const v0=prev&&prev.act in GROSS?GROSS[prev.act]:0, v1=on?GROSS[act]:v0; const v=lerp(v0,v1,eob(clamp(ts/0.6)));
+ const f=$('#mfill'); f.style.width=(Math.max(0.04,v)*100)+'%'; const r=Math.round(lerp(47,229,v)), g=Math.round(lerp(168,50,v)), b=Math.round(lerp(102,45,v)); f.style.background=`rgb(${r},${g},${b})`;
+ $('#mtxt').textContent=v>0.97?'🤮 MAX GROSS!':'🤢 GROSS-O-METER'; m.style.transform=`scale(${1+0.08*Math.exp(-ts*5)*(v1>v0?1:0)}) rotate(${v>0.97?Math.sin(t*30)*2:0}deg)`;}
 function drawBar(t,act){
  const bar=$('#lsbar'); bar.style.opacity=(act==='end')?0:1;
  const tl=0.55, tsb=1.25; const L=$('#mlike'), S=$('#msub'), cur=$('#mcur');
