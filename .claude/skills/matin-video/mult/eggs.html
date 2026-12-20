@@ -99,7 +99,7 @@ html,body{margin:0;width:360px;height:640px;overflow:hidden;background:#0A1330}
 <g id="L0"></g><g id="L1"></g><g id="L2"></g><g id="L3"></g>
 </svg><div id="vig"></div>
 <div id="dim"></div>
-<div id="micro"><svg id="msvg" viewBox="0 0 360 640" width="360" height="640"><use href="#nothing"/></svg></div><div id="ring"></div>
+<div id="cu" style="position:absolute;inset:0;visibility:hidden"><svg id="cusvg" viewBox="0 0 360 640" width="360" height="640"></svg></div><div id="micro"><svg id="msvg" viewBox="0 0 360 640" width="360" height="640"><use href="#nothing"/></svg></div><div id="ring"></div>
 <div id="stat"><div class="w" id="sw">WEEK 0</div><div class="n" id="sn">100%</div><div class="g" id="sg">GAS LEFT</div></div>
 <div id="stamp"><span>☠️ 1 DIED</span></div>
 <div id="endtxt">SUBSCRIBE TO SEE MORE<br><b>INTERESTING FACTS</b> 🔔</div>
@@ -134,6 +134,15 @@ function build(){
  <linearGradient id="waterG" x1="0" x2="1"><stop offset="0" stop-color="#9FD8FF" stop-opacity=".5"/><stop offset=".5" stop-color="#E6F7FF" stop-opacity=".95"/><stop offset="1" stop-color="#9FD8FF" stop-opacity=".5"/></linearGradient>
  <radialGradient id="warmG"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".85"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></radialGradient>
  <radialGradient id="coldG"><stop offset="0" stop-color="#4FB6FF" stop-opacity=".7"/><stop offset="1" stop-color="#4FB6FF" stop-opacity="0"/></radialGradient>
+
+ <linearGradient id="bgCU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7EEF2"/><stop offset=".6" stop-color="#C5D2DA"/><stop offset="1" stop-color="#8E9DA8"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FA"/><stop offset=".35" stop-color="#A9B4C0"/><stop offset=".7" stop-color="#6E7A88"/><stop offset="1" stop-color="#3E4652"/></linearGradient>
+ <linearGradient id="aer" x1="0" x2="1"><stop offset="0" stop-color="#5E6676"/><stop offset=".3" stop-color="#F4F7FA"/><stop offset=".55" stop-color="#AEB8C4"/><stop offset="1" stop-color="#4A525E"/></linearGradient>
+ <linearGradient id="stream" x1="0" x2="1"><stop offset="0" stop-color="#BFE6FF" stop-opacity=".35"/><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset=".55" stop-color="#D8F1FF" stop-opacity=".55"/><stop offset=".8" stop-color="#FFFFFF" stop-opacity=".8"/><stop offset="1" stop-color="#BFE6FF" stop-opacity=".3"/></linearGradient>
+ <radialGradient id="eggR" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#FCE6CF"/><stop offset=".35" stop-color="#E7B487"/><stop offset=".75" stop-color="#C08250"/><stop offset="1" stop-color="#8C5530"/></radialGradient>
+ <radialGradient id="skinR" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#F6CFB2"/><stop offset=".6" stop-color="#E0A580"/><stop offset="1" stop-color="#B57455"/></radialGradient>
+ <radialGradient id="bokeh"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <filter id="blurBg"><feGaussianBlur stdDeviation="3"/></filter>
  <radialGradient id="toxG"><stop offset="0" stop-color="#FF5C5C" stop-opacity=".9"/><stop offset="1" stop-color="#FF5C5C" stop-opacity="0"/></radialGradient>`);
  $('#L0').innerHTML=`<rect x="-200" y="-200" width="760" height="650" fill="#EAF2F4"/><rect x="-200" y="180" width="760" height="260" fill="url(#tile)"/><path d="M-200 180 H560" stroke="${INK}" stroke-width="2"/>
   <g stroke="${INK}" stroke-width="2.4"><rect x="-10" y="40" width="150" height="110" rx="8" fill="#BFE6F5"/><path d="M65 40 V150 M-10 95 H140" stroke="#fff" stroke-width="4"/><path d="M65 40 V150 M-10 95 H140" fill="none"/>
@@ -206,8 +215,10 @@ function draw(t){
  sub.innerHTML=cur.map(w=>{const p=clamp((t-w.t)/0.12);return `<span class="${w.e?'e':''}" style="opacity:${0.35+0.65*p};transform:scale(${t>=w.t?1+0.15*(1-p):1})">${w.w}${w.p||''}</span>`}).join(' ');
  sub.style.top=(act==='end'?530:540)+'px';
  let R=0, mt=null; const pm=prev&&prev.micro;
- if(s.micro){mt=s.micro; if(pm||si===0) R=900; else R=900*eio(clamp((ts+0.1)/0.45));}
+ if(s.micro){mt=s.micro; if(pm) R=900; else {const st=s.iris?wt(s,s.iris)-0.15:s.t0-0.1; R=900*eio(clamp((t-st)/0.45));}}
  else if(pm){mt=pm; R=900*(1-eio(clamp(ts/0.35)));}
+ const cuOn=act==='hook'||act==='wash'; $('#cu').style.visibility=cuOn?'visible':'hidden';
+ if(cuOn){const sh=act==='hook'?1:1-clamp((t-wt(s,'gone')+0.7)/0.8); const fl=act==='wash'?clamp(ts/0.4)*(sh>0.02?1:0.3):0.15; $('#cusvg').innerHTML=washCU(t,ts,sh,fl); const zk=1+0.06*clamp(ts/2)+0.05*Math.exp(-ts*6); $('#cusvg').style.transform=`perspective(800px) rotateY(${Math.sin(t*0.6)*4}deg) scale(${zk})`;}
  const M=$('#micro'); M.style.clipPath=`circle(${R}px at 180px 330px)`; M.style.visibility=R>0.5?'visible':'hidden';
  const rg=$('#ring'); rg.style.opacity=R>2&&R<420?1:0; rg.style.left=(180-R)+'px'; rg.style.top=(330-R)+'px'; rg.style.width=rg.style.height=(2*R)+'px';
  if(R>0.5&&mt){const ms=s.micro===mt?s:prev; $('#msvg').innerHTML=micro(mt,t,ms,t-ms.t0); $('#msvg').style.transform=`perspective(700px) rotateY(${Math.sin(t*0.6)*6}deg) rotateX(${Math.sin(t*0.4)*3}deg) scale(${1+0.04*Math.sin(t*0.5)})`;}
@@ -227,6 +238,48 @@ function draw(t){
  $('#flash').style.opacity=act==='hook'?0.9*(1-clamp(ts/0.22)):0;
  drawPills(t,s,ts,act); drawBar(t,act);
 }
+
+// realistic close-up: washing an egg under the tap (screen coords)
+function washCU(t,ts,sheen,flakes){let h=`<rect width="360" height="640" fill="url(#bgCU)"/><g filter="url(#blurBg)" opacity=".55">`;
+ for(let r=0;r<9;r++) for(let c=0;c<6;c++) h+=`<rect x="${c*64-10}" y="${r*48-6}" width="62" height="46" rx="3" fill="#F3F7F9" stroke="#C7D3DA" stroke-width="2"/>`;
+ for(let i=0;i<7;i++) h+=`<circle cx="${40+300*rnd(i+3)}" cy="${60+300*rnd(i+4)}" r="${14+20*rnd(i)}" fill="url(#bokeh)"/>`; h+='</g>';
+ // basin
+ h+=`<path d="M-20 520 Q180 470 380 520 V660 H-20Z" fill="url(#steel)"/><path d="M-20 520 Q180 470 380 520" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/><ellipse cx="190" cy="600" rx="34" ry="9" fill="#3E4652"/><ellipse cx="190" cy="598" rx="24" ry="5" fill="#222830"/>`;
+ // faucet gooseneck
+ const sp='M-30 70 Q60 -10 150 40 Q196 66 202 120';
+ h+=`<path d="${sp}" fill="none" stroke="#3E4652" stroke-width="38" stroke-linecap="round"/><path d="${sp}" fill="none" stroke="#9AA6B4" stroke-width="30" stroke-linecap="round"/><path d="${sp}" fill="none" stroke="#D5DDE6" stroke-width="16" stroke-linecap="round" transform="translate(-2 -5)"/>
+  <path d="M-10 52 Q60 -14 146 30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/><path d="M160 52 Q190 70 196 104" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <rect x="180" y="112" width="44" height="30" rx="6" fill="url(#aer)" stroke="#2E343C" stroke-width="2"/><rect x="183" y="138" width="38" height="8" rx="3" fill="#2E343C"/><path d="M186 120 H218" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+ // water column
+ const ex=202, ey=146, hitY=262;
+ h+=`<path d="M${ex-11} ${ey} C${ex-12+Math.sin(t*23)*1.5} ${ey+50} ${ex-14} ${hitY-40} ${ex-17} ${hitY} L${ex+15} ${hitY} C${ex+12} ${hitY-40} ${ex+11+Math.sin(t*19)*1.5} ${ey+50} ${ex+11} ${ey}Z" fill="url(#stream)"/>`;
+ for(let k=0;k<4;k++){const off=-(t*900+k*37)%60; h+=`<path d="M${ex-6+k*4} ${ey} L${ex-8+k*5} ${hitY}" stroke="#fff" stroke-width="${1.6-k*0.2}" stroke-dasharray="18 14" stroke-dashoffset="${off}" opacity=".8"/>`;}
+ // egg
+ const rot=-14+Math.sin(t*4.5)*7, eggx=200, eggy=350;
+ h+=`<g transform="translate(${eggx} ${eggy}) rotate(${rot})"><ellipse cx="6" cy="10" rx="70" ry="88" fill="#000" opacity=".12"/>
+  <path d="M0 -90 C46 -90 70 -30 70 14 C70 62 40 90 0 90 C-40 90 -70 62 -70 14 C-70 -30 -46 -90 0 -90Z" fill="url(#eggR)"/>
+  ${[...Array(22)].map((_,i)=>`<circle cx="${(-50+100*rnd(i+11)).toFixed(1)}" cy="${(-60+140*rnd(i+12)).toFixed(1)}" r="${(0.8+1.6*rnd(i+13)).toFixed(1)}" fill="#8C5530" opacity=".35"/>`).join('')}
+  <path d="M-30 -60 Q-52 -20 -48 20" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".55"/><ellipse cx="-24" cy="-54" rx="9" ry="14" fill="#fff" opacity=".75" transform="rotate(-25 -24 -54)"/>
+  <path d="M0 -90 C46 -90 70 -30 70 14 C70 62 40 90 0 90 C-40 90 -70 62 -70 14 C-70 -30 -46 -90 0 -90Z" fill="#9FE3FF" opacity="${0.28*sheen}"/>
+  ${sheen>0.05?[...Array(6)].map((_,i)=>`<path d="M${-40+80*rnd(i+40)} ${-50+100*rnd(i+41)} l3 -7 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3Z" fill="#E6FBFF" opacity="${sheen*(0.5+0.5*Math.sin(t*6+i))}"/>`).join(''):''}
+  ${[...Array(5)].map((_,i)=>{const o=-(t*260+i*55)%180; return `<path d="M${-44+i*20} -78 Q${-58+i*26} 0 ${-40+i*20} 84" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="26 30" stroke-dashoffset="${o}" opacity=".65"/>`}).join('')}
+  <path d="M0 -90 C46 -90 70 -30 70 14 C70 62 40 90 0 90" fill="none" stroke="#DFF5FF" stroke-width="3" opacity=".7"/></g>`;
+ // splash at impact
+ for(let i=0;i<14;i++){const p=(t*2.4+rnd(i))%1; const a=-Math.PI/2+(rnd(i+5)-.5)*2.6; const d=p*60; h+=`<circle cx="${ex+Math.cos(a)*d*1.4}" cy="${hitY+Math.sin(a)*d+p*p*90}" r="${1.4+2.4*rnd(i+6)}" fill="#E9F8FF" stroke="#9FD8FF" stroke-width=".8" opacity="${1-p}"/>`;}
+ // cuticle flakes sliding off
+ for(let i=0;i<Math.round(16*flakes);i++){const p=(t*0.9+rnd(i+60))%1; const x=150+100*rnd(i+61)+Math.sin(t*3+i)*4, y=300+p*230; h+=`<path d="M${x} ${y} q5 -4 10 0 q-5 3 -10 0Z" fill="#8FE0FF" stroke="#3E8EDE" stroke-width=".8" opacity="${(1-p)*flakes}"/>`;}
+ // drips from bottom
+ for(let i=0;i<6;i++){const p=(t*1.8+i/6)%1; h+=`<ellipse cx="${190+(i%3)*12}" cy="${440+p*90}" rx="2.6" ry="4.4" fill="#E9F8FF" stroke="#9FD8FF" stroke-width=".8" opacity="${1-p}"/>`;}
+ // hands
+ const rub=Math.sin(t*9)*6;
+ h+=`<g><path d="M-40 640 Q-10 520 60 470 Q110 432 150 420 Q175 414 182 430 Q186 444 164 452 L140 462 Q170 470 186 456 Q206 440 222 452 Q232 464 214 480 Q180 506 130 512 Q70 540 40 640Z" fill="url(#skinR)" stroke="#8E5A3E" stroke-width="1.6"/>
+  <path d="M150 420 Q120 380 128 350 Q134 336 146 344 Q150 372 166 404" fill="url(#skinR)" stroke="#8E5A3E" stroke-width="1.6"/><ellipse cx="134" cy="348" rx="6" ry="4.5" fill="#F7DCCB" opacity=".9" transform="rotate(-30 134 348)"/>
+  <path d="M150 452 Q170 448 184 440 M140 470 Q170 476 196 462" fill="none" stroke="#A46A4C" stroke-width="1.3" opacity=".7"/></g>
+  <g transform="translate(${rub} ${-Math.abs(rub)*0.5})"><path d="M400 640 Q370 520 300 470 Q262 446 244 426 Q236 410 252 404 Q276 404 296 424 Q280 396 284 384 Q292 372 306 384 L326 416 Q332 392 344 396 Q356 402 350 430 Q360 470 380 520 L420 640Z" fill="url(#skinR)" stroke="#8E5A3E" stroke-width="1.6"/>
+  <path d="M252 404 Q240 380 254 372 Q266 370 276 396" fill="url(#skinR)" stroke="#8E5A3E" stroke-width="1.6"/><ellipse cx="256" cy="377" rx="5.5" ry="4" fill="#F7DCCB" opacity=".9"/><ellipse cx="292" cy="384" rx="5" ry="4" fill="#F7DCCB" opacity=".9"/></g>`;
+ // wet shine on hands
+ h+=`<path d="M70 500 Q110 470 150 462" stroke="#fff" stroke-width="3" opacity=".5" fill="none"/><path d="M330 470 Q320 440 300 428" stroke="#fff" stroke-width="3" opacity=".5" fill="none"/>`;
+ return h}
 function grid(){let h='';for(let i=-12;i<24;i++){h+=`<path d="M${i*40} 640 L${i*40+360} 0" stroke="#2A4A8A" stroke-width="1" opacity=".35"/><path d="M${i*40} 0 L${i*40+360} 640" stroke="#2A4A8A" stroke-width="1" opacity=".35"/>`;}return h}
 function tag(x,y,txt,bg,fg='#fff',rot=-3){return `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="${-txt.length*4.6-12}" y="-15" width="${txt.length*9.2+24}" height="30" rx="15" fill="${bg}" stroke="#0B1020" stroke-width="2.6"/>${T(0,6,txt,15,fg)}</g>`}
 const PX=[44,108,172,236,300];
@@ -244,7 +297,7 @@ function shellSection(t,o){const cut=o.cut??1, open=o.open||0; let h='';
  if(cut>0) h+=`<path d="M-20 ${296} H380" stroke="#6FD3FF" stroke-width="${8*cut}" opacity="${0.85*cut}"/><path d="M-20 ${292} H380" stroke="#C9F1FF" stroke-width="${2*cut}" opacity="${cut}"/>`;
  return h}
 function micro(type,t,s,ts){let h=grid(); const dur=s.t1-s.t0;
- if(type==='doors'){const op=clamp((ts-0.5)/0.4); h+=shellSection(t,{cut:1-clamp(ts/0.5),open:op,doors:1});
+ if(type==='doors'){const t0=s.iris?wt(s,s.iris):s.t0; const op=clamp((t-t0-0.3)/0.4); h+=shellSection(t,{cut:1-clamp((t-t0)/0.4),open:op,doors:1});
   for(let i=0;i<10;i++){const p=(t*1.2+rnd(i))%1; h+=`<path d="M${20+34*i} ${120+p*170} v14" stroke="#9FD8FF" stroke-width="3" stroke-linecap="round" opacity="${(1-p)*0.8*(1-op*0.3)}"/>`;}
   if(op>0.5) PX.forEach((x,i)=>{h+=bact(x+4,270-20*Math.sin(t*3+i),90,t,i,0.7)});}
  if(type==='pores'){h+=shellSection(t,{cut:0});

@@ -19,9 +19,10 @@
   {
    "text": "A few seconds under the tap... and you open *thousands of doors* into your egg!",
    "act": "hook",
-   "cam": "wide",
+   "cam": "sink",
    "head": "DON'T WASH *YOUR EGGS* 🥚",
-   "micro": "doors"
+   "micro": "doors",
+   "iris": "thousands"
   },
   {
    "text": "An eggshell has up to *seventeen thousand* tiny pores. The egg *breathes* through them.",
