@@ -185,7 +185,7 @@ function setup(data){D=data; build();
   if(s.act==='eu') s.els.push({t:wt(s,'banned'),kind:'stamp'});
   if(s.act==='end'){s.els.push({t:wt(s,'comment'),kind:'pop'}); s.els.push({t:wt(s,'subscribe'),kind:'pop'});}}
 }
-const GERM={hook:.7,pores:.3,shield:.1,salmo:.35,wash:.7,cold:1,eu:.45,us:.45,door:.7,stat:1,rule12:.3,rule3:.1};
+const GERM={hook:.8,hook2:.9,pores:.3,shield:.1,salmo:.35,wash:.7,cold:1,eu:.45,us:.45,door:.7,stat:1,rule12:.3,rule3:.1};
 function draw(t){
  const si=Math.max(0,D.scenes.findIndex((s,i)=>t>=s.t0&&t<s.t1)), s=D.scenes[si]||D.scenes[D.scenes.length-1], ts=t-s.t0, act=s.act, dur=s.t1-s.t0;
  const prev=D.scenes[si-1];
@@ -218,12 +218,12 @@ function draw(t){
  if(s.micro){mt=s.micro; if(pm) R=900; else {const st=s.iris?wt(s,s.iris)-0.15:s.t0-0.1; R=900*eio(clamp((t-st)/0.45));}}
  else if(pm){mt=pm; R=900*(1-eio(clamp(ts/0.35)));}
  const cuOn=act==='hook'||act==='wash'; $('#cu').style.visibility=cuOn?'visible':'hidden';
- if(cuOn){const sh=act==='hook'?1:1-clamp((t-wt(s,'gone')+0.7)/0.8); const fl=act==='wash'?clamp(ts/0.4)*(sh>0.02?1:0.3):0.15; $('#cusvg').innerHTML=washCU(t,ts,sh,fl); const zk=1+0.06*clamp(ts/2)+0.05*Math.exp(-ts*6); $('#cusvg').style.transform=`perspective(800px) rotateY(${Math.sin(t*0.6)*4}deg) scale(${zk})`;}
+ if(cuOn){const sh=act==='hook'?1:1-clamp((t-wt(s,'gone')+0.7)/0.8); const fl=act==='wash'?clamp(ts/0.4)*(sh>0.02?1:0.3):0.15; const fz=act==='hook'?Math.min(t,s.t0+0.4):t; const xr=act==='hook'?clamp((t-wt(s,'germs')+0.2)/0.35):0; $('#cusvg').innerHTML=washCU(act==='hook'&&t>s.t0+0.4?fz+(t-fz)*0.05:t,ts,sh,fl,xr); $('#cusvg').style.filter=act==='hook'&&t>s.t0+0.4?`saturate(${1-0.6*clamp((t-s.t0-0.4)/0.2)})`:'none'; const zk=1+0.06*clamp(ts/2)+0.05*Math.exp(-ts*6); $('#cusvg').style.transform=`perspective(800px) rotateY(${Math.sin(t*0.6)*4}deg) scale(${zk})`;}
  const M=$('#micro'); M.style.clipPath=`circle(${R}px at 180px 330px)`; M.style.visibility=R>0.5?'visible':'hidden';
  const rg=$('#ring'); rg.style.opacity=R>2&&R<420?1:0; rg.style.left=(180-R)+'px'; rg.style.top=(330-R)+'px'; rg.style.width=rg.style.height=(2*R)+'px';
  if(R>0.5&&mt){const ms=s.micro===mt?s:prev; $('#msvg').innerHTML=micro(mt,t,ms,t-ms.t0); $('#msvg').style.transform=`perspective(700px) rotateY(${Math.sin(t*0.6)*6}deg) rotateX(${Math.sin(t*0.4)*3}deg) scale(${1+0.04*Math.sin(t*0.5)})`;}
  $('#stat').style.opacity=0;
- const sp=$('#stamp'); if(act==='eu'){const kk=clamp((t-wt(s,'banned'))/0.25); sp.style.opacity=kk>0?1:0; sp.style.top='430px'; sp.innerHTML='<span>🚫 BANNED</span>'; sp.style.transform=`scale(${lerp(2.2,1,eob(kk))}) rotate(-6deg)`;} else sp.style.opacity=0;
+ const sp=$('#stamp'); if(act==='hook'){const kk=clamp((ts-0.35)/0.18); sp.style.opacity=kk>0?1:0; sp.style.top='250px'; sp.innerHTML='<span style="font-size:64px">✋ STOP!</span>'; sp.style.transform=`scale(${lerp(2.6,1,eob(kk))}) rotate(-8deg)`; sp.style.opacity=kk>0?1-clamp((t-wt(s,'germs')+0.25)/0.15):0;} else if(act==='eu'){const kk=clamp((t-wt(s,'banned'))/0.25); sp.style.opacity=kk>0?1:0; sp.style.top='430px'; sp.innerHTML='<span>🚫 BANNED</span>'; sp.style.transform=`scale(${lerp(2.2,1,eob(kk))}) rotate(-6deg)`;} else sp.style.opacity=0;
  const endOn=act==='end'; $('#dim').style.opacity=endOn?0.62*clamp(ts/0.35):0;
  ov('#end',endOn,ts); $('#endtxt').style.opacity=endOn?clamp(ts/0.3):0; $('#endtxt').style.transform=`scale(${endOn?0.7+0.3*eob(clamp(ts/0.35)):1}) rotate(${Math.sin(t*2)*1.5}deg)`;
  $('#share').style.opacity=endOn?clamp((ts-0.2)/0.3):0; $('#disc').style.opacity=endOn?clamp(ts/0.4):0;
@@ -235,12 +235,12 @@ function draw(t){
   $('#subs').style.transform=`scale(${t>=tsb?1+0.18*Math.sin(Math.PI*ps):1})`; $('#subs').textContent=t>=tsb?'SUBSCRIBED ✓':'SUBSCRIBE 🔔'; $('#subs').style.background=t>=tsb?'#59607A':'#E5322D';
  } else $('#cursor').style.opacity=0;
  drawMeter(t,s,ts,act,prev);
- $('#flash').style.opacity=act==='hook'?0.9*(1-clamp(ts/0.22)):0;
+ $('#flash').style.opacity=act==='hook'?0.85*(1-clamp(Math.abs(ts-0.4)/0.18)):act==='hook2'?0.6*(1-clamp(ts/0.2)):0;
  drawPills(t,s,ts,act); drawBar(t,act);
 }
 
 // realistic close-up: washing an egg under the tap (screen coords)
-function washCU(t,ts,sheen,flakes){let h=`<rect width="360" height="640" fill="url(#bgCU)"/><g filter="url(#blurBg)" opacity=".55">`;
+function washCU(t,ts,sheen,flakes,xr=0){let h=`<rect width="360" height="640" fill="url(#bgCU)"/><g filter="url(#blurBg)" opacity=".55">`;
  for(let r=0;r<9;r++) for(let c=0;c<6;c++) h+=`<rect x="${c*64-10}" y="${r*48-6}" width="62" height="46" rx="3" fill="#F3F7F9" stroke="#C7D3DA" stroke-width="2"/>`;
  for(let i=0;i<7;i++) h+=`<circle cx="${40+300*rnd(i+3)}" cy="${60+300*rnd(i+4)}" r="${14+20*rnd(i)}" fill="url(#bokeh)"/>`; h+='</g>';
  // basin
@@ -264,6 +264,11 @@ function washCU(t,ts,sheen,flakes){let h=`<rect width="360" height="640" fill="u
   ${sheen>0.05?[...Array(6)].map((_,i)=>`<path d="M${-40+80*rnd(i+40)} ${-50+100*rnd(i+41)} l3 -7 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3Z" fill="#E6FBFF" opacity="${sheen*(0.5+0.5*Math.sin(t*6+i))}"/>`).join(''):''}
   ${[...Array(5)].map((_,i)=>{const o=-(t*260+i*55)%180; return `<path d="M${-44+i*20} -78 Q${-58+i*26} 0 ${-40+i*20} 84" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="26 30" stroke-dashoffset="${o}" opacity=".65"/>`}).join('')}
   <path d="M0 -90 C46 -90 70 -30 70 14 C70 62 40 90 0 90" fill="none" stroke="#DFF5FF" stroke-width="3" opacity=".7"/></g>`;
+ if(xr>0){h+=`<g transform="translate(${eggx} ${eggy}) rotate(${rot})"><path d="M0 -90 C46 -90 70 -30 70 14 C70 62 40 90 0 90 C-40 90 -70 62 -70 14 C-70 -30 -46 -90 0 -90Z" fill="#0B1530" opacity="${0.75*xr}" stroke="#FF4B45" stroke-width="${3*xr}"/>
+  <ellipse cx="4" cy="18" rx="${30*xr}" ry="${30*xr}" fill="none" stroke="#FFD84A" stroke-width="2.4" opacity="${xr}"/>`;
+  for(let i=0;i<10;i++){const a=i/10*6.283+0.3; const p=((t*0.5+rnd(i+90))%1); const r0=1-p*0.75; const bx=Math.cos(a)*62*r0, by=14+Math.sin(a)*80*r0; h+=bact(bx,by,a*57+90,t,i,0.55*xr);}
+  const sy=-90+180*((t*0.9)%1); h+=`<path d="M-72 ${sy} H72" stroke="#7CFF6B" stroke-width="3" opacity="${xr*0.9}"/></g>`;
+}
  // splash at impact
  for(let i=0;i<14;i++){const p=(t*2.4+rnd(i))%1; const a=-Math.PI/2+(rnd(i+5)-.5)*2.6; const d=p*60; h+=`<circle cx="${ex+Math.cos(a)*d*1.4}" cy="${hitY+Math.sin(a)*d+p*p*90}" r="${1.4+2.4*rnd(i+6)}" fill="#E9F8FF" stroke="#9FD8FF" stroke-width=".8" opacity="${1-p}"/>`;}
  // cuticle flakes sliding off
@@ -279,6 +284,7 @@ function washCU(t,ts,sheen,flakes){let h=`<rect width="360" height="640" fill="u
   <path d="M252 404 Q240 380 254 372 Q266 370 276 396" fill="url(#skinR)" stroke="#8E5A3E" stroke-width="1.6"/><ellipse cx="256" cy="377" rx="5.5" ry="4" fill="#F7DCCB" opacity=".9"/><ellipse cx="292" cy="384" rx="5" ry="4" fill="#F7DCCB" opacity=".9"/></g>`;
  // wet shine on hands
  h+=`<path d="M70 500 Q110 470 150 462" stroke="#fff" stroke-width="3" opacity=".5" fill="none"/><path d="M330 470 Q320 440 300 428" stroke="#fff" stroke-width="3" opacity=".5" fill="none"/>`;
+ if(xr>0) h+=`<g opacity="${xr}">${tag(190,470,'🦠 GERMS GET INSIDE!','#E5322D')}</g>`;
  return h}
 function grid(){let h='';for(let i=-12;i<24;i++){h+=`<path d="M${i*40} 640 L${i*40+360} 0" stroke="#2A4A8A" stroke-width="1" opacity=".35"/><path d="M${i*40} 0 L${i*40+360} 640" stroke="#2A4A8A" stroke-width="1" opacity=".35"/>`;}return h}
 function tag(x,y,txt,bg,fg='#fff',rot=-3){return `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="${-txt.length*4.6-12}" y="-15" width="${txt.length*9.2+24}" height="30" rx="15" fill="${bg}" stroke="#0B1020" stroke-width="2.6"/>${T(0,6,txt,15,fg)}</g>`}
@@ -297,7 +303,7 @@ function shellSection(t,o){const cut=o.cut??1, open=o.open||0; let h='';
  if(cut>0) h+=`<path d="M-20 ${296} H380" stroke="#6FD3FF" stroke-width="${8*cut}" opacity="${0.85*cut}"/><path d="M-20 ${292} H380" stroke="#C9F1FF" stroke-width="${2*cut}" opacity="${cut}"/>`;
  return h}
 function micro(type,t,s,ts){let h=grid(); const dur=s.t1-s.t0;
- if(type==='doors'){const t0=s.iris?wt(s,s.iris):s.t0; const op=clamp((t-t0-0.3)/0.4); h+=shellSection(t,{cut:1-clamp((t-t0)/0.4),open:op,doors:1});
+ if(type==='doors'){const t0=s.iris?wt(s,s.iris):s.t0-0.3; const op=clamp((t-t0-0.3)/0.4); h+=shellSection(t,{cut:1-clamp((t-t0)/0.4),open:op,doors:1});
   for(let i=0;i<10;i++){const p=(t*1.2+rnd(i))%1; h+=`<path d="M${20+34*i} ${120+p*170} v14" stroke="#9FD8FF" stroke-width="3" stroke-linecap="round" opacity="${(1-p)*0.8*(1-op*0.3)}"/>`;}
   if(op>0.5) PX.forEach((x,i)=>{h+=bact(x+4,270-20*Math.sin(t*3+i),90,t,i,0.7)});}
  if(type==='pores'){h+=shellSection(t,{cut:0});

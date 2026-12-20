@@ -338,7 +338,8 @@ def egg_events(data):
     ev = []
     for sc in data["scenes"]:
         a, t0, t1 = sc.get("act"), sc["t0"], sc["t1"]; d = t1 - t0
-        if a == "hook": ev += [(t0, "water", min(1.0, d), 0.3), (t0 + 0.6, "creak", 0.6)]
+        if a == "hook": ev += [(t0, "water", 0.4, 0.35), (t0 + 0.38, "thud", 0), (t0 + 0.4, "cork", 0)]
+        if a == "hook2": ev += [(t0 + 0.4, "creak", 0.6)]
         if a in ("wash", "rule12"): ev.append((t0, "water", d, 0.3))
         if a == "cold": ev += [(t0 + 0.2, "water", 1.0, 0.2), (t0 + d * 0.6, "pssh", 0.5)]
         if a == "us": ev.append((t0, "water", d, 0.12))

@@ -17,12 +17,27 @@
  "egg_sfx": true,
  "scenes": [
   {
-   "text": "A few seconds under the tap... and you open *thousands of doors* into your egg!",
+   "text": "Stop! Washing your eggs can let germs *inside!*",
    "act": "hook",
    "cam": "sink",
-   "head": "DON'T WASH *YOUR EGGS* 🥚",
+   "head": "DON'T WASH *YOUR EGGS* 🥚"
+  },
+  {
+   "text": "A few seconds under the tap open *thousands of doors...* and the *worst* mistake is at the end!",
+   "act": "hook2",
+   "cam": "wide",
+   "head": "*THOUSANDS* OF DOORS 🚪",
    "micro": "doors",
-   "iris": "thousands"
+   "pills": [
+    {
+     "txt": "⏳ WORST MISTAKE AT THE END",
+     "x": 52,
+     "y": 470,
+     "at": "worst",
+     "c": "",
+     "rot": -3
+    }
+   ]
   },
   {
    "text": "An eggshell has up to *seventeen thousand* tiny pores. The egg *breathes* through them.",
@@ -73,10 +88,10 @@
    "micro": "us"
   },
   {
-   "text": "And never on the door. It's the *warmest* spot in the fridge!",
+   "text": "And the worst mistake? The *door!* It's the *warmest* spot in the fridge.",
    "act": "door",
    "cam": "fridge",
-   "head": "DOOR = *WARMEST SPOT* 🌡️"
+   "head": "WORST MISTAKE: *THE DOOR* 🌡️"
   },
   {
    "text": "Salmonella makes about *one point three million* Americans sick every year.",
