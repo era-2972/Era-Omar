@@ -1,0 +1,106 @@
+{
+ "name": "eggs-short",
+ "lang": "en",
+ "audio": ".matin/eggs-short/voice.wav",
+ "page": "eggs.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.35,
+  "gap": 0.1
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "egg_sfx": true,
+ "scenes": [
+  {
+   "text": "A few seconds under the tap... and you open *thousands of doors* into your egg!",
+   "act": "hook",
+   "cam": "wide",
+   "head": "DON'T WASH *YOUR EGGS* 🥚",
+   "micro": "doors"
+  },
+  {
+   "text": "An eggshell has up to *seventeen thousand* tiny pores. The egg *breathes* through them.",
+   "act": "pores",
+   "cam": "wide",
+   "head": "**17,000** PORES",
+   "micro": "pores"
+  },
+  {
+   "text": "But a thin, invisible *shield* seals them shut.",
+   "act": "shield",
+   "cam": "wide",
+   "head": "THE INVISIBLE *SHIELD* 🛡️",
+   "micro": "shield"
+  },
+  {
+   "text": "*Salmonella* can sit on the shell, but the shield keeps it *out.*",
+   "act": "salmo",
+   "cam": "wide",
+   "head": "**SALMONELLA** 🦠",
+   "micro": "salmo"
+  },
+  {
+   "text": "Wash the egg... and the shield is *gone.*",
+   "act": "wash",
+   "cam": "sink",
+   "head": "SHIELD *WASHED OFF* ❌"
+  },
+  {
+   "text": "Cold water is worse. The egg *shrinks* inside, and *sucks* the germs in!",
+   "act": "cold",
+   "cam": "wide",
+   "head": "IT *SUCKS GERMS IN!* 😱",
+   "micro": "suck"
+  },
+  {
+   "text": "That's why in Europe, washing eggs for stores is *banned!*",
+   "act": "eu",
+   "cam": "wide",
+   "head": "EUROPE: *BANNED* 🇪🇺",
+   "micro": "eu"
+  },
+  {
+   "text": "In the US, factories *must* wash eggs, so they *must* stay cold.",
+   "act": "us",
+   "cam": "wide",
+   "head": "USA: *KEEP COLD* ❄️",
+   "micro": "us"
+  },
+  {
+   "text": "And never on the door. It's the *warmest* spot in the fridge!",
+   "act": "door",
+   "cam": "fridge",
+   "head": "DOOR = *WARMEST SPOT* 🌡️"
+  },
+  {
+   "text": "Salmonella makes about *one point three million* Americans sick every year.",
+   "act": "stat",
+   "cam": "wide",
+   "head": "**1.35 MILLION** SICK / YEAR",
+   "micro": "stat"
+  },
+  {
+   "text": "Wash a dirty egg *right before* cooking, then wash your *hands.*",
+   "act": "rule12",
+   "cam": "sink",
+   "head": "WASH *RIGHT BEFORE* COOKING"
+  },
+  {
+   "text": "And keep eggs in the *carton,* on a *shelf.*",
+   "act": "rule3",
+   "cam": "fridge",
+   "head": "CARTON *ON A SHELF* ✅"
+  },
+  {
+   "text": "Do you wash your eggs? Comment *yes* or *no,* and *subscribe* to see more interesting facts!",
+   "act": "end",
+   "cam": "wide",
+   "head": ""
+  }
+ ]
+}

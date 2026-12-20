@@ -333,6 +333,27 @@ def botu_events(data):
     return ev
 
 
+def egg_events(data):
+    """eggs.html: вода, двери, тиканье."""
+    ev = []
+    for sc in data["scenes"]:
+        a, t0, t1 = sc.get("act"), sc["t0"], sc["t1"]; d = t1 - t0
+        if a == "hook": ev += [(t0, "water", min(1.0, d), 0.3), (t0 + 0.6, "creak", 0.6)]
+        if a in ("wash", "rule12"): ev.append((t0, "water", d, 0.3))
+        if a == "cold": ev += [(t0 + 0.2, "water", 1.0, 0.2), (t0 + d * 0.6, "pssh", 0.5)]
+        if a == "us": ev.append((t0, "water", d, 0.12))
+        if a == "door":
+            k = 0.2
+            while k < d: ev.append((t0 + k, "latch", 0)); k += 1.0
+        if a in ("stat", "pores"):
+            k = 0.2
+            while k < 1.3: ev.append((t0 + k, "tick", 0)); k += 0.1
+    ev += [(0.55, "click", 0), (1.25, "click", 0)]
+    t = 2.2 + 4.6 + 0.6
+    while t < data["dur"] - 4: ev.append((t, "click", 0)); t += 5.5
+    return ev
+
+
 def room_sfx(dur, events, seed=11):
     rng = np.random.default_rng(seed); n = int((dur + 1) * SR); out = np.zeros(n)
     def put(t, x):
@@ -494,6 +515,7 @@ def mixdown(plan, data=None):
         if P.get("room_sfx"): bed += room_sfx(data["dur"], room_events(data))
         if P.get("kitchen_sfx"): bed += room_sfx(data["dur"], kitchen_events(data))
         if P.get("bath_sfx"): bed += room_sfx(data["dur"], bath_events(data))
+        if P.get("egg_sfx"): bed += room_sfx(data["dur"], egg_events(data))
         if P.get("botu_sfx"): bed += room_sfx(data["dur"], botu_events(data))
         if P.get("cola_sfx"): bed += room_sfx(data["dur"], cola_events(data))
         mus = os.path.join(wd, "music.wav")
