@@ -1,0 +1,107 @@
+{
+ "name": "botulism-short",
+ "lang": "en",
+ "audio": ".matin/botulism-short/voice.wav",
+ "page": "botulism.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.35,
+  "gap": 0.1
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "botu_sfx": true,
+ "scenes": [
+  {
+   "text": "The *deadliest* poison on Earth could be in your *pantry!*",
+   "act": "hook",
+   "cam": "wide",
+   "head": "POISON *#1* ☠️ IN YOUR PANTRY",
+   "micro": "podium"
+  },
+  {
+   "text": "It's about a *million times* stronger than cyanide.",
+   "act": "million",
+   "cam": "wide",
+   "head": "**×1,000,000** VS CYANIDE",
+   "micro": "scale"
+  },
+  {
+   "text": "Its spores live in *dirt,* and ride on veggies right into your *jar.*",
+   "act": "soil",
+   "cam": "wide",
+   "head": "SPORES *LIVE IN DIRT* 🌱",
+   "micro": "soil"
+  },
+  {
+   "text": "No oxygen? *Perfect.* A sealed jar is its *dream home.*",
+   "act": "nooxy",
+   "cam": "jar",
+   "head": "NO O₂ = *DREAM HOME*"
+  },
+  {
+   "text": "And boiling water *won't kill* the spores!",
+   "act": "boil",
+   "cam": "wide",
+   "head": "BOILING *WON'T SAVE YOU*",
+   "micro": "pot"
+  },
+  {
+   "text": "You need about *two forty* degrees, in a *pressure canner.*",
+   "act": "temp",
+   "cam": "wide",
+   "head": "212°F ❌ *240°F ✅*",
+   "micro": "temp"
+  },
+  {
+   "text": "Then the spores *wake up,* and your jar becomes a *poison factory.*",
+   "act": "factory",
+   "cam": "jarin",
+   "head": "**POISON FACTORY** ☠️",
+   "micro": "factory"
+  },
+  {
+   "text": "No smell. No taste. And the lid *doesn't always* bulge.",
+   "act": "notaste",
+   "cam": "jars",
+   "head": "NO SMELL. *NO TASTE.*"
+  },
+  {
+   "text": "Double vision, droopy eyelids, trouble swallowing... then *breathing.* Call *nine one one!*",
+   "act": "symptoms",
+   "cam": "wide",
+   "head": "🚑 *CALL 911*",
+   "micro": "body"
+  },
+  {
+   "text": "In Ohio, in 2015, potato salad from *home canned* potatoes made *twenty nine* people sick. One died.",
+   "act": "ohio",
+   "cam": "wide",
+   "head": "OHIO · *2015* 🥔",
+   "micro": "ohio"
+  },
+  {
+   "text": "Veggies, meat and fish? *Pressure canner* only!",
+   "act": "rule1",
+   "cam": "wide",
+   "head": "RULE 1: *PRESSURE CANNER*",
+   "micro": "rule"
+  },
+  {
+   "text": "Bulging lid or cloudy jar? *Throw it out!* Don't even taste it.",
+   "act": "rule2",
+   "cam": "wide",
+   "head": "RULE 2: **THROW IT OUT** 🗑️"
+  },
+  {
+   "text": "Ever eaten from a bulging jar? Comment *yes* or *no,* and *subscribe* to see more interesting facts!",
+   "act": "end",
+   "cam": "wide",
+   "head": ""
+  }
+ ]
+}

@@ -312,6 +312,27 @@ def cola_events(data):
     return ev
 
 
+def botu_events(data):
+    """botulism.html: удары, тиканье, пар, сердце."""
+    ev = []
+    for sc in data["scenes"]:
+        a, t0, t1 = sc.get("act"), sc["t0"], sc["t1"]; d = t1 - t0
+        if a in ("factory", "symptoms"):
+            k = 0.1
+            while k < d - 0.2: ev += [(t0 + k, "thud", 0), (t0 + k + 0.18, "thud", 0)]; k += 0.75
+        if a == "boil": ev.append((t0, "water", d, 0.2))
+        if a in ("temp", "rule1"): ev.append((t0 + 0.8, "pssh", 0.9))
+        if a == "ohio":
+            k = 0.6
+            while k < 2.0: ev.append((t0 + k, "tick", 0)); k += 0.12
+        if a == "nooxy": ev.append((t0 + 0.55, "latch", 0))
+        if a == "rule2": ev += [(t0 + 0.3, "cork", 0), (t0 + d * 0.45, "thud", 0)]
+    ev += [(0.55, "click", 0), (1.25, "click", 0)]
+    t = 2.2 + 4.6 + 0.6
+    while t < data["dur"] - 4: ev.append((t, "click", 0)); t += 5.5
+    return ev
+
+
 def room_sfx(dur, events, seed=11):
     rng = np.random.default_rng(seed); n = int((dur + 1) * SR); out = np.zeros(n)
     def put(t, x):
@@ -473,6 +494,7 @@ def mixdown(plan, data=None):
         if P.get("room_sfx"): bed += room_sfx(data["dur"], room_events(data))
         if P.get("kitchen_sfx"): bed += room_sfx(data["dur"], kitchen_events(data))
         if P.get("bath_sfx"): bed += room_sfx(data["dur"], bath_events(data))
+        if P.get("botu_sfx"): bed += room_sfx(data["dur"], botu_events(data))
         if P.get("cola_sfx"): bed += room_sfx(data["dur"], cola_events(data))
         mus = os.path.join(wd, "music.wav")
         if P.get("music") == "auto": write_wav(mus, music(data["dur"] + 1))
