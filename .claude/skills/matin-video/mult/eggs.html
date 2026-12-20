@@ -185,7 +185,7 @@ function setup(data){D=data; build();
   if(s.act==='eu') s.els.push({t:wt(s,'banned'),kind:'stamp'});
   if(s.act==='end'){s.els.push({t:wt(s,'comment'),kind:'pop'}); s.els.push({t:wt(s,'subscribe'),kind:'pop'});}}
 }
-const GERM={hook:.8,hook2:.9,pores:.3,shield:.1,salmo:.35,wash:.7,cold:1,eu:.45,us:.45,door:.7,stat:1,rule12:.3,rule3:.1};
+const GERM={hook:.8,hook2:.9,pores:.3,shield:.1,salmo:.35,wash:.7,cold:1,eu:.45,us:.45,door:.7,stat:1,rule12:.3,rule3:.1,float:.1};
 function draw(t){
  const si=Math.max(0,D.scenes.findIndex((s,i)=>t>=s.t0&&t<s.t1)), s=D.scenes[si]||D.scenes[D.scenes.length-1], ts=t-s.t0, act=s.act, dur=s.t1-s.t0;
  const prev=D.scenes[si-1];
@@ -329,6 +329,16 @@ function micro(type,t,s,ts){let h=grid(); const dur=s.t1-s.t0;
  if(type==='stat'){const cq=clamp((ts-0.2)/1.2); h+=T(180,300,(1.35*eo(cq)).toFixed(2)+'M',92,'#FFD84A',{st:'#0B1020',sw:6})+T(180,340,'AMERICANS SICK EVERY YEAR',17,'#fff');
   const q=clamp((ts-1.2)/0.3); h+=`<g opacity="${q}">${tag(180,400,'🏥 26,500 IN HOSPITAL','#E5322D')}</g>`+tag(180,200,'SOURCE: CDC','#fff','#0B1020',2);
   for(let i=0;i<8;i++) h+=bact(30+300*rnd(i+5),460+100*rnd(i+6),rnd(i)*180,t,i,0.6);}
+ if(type==='float'){const G=[[70,'sink','FRESH ✓','#2FA866'],[180,'stand','OLDER','#FFB020'],[290,'float','OLDEST','#E5322D']];
+  h+=T(180,180,'🥛 GLASS OF WATER',20,'#9FD8FF',{st:'#0B1020'});
+  G.forEach(([x,w,lb,c],i)=>{h+=`<rect x="${x-46}" y="250" width="92" height="210" rx="10" fill="#9FD8FF" opacity=".12" stroke="#C9F1FF" stroke-width="3"/><rect x="${x-43}" y="${296+Math.sin(t*2+i)*1.5}" width="86" height="161" rx="6" fill="#4FB6FF" opacity=".35"/><path d="M${x-43} ${296+Math.sin(t*2+i)*1.5} H${x+43}" stroke="#E6F7FF" stroke-width="2.4"/>`;
+   const tw=wt(s,w)-0.15, k=clamp((t-tw)/0.55), e=eio(k);
+   let ty,rot; if(i===0){ty=438;rot=90}else if(i===1){ty=414;rot=180}else{ty=318+Math.sin(t*2.4)*3;rot=168}
+   const y=lerp(150,ty,e), r=lerp(0,rot,e), op=t>tw-0.1?1:0, cell=[0.25,0.55,0.95][i];
+   h+=`<g opacity="${op}">`+egg(x,y,0.62,r,{sheen:1})+`<g transform="translate(${x} ${y}) rotate(${r}) scale(0.62)"><path d="M${-26*cell} ${44-30*cell} Q0 ${44-38*cell} ${26*cell} ${44-30*cell} Q${24*cell} 40 0 42 Q${-24*cell} 40 ${-26*cell} ${44-30*cell}Z" fill="#E6F7FF" stroke="#0B1020" stroke-width="2" opacity=".9"/></g></g>`;
+   if(k>0.6&&k<1.2) for(let j=0;j<5;j++){const p=clamp((t-tw-0.3)/0.6); h+=`<circle cx="${x-30+15*j}" cy="${296-22*Math.sin(p*3.14)*(0.6+0.4*rnd(j+i))}" r="3" fill="#C9F1FF" opacity="${1-p}"/>`;}
+   h+=`<g opacity="${clamp((t-tw-0.3)/0.3)}">${tag(x,500,lb,c,'#fff',0)}</g>`;});
+  const q=clamp((t-wt(s,'not'))/0.3); h+=`<g opacity="${q}">${tag(180,222,'💨 AIR CELL GROWS WITH AGE','#fff','#0B1020',-2)}</g>`;}
  return h}
 function drawMeter(t,s,ts,act,prev){const m=$('#meter'); const on=act!=='end'; m.style.opacity=on?1:clamp(1-ts/0.3);
  const v0=prev&&prev.act in GERM?GERM[prev.act]:0, v1=act in GERM?GERM[act]:v0; const v=lerp(v0,v1,eob(clamp(ts/0.6)));

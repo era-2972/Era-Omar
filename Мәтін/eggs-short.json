@@ -113,6 +113,13 @@
    "head": "CARTON *ON A SHELF* ✅"
   },
   {
+   "text": "Bonus test: drop an egg in *water.* Fresh eggs *sink.* Older ones *stand up* or *float.* Not always bad, just *older!*",
+   "act": "float",
+   "cam": "wide",
+   "head": "BONUS: *WATER TEST* 🥛",
+   "micro": "float"
+  },
+  {
    "text": "Do you wash your eggs? Comment *yes* or *no,* and *subscribe* to see more interesting facts!",
    "act": "end",
    "cam": "wide",

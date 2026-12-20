@@ -343,6 +343,11 @@ def egg_events(data):
         if a in ("wash", "rule12"): ev += [(t0, "water", d, 0.55), (t0 + 0.1, "splash", 0)]
         if a == "cold": ev += [(t0, "water", d, 0.35), (t0 + d * 0.6, "pssh", 0.5)]
         if a in ("us", "salmo", "shield"): ev.append((t0, "water", d, 0.12 if a != "us" else 0.3))
+        if a == "float":
+            for w in sc.get("words", []):
+                ww = "".join(ch for ch in w["w"].lower() if ch.isalnum())
+                if ww in ("water", "sink", "stand", "float"): ev.append((w["t"] + 0.25, "splash", 0))
+            ev.append((t0, "water", 0.8, 0.15))
         if a == "door":
             k = 0.2
             while k < d: ev.append((t0 + k, "latch", 0)); k += 1.0
