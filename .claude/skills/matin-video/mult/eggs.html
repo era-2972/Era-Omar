@@ -135,6 +135,10 @@ function build(){
  <radialGradient id="warmG"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".85"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></radialGradient>
  <radialGradient id="coldG"><stop offset="0" stop-color="#4FB6FF" stop-opacity=".7"/><stop offset="1" stop-color="#4FB6FF" stop-opacity="0"/></radialGradient>
 
+ <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C89A6A"/><stop offset=".25" stop-color="#A9764A"/><stop offset="1" stop-color="#6E4628"/></linearGradient>
+ <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".12" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".04"/><stop offset=".93" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
+ <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDEBF7" stop-opacity=".55"/><stop offset="1" stop-color="#7FB9D6" stop-opacity=".6"/></linearGradient>
+ <radialGradient id="eggW" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#FFF8EE"/><stop offset=".45" stop-color="#F1DFC8"/><stop offset=".85" stop-color="#C9AE8E"/><stop offset="1" stop-color="#9C8064"/></radialGradient>
  <linearGradient id="bgCU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7EEF2"/><stop offset=".6" stop-color="#C5D2DA"/><stop offset="1" stop-color="#8E9DA8"/></linearGradient>
  <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FA"/><stop offset=".35" stop-color="#A9B4C0"/><stop offset=".7" stop-color="#6E7A88"/><stop offset="1" stop-color="#3E4652"/></linearGradient>
  <linearGradient id="aer" x1="0" x2="1"><stop offset="0" stop-color="#5E6676"/><stop offset=".3" stop-color="#F4F7FA"/><stop offset=".55" stop-color="#AEB8C4"/><stop offset="1" stop-color="#4A525E"/></linearGradient>
@@ -217,7 +221,7 @@ function draw(t){
  let R=0, mt=null; const pm=prev&&prev.micro;
  if(s.micro){mt=s.micro; if(pm) R=900; else {const st=s.iris?wt(s,s.iris)-0.15:s.t0-0.1; R=900*eio(clamp((t-st)/0.45));}}
  else if(pm){mt=pm; R=900*(1-eio(clamp(ts/0.35)));}
- const cuOn=act==='hook'||act==='wash'; $('#cu').style.visibility=cuOn?'visible':'hidden';
+ const cuOn=act==='hook'||act==='wash'; $('#cu').style.visibility=(cuOn||act==='float')?'visible':'hidden'; if(act==='float'){$('#cusvg').innerHTML=floatCU(t,s,ts); $('#cusvg').style.filter='none'; $('#cusvg').style.transform=`scale(${1.04-0.04*clamp(ts/3)})`;}
  if(cuOn){const sh=act==='hook'?1:1-clamp((t-wt(s,'gone')+0.7)/0.8); const fl=act==='wash'?clamp(ts/0.4)*(sh>0.02?1:0.3):0.15; const fz=act==='hook'?Math.min(t,s.t0+0.4):t; const xr=act==='hook'?clamp((t-wt(s,'germs')+0.2)/0.35):0; $('#cusvg').innerHTML=washCU(act==='hook'&&t>s.t0+0.4?fz+(t-fz)*0.05:t,ts,sh,fl,xr); $('#cusvg').style.filter=act==='hook'&&t>s.t0+0.4?`saturate(${1-0.6*clamp((t-s.t0-0.4)/0.2)})`:'none'; const zk=1+0.06*clamp(ts/2)+0.05*Math.exp(-ts*6); $('#cusvg').style.transform=`perspective(800px) rotateY(${Math.sin(t*0.6)*4}deg) scale(${zk})`;}
  const M=$('#micro'); M.style.clipPath=`circle(${R}px at 180px 330px)`; M.style.visibility=R>0.5?'visible':'hidden';
  const rg=$('#ring'); rg.style.opacity=R>2&&R<420?1:0; rg.style.left=(180-R)+'px'; rg.style.top=(330-R)+'px'; rg.style.width=rg.style.height=(2*R)+'px';
@@ -240,6 +244,37 @@ function draw(t){
 }
 
 // realistic close-up: washing an egg under the tap (screen coords)
+function realEgg(x,y,sc,rot,i){const E='M0 -90 C46 -90 70 -30 70 14 C70 62 40 90 0 90 C-40 90 -70 62 -70 14 C-70 -30 -46 -90 0 -90Z';
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})"><path d="${E}" fill="url(#${i===1?'eggW':'eggR'})"/>${[...Array(16)].map((_,k)=>`<circle cx="${(-50+100*rnd(k+11+i*7)).toFixed(1)}" cy="${(-60+140*rnd(k+12+i*7)).toFixed(1)}" r="${(0.8+1.8*rnd(k+13)).toFixed(1)}" fill="#7A4A28" opacity=".3"/>`).join('')}<path d="M-30 -60 Q-52 -20 -48 20" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".45"/><ellipse cx="-24" cy="-54" rx="9" ry="14" fill="#fff" opacity=".6" transform="rotate(-25 -24 -54)"/><path d="${E}" fill="#9FD3EA" opacity=".18"/></g>`}
+function floatCU(t,s,ts){let h=`<rect width="360" height="640" fill="url(#bgCU)"/><g filter="url(#blurBg)" opacity=".6">`;
+ for(let r=0;r<10;r++) for(let c=0;c<6;c++) h+=`<rect x="${c*64-10}" y="${r*48-6}" width="62" height="46" rx="3" fill="#F3F7F9" stroke="#C7D3DA" stroke-width="2"/>`;
+ h+=`<rect x="250" y="40" width="130" height="150" rx="6" fill="#FFF6DC" opacity=".9"/><rect x="250" y="40" width="130" height="150" rx="6" fill="none" stroke="#fff" stroke-width="8"/>`;
+ for(let i=0;i<6;i++) h+=`<circle cx="${30+300*rnd(i+3)}" cy="${80+280*rnd(i+4)}" r="${14+20*rnd(i)}" fill="url(#bokeh)"/>`; h+='</g>';
+ // counter
+ h+=`<rect x="-10" y="452" width="380" height="200" fill="url(#wood)"/><rect x="-10" y="448" width="380" height="8" fill="#D9B48A"/>`;
+ for(let i=0;i<8;i++) h+=`<path d="M-10 ${480+i*22} Q180 ${470+i*22+8*Math.sin(i)} 380 ${482+i*22}" fill="none" stroke="#5E3A20" stroke-width="1.2" opacity=".25"/>`;
+ // carton on counter (left back, blurred)
+ const G=[[66,'sink','FRESH ✓','#2FA866'],[180,'stand','OLDER','#FFB020'],[294,'float','OLDEST','#E5322D']];
+ G.forEach(([x,w,lb,c],i)=>{const top=268, bot=458, wl=322+Math.sin(t*2+i)*1.2;
+  h+=`<ellipse cx="${x}" cy="${bot+4}" rx="52" ry="8" fill="#000" opacity=".22"/>`;
+  // water body
+  h+=`<path d="M${x-44} ${wl} L${x-40} ${bot-6} Q${x} ${bot+4} ${x+40} ${bot-6} L${x+44} ${wl}Z" fill="url(#waterG)"/>`;
+  // egg
+  const tw=wt(s,w)-0.15, k=clamp((t-tw)/0.55), e=eio(k);
+  let ty,rot; if(i===0){ty=bot-30;rot=90}else if(i===1){ty=bot-42;rot=180}else{ty=wl+16+Math.sin(t*2.4)*2;rot=165+Math.sin(t*1.7)*4}
+  if(t>tw-0.1){const yy=lerp(150,ty,e), rr=lerp(-10,rot,e); h+=realEgg(x,yy,0.4,rr,i);
+   if(yy>wl) h+=`<g opacity=".25">${realEgg(x,yy,0.4,rr,i)}</g>`;}
+  // bubbles + splash
+  if(k>0.45&&k<1.6){const p=clamp((t-tw-0.25)/0.7); for(let j=0;j<8;j++){const a=-Math.PI/2+(rnd(j+i*9)-.5)*2.4; h+=`<circle cx="${x+Math.cos(a)*40*p}" cy="${wl+Math.sin(a)*34*p+p*p*40}" r="${1.4+2*rnd(j)}" fill="#E9F8FF" stroke="#9FD8FF" stroke-width=".8" opacity="${1-p}"/>`;}
+   for(let j=0;j<6;j++){const q=((t-tw)*0.9+rnd(j+20))%1; h+=`<circle cx="${x-20+40*rnd(j+i)}" cy="${bot-20-q*(bot-wl-30)}" r="${1.5+1.5*rnd(j+5)}" fill="none" stroke="#fff" stroke-width="1" opacity="${(1-q)*0.8*(1-clamp((t-tw-1.2)/0.4))}"/>`;}}
+  // meniscus + glass
+  h+=`<ellipse cx="${x}" cy="${wl}" rx="44" ry="6" fill="#E6F7FF" opacity=".55" stroke="#fff" stroke-width="1.4"/>`;
+  h+=`<path d="M${x-48} ${top} L${x-42} ${bot-4} Q${x} ${bot+8} ${x+42} ${bot-4} L${x+48} ${top}Z" fill="url(#glassG)" stroke="#A9C4D2" stroke-width="2"/>`;
+  h+=`<ellipse cx="${x}" cy="${top}" rx="48" ry="7" fill="none" stroke="#fff" stroke-width="2.4" opacity=".9"/><path d="M${x-40} ${top+14} L${x-36} ${bot-14}" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M${x+38} ${top+20} L${x+35} ${bot-40}" stroke="#fff" stroke-width="2" opacity=".5"/>`;
+  h+=`<path d="M${x-42} ${bot-4} Q${x} ${bot+8} ${x+42} ${bot-4}" fill="none" stroke="#fff" stroke-width="4" opacity=".55"/>`;
+  h+=`<g opacity="${clamp((t-tw-0.3)/0.3)}">${tag(x,510,lb,c,'#fff',0)}</g>`;});
+ const q=clamp((t-wt(s,'not'))/0.3); h+=`<g opacity="${q}">${tag(180,232,'💨 OLDER = BIGGER AIR POCKET','#fff','#0B1020',-2)}</g>`;
+ return h}
 function washCU(t,ts,sheen,flakes,xr=0){let h=`<rect width="360" height="640" fill="url(#bgCU)"/><g filter="url(#blurBg)" opacity=".55">`;
  for(let r=0;r<9;r++) for(let c=0;c<6;c++) h+=`<rect x="${c*64-10}" y="${r*48-6}" width="62" height="46" rx="3" fill="#F3F7F9" stroke="#C7D3DA" stroke-width="2"/>`;
  for(let i=0;i<7;i++) h+=`<circle cx="${40+300*rnd(i+3)}" cy="${60+300*rnd(i+4)}" r="${14+20*rnd(i)}" fill="url(#bokeh)"/>`; h+='</g>';
