@@ -60,8 +60,8 @@ TEXT: "Send this to a Coke lover!"
 3. Glass vs Can vs Plastic Coke — Science Explains
 
 ## DESCRIPTION
-Same Coke, different package — so why does glass taste better? Plastic bottles slowly let CO2 escape through the wall (industry estimates: around 1.5–2% per week), and less gas means less of that tingly carbonic-acid bite. Cans hold gas well, but their thin inner lining can soak up some flavor molecules — a lab test with flavor compounds in acidic water found almost complete binding within about 11 days. Glass barely leaks and absorbs nothing. Fun fact: blind tests show your eyes and hands play a part too!
-Animated illustration. Sources: Food Science & Nutrition (2017), Science (2009), packaging industry data.
+Same Coke, different package — so why does glass taste better? Plastic bottles slowly let CO2 escape through the wall (industry estimates: around 1.5–2% per week), and less gas means less of that tingly carbonic-acid bite. Cans hold gas well, but their thin inner lining can soak up some flavor molecules — a lab test with flavor compounds in acidic water found almost complete binding within about 11 days. Glass barely leaks and absorbs nothing. Fun fact: studies show the cup you see and hold can change how a drink tastes to you, too!
+Animated illustration. Sources: Food Science & Nutrition (2017), Popular Science (2009), packaging industry data.
 
 ## HASHTAGS
 #shorts #cocacola #coke #science #glassbottle #soda #foodscience #didyouknow #sciencefacts #fizz
