@@ -1,0 +1,134 @@
+{
+ "name": "cola-glass-short",
+ "lang": "en",
+ "audio": ".matin/cola-glass-short/voice.wav",
+ "page": "cola.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.3,
+  "gap": 0.12
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "cola_sfx": true,
+ "scenes": [
+  {
+   "text": "Is cola in *glass* REALLY better?!",
+   "act": "hook",
+   "cam": "neck",
+   "head": "IS *GLASS* REALLY BETTER? 🥤"
+  },
+  {
+   "text": "Same cola. Same *recipe!* Only the *package* is different.",
+   "act": "same",
+   "cam": "wide",
+   "head": "SAME *RECIPE* 🤔"
+  },
+  {
+   "text": "Let's zoom *inside* the plastic wall!",
+   "act": "pet_zoom",
+   "cam": "petwall",
+   "head": "INSIDE THE *PLASTIC* 🔍",
+   "micro": "pet",
+   "iris": "inside"
+  },
+  {
+   "text": "Tiny CO2 bubbles *slip right through* it!",
+   "act": "pet_leak",
+   "cam": "petwall",
+   "head": "GAS *ESCAPES!* 💨",
+   "micro": "pet"
+  },
+  {
+   "text": "A plastic bottle can lose about *two percent* of its gas every week.",
+   "act": "pet_week",
+   "cam": "pet",
+   "head": "**−2%** EVERY WEEK"
+  },
+  {
+   "text": "By week *nine,* it's past its best... even if you *never opened it!*",
+   "act": "pet_flat",
+   "cam": "pet",
+   "head": "**FLAT** 😵 NEVER OPENED"
+  },
+  {
+   "text": "Why care? CO2 plus water makes a *weak acid.*",
+   "act": "acid",
+   "cam": "wide",
+   "head": "CO₂ + WATER = *ACID*",
+   "micro": "acid"
+  },
+  {
+   "text": "Your tongue feels that acid as the *tingle!*",
+   "act": "tongue",
+   "cam": "wide",
+   "head": "THE *TINGLE* ⚡",
+   "micro": "tongue"
+  },
+  {
+   "text": "Less gas. Less tingle. The soda tastes *dead.*",
+   "act": "dead",
+   "cam": "wide",
+   "head": "LESS GAS = **DEAD** 💀",
+   "micro": "tongue"
+  },
+  {
+   "text": "Cans hold gas *much better.* Metal doesn't leak!",
+   "act": "can",
+   "cam": "can",
+   "head": "CANS *HOLD GAS* 💪"
+  },
+  {
+   "text": "But inside every can is a thin *plastic lining.*",
+   "act": "lining",
+   "cam": "canwall",
+   "head": "HIDDEN *PLASTIC* LAYER",
+   "micro": "can",
+   "iris": "inside"
+  },
+  {
+   "text": "In a lab test, linings soaked up almost *all* of one citrus flavor in about *eleven days!*",
+   "act": "lab",
+   "cam": "canwall",
+   "head": "IT *EATS* FLAVOR 🍋",
+   "micro": "can"
+  },
+  {
+   "text": "So a can *may* steal a little flavor.",
+   "act": "may",
+   "cam": "can",
+   "head": "CAN *MAY STEAL* FLAVOR"
+  },
+  {
+   "text": "Now *glass.* Almost *nothing* gets out!",
+   "act": "glass",
+   "cam": "glasswall",
+   "head": "NOW: *GLASS* 🔬",
+   "micro": "glass",
+   "iris": "glass"
+  },
+  {
+   "text": "And *nothing* soaks in! That's the closest to *factory fresh.*",
+   "act": "glass2",
+   "cam": "glass",
+   "head": "NO LEAK. *NO STEAL.* ✅",
+   "micro": "glass"
+  },
+  {
+   "text": "So glass cola isn't just nostalgia. It's *science!*",
+   "act": "final",
+   "cam": "wide",
+   "head": "IT'S *SCIENCE* 🧪"
+  },
+  {
+   "text": "Send this to a cola lover, and *subscribe* to see more interesting facts!",
+   "act": "end",
+   "cam": "wide",
+   "head": ""
+  }
+ ]
+}

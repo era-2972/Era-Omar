@@ -291,6 +291,27 @@ def bath_events(data):
     return ev
 
 
+def cola_events(data):
+    """cola.html: ПШШ, пузырьки, тиканье, звон стекла."""
+    ev = []
+    for sc in data["scenes"]:
+        a, t0, t1 = sc.get("act"), sc["t0"], sc["t1"]; d = t1 - t0
+        if a == "hook": ev += [(t0 + 0.02, "cork", 0), (t0 + 0.04, "pssh", 1.3), (t0 + 0.3, "fizz", max(0.5, d - 0.3), 0.16)]
+        if a in ("pet_leak", "lining", "glass", "glass2"): ev.append((t0, "fizz", d, 0.07))
+        if a == "tongue": ev.append((t0, "fizz", d, 0.16))
+        if a in ("pet_week", "pet_flat", "lab"):
+            k = 0.2
+            while k < d - 0.1: ev.append((t0 + k, "tick", 0)); k += 0.25
+        if a == "pet_flat": ev.append((t1 - 1.2, "pssh", 0.8))
+        if a in ("can", "glass"): ev += [(t0 + 0.5, "clink", 0), (t0 + 1.0, "clink", 0)]
+        if a == "final": ev += [(t0 + 0.3, "clink", 0)]
+        if a == "end": ev += [(t0 + 0.1, "cork", 0), (t0 + 0.12, "pssh", 0.7)]
+    ev += [(0.55, "click", 0), (1.25, "click", 0)]
+    t = 2.2 + 4.6 + 0.6
+    while t < data["dur"] - 4: ev.append((t, "click", 0)); t += 5.5
+    return ev
+
+
 def room_sfx(dur, events, seed=11):
     rng = np.random.default_rng(seed); n = int((dur + 1) * SR); out = np.zeros(n)
     def put(t, x):
@@ -299,6 +320,27 @@ def room_sfx(dur, events, seed=11):
     def lp(x, k): return np.convolve(x, np.ones(k) / k, "same")
     for e in events:
         t, kind = e[0], e[1]
+        if kind == "pssh":
+            L = e[2] if len(e) > 2 and e[2] else 0.9; ln = int(L * SR); tt = np.arange(ln) / SR
+            nz = rng.standard_normal(ln); nz = nz - lp(nz, 3)
+            put(t, nz * np.minimum(1, tt / 0.01) * np.exp(-tt * 3.2 / L) * 0.55)
+            continue
+        if kind == "cork":
+            ln = int(0.12 * SR); tt = np.arange(ln) / SR
+            put(t, (np.sin(2 * np.pi * (520 * tt + 2600 * tt ** 2)) * np.exp(-tt * 40) * 0.5 + rng.standard_normal(ln) * np.exp(-tt * 90) * 0.4))
+            continue
+        if kind == "fizz":
+            L = e[2]; vol = e[3] if len(e) > 3 else 0.12; ln = int(L * SR); out_ = np.zeros(ln)
+            for _ in range(int(L * 90)):
+                i = rng.integers(0, max(1, ln - 400)); k = rng.integers(60, 300)
+                out_[i:i + k] += rng.standard_normal(k) * np.exp(-np.arange(k) / (k / 4)) * rng.uniform(0.3, 1)
+            env = np.minimum(1, np.arange(ln) / (0.05 * SR)) * np.minimum(1, (ln - np.arange(ln)) / (0.2 * SR))
+            put(t, (out_ - lp(out_, 4)) * env * vol)
+            continue
+        if kind == "clink":
+            ln = int(0.7 * SR); tt = np.arange(ln) / SR
+            put(t, sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * d_) for f, d_ in ((2650, 7), (3920, 9), (5310, 12))) * 0.09)
+            continue
         if kind == "tick":
             ln = int(0.03 * SR); tt = np.arange(ln) / SR
             put(t, np.sin(2 * np.pi * 3200 * tt) * np.exp(-tt * 300) * 0.07)
@@ -431,6 +473,7 @@ def mixdown(plan, data=None):
         if P.get("room_sfx"): bed += room_sfx(data["dur"], room_events(data))
         if P.get("kitchen_sfx"): bed += room_sfx(data["dur"], kitchen_events(data))
         if P.get("bath_sfx"): bed += room_sfx(data["dur"], bath_events(data))
+        if P.get("cola_sfx"): bed += room_sfx(data["dur"], cola_events(data))
         mus = os.path.join(wd, "music.wav")
         if P.get("music") == "auto": write_wav(mus, music(data["dur"] + 1))
         write_wav(mix, bed)
