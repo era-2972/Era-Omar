@@ -151,6 +151,7 @@ function build(){
  <filter id="blur1"><feGaussianBlur stdDeviation="1.2"/></filter>`);
 }
 function setup(data){D=data; build();
+ for(const sc of D.scenes){sc.els=[]; if(sc.head) sc.els.push({t:sc.t0+0.12,kind:'pop'}); if(sc.act==='who') sc.els.push({t:wt(sc,'group'),kind:'stamp'}); if(sc.act==='end'){sc.els.push({t:wt(sc,'like'),kind:'pop'}); sc.els.push({t:wt(sc,'subscribe'),kind:'pop'});}}
  $('#endtxt').innerHTML='HIT <b>SUBSCRIBE</b> 🔔<br>FOR MORE FACTS<br>LIKE THIS!';
  const ar=document.createElement('div'); ar.id='arrow'; ar.style.cssText='position:absolute;left:14px;top:372px;font-size:46px;opacity:0'; ar.textContent='👉'; $('#stage').appendChild(ar);
  const ar2=document.createElement('div'); ar2.id='arrow2'; ar2.style.cssText='position:absolute;right:14px;top:372px;font-size:46px;opacity:0'; ar2.textContent='👈'; $('#stage').appendChild(ar2);
