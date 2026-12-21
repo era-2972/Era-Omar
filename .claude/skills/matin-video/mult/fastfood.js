@@ -98,25 +98,25 @@ function bact(x,y,c,t,i,s=1){return `<g transform="translate(${x} ${y}) rotate($
 const S={};
 // ---- realistic eater (front view) ----
 function eater(t,o){const lift=o.lift||0, mo=o.mo||0, chew=o.chew||0, lid=o.lid||0, brow=o.brow||0, sm=o.smile||0, lk=o.look||0;
- const nod=Math.sin(t*1.6)*1.2, hy=118+nod;
+ const wig=o.wig||0, sw=Math.sin(t*2.2)*4+Math.sin(t*9)*5*wig, nod=Math.sin(t*1.6)*1.5+Math.abs(Math.sin(t*7))*2.5*(o.chew||0), hy=118+nod, tilt=Math.sin(t*1.9)*4+Math.sin(t*9)*5*wig;
  const eye=(x,dir)=>{const top=-8+15*lid; return `<g transform="translate(${x} -6)"><path d="M-17 0 Q0 -12 17 0 Q0 10 -17 0Z" fill="#FBF7F2" stroke="#6B4A3A" stroke-width="1.2"/>
   <clipPath id="fe${dir}"><path d="M-17 0 Q0 -12 17 0 Q0 10 -17 0Z"/></clipPath><g clip-path="url(#fe${dir})"><circle cx="${lk*4}" cy="1" r="7.5" fill="url(#iris)"/><circle cx="${lk*4}" cy="1" r="3.4" fill="#120A06"/><circle cx="${lk*4+2.4}" cy="-1.6" r="1.6" fill="#fff"/>
   <path d="M-20 -14 H20 V${top} Q0 ${top-6+4*lid} -20 ${top}Z" fill="url(#lidG)"/></g>
   <path d="M-17 ${Math.min(0,top-1)} Q0 ${top-7+5*lid} 17 ${Math.min(0,top-1)}" fill="none" stroke="#2A1810" stroke-width="2.2" stroke-linecap="round"/></g>`;};
  let mouth;
  if(mo>0.05){const ry=5+17*mo; mouth=`<ellipse cx="0" cy="${70+ry*0.3}" rx="${22+5*mo}" ry="${ry}" fill="#3A1210" stroke="#7A3A34" stroke-width="2.4"/><rect x="${-16-3*mo}" y="${70+ry*0.3-ry+1}" width="${32+6*mo}" height="${5+2*mo}" rx="2" fill="#FFF8EE"/><ellipse cx="0" cy="${70+ry*1.05}" rx="${12+3*mo}" ry="${4+4*mo}" fill="#C8545A"/>`;}
- else {const cy=Math.sin(t*14)*3*chew; mouth=`<g transform="translate(0 ${cy})"><path d="M-24 66 Q-10 60 0 63 Q10 60 24 66 Q12 ${74-2*sm} 0 ${75} Q-12 ${74-2*sm} -24 66Z" fill="url(#lipG)" stroke="#7A3A34" stroke-width="1.2"/><path d="M-26 ${66-4*sm} Q0 ${70+8*sm} 26 ${66-4*sm}" fill="none" stroke="#5A2420" stroke-width="1.8" stroke-linecap="round"/></g>`;}
- const ck=chew*(0.5+0.5*Math.abs(Math.sin(t*14)));
- let back=`<g>
+ else {const cy=Math.abs(Math.sin(t*7))*7*chew; mouth=`<g transform="translate(0 ${cy})"><path d="M-24 66 Q-10 60 0 63 Q10 60 24 66 Q12 ${74-2*sm} 0 ${75} Q-12 ${74-2*sm} -24 66Z" fill="url(#lipG)" stroke="#7A3A34" stroke-width="1.2"/><path d="M-26 ${66-4*sm} Q0 ${70+8*sm} 26 ${66-4*sm}" fill="none" stroke="#5A2420" stroke-width="1.8" stroke-linecap="round"/></g>`;}
+ const ck=chew*(0.4+0.6*Math.abs(Math.sin(t*7)));
+ let back=`<g transform="translate(${sw*0.5} ${Math.abs(Math.sin(t*4.5))*1.5*wig}) rotate(${sw*0.25} 320 300)">
  <path d="M175 370 Q178 228 256 208 L294 192 L346 192 L384 208 Q462 228 465 370Z" fill="url(#shirtG)" stroke="#0B1020" stroke-width="2"/>
  <path d="M256 210 Q236 226 232 260" fill="none" stroke="#7A5206" stroke-width="2" opacity=".5"/><path d="M384 210 Q404 226 408 260" fill="none" stroke="#7A5206" stroke-width="2" opacity=".5"/>
  <path d="M302 150 L300 198 Q320 210 340 198 L338 150Z" fill="url(#neckG)"/><path d="M298 196 Q320 214 342 196" fill="none" stroke="#7A5206" stroke-width="4"/>
  <path d="M240 232 L232 290" stroke="#9A6248" stroke-width="30" stroke-linecap="round"/><path d="M240 232 L232 290" stroke="#E2A882" stroke-width="26" stroke-linecap="round"/><path d="M250 214 L242 248" stroke="url(#shirtG)" stroke-width="40" stroke-linecap="round"/>
  <path d="M400 232 L408 290" stroke="#9A6248" stroke-width="30" stroke-linecap="round"/><path d="M400 232 L408 290" stroke="#E2A882" stroke-width="26" stroke-linecap="round"/><path d="M390 214 L398 248" stroke="url(#shirtG)" stroke-width="40" stroke-linecap="round"/>
- <g transform="translate(320 ${hy}) scale(0.55)">
+ <g transform="translate(320 ${hy}) rotate(${tilt} 0 100) scale(0.55)">
  <ellipse cx="-74" cy="-6" rx="11" ry="20" fill="url(#skinG)" stroke="#9A6248" stroke-width="1.2"/><ellipse cx="74" cy="-6" rx="11" ry="20" fill="url(#skinG)" stroke="#9A6248" stroke-width="1.2"/>
  <path d="M-72 -30 Q-74 60 -40 92 Q-18 112 0 112 Q18 112 40 92 Q74 60 72 -30 Q70 -100 0 -104 Q-70 -100 -72 -30Z" fill="url(#skinG)" stroke="#9A6248" stroke-width="1.4"/>
- <ellipse cx="-52" cy="50" rx="${12+10*ck}" ry="${10+6*ck}" fill="#E5AC86" opacity="${ck}"/><ellipse cx="52" cy="50" rx="${12+10*ck}" ry="${10+6*ck}" fill="#E5AC86" opacity="${ck}"/>
+ <ellipse cx="-52" cy="50" rx="${12+6*ck}" ry="${10+5*ck}" fill="#E5AC86" opacity="${ck}"/><ellipse cx="52" cy="50" rx="${12+6*ck}" ry="${10+5*ck}" fill="#E5AC86" opacity="${ck}"/>
  <ellipse cx="-40" cy="34" rx="18" ry="11" fill="#E8907A" opacity="${0.28+0.25*sm}"/><ellipse cx="40" cy="34" rx="18" ry="11" fill="#E8907A" opacity="${0.28+0.25*sm}"/>
  <path d="M-76 -26 Q-84 -96 -20 -112 Q40 -124 74 -80 Q86 -56 76 -24 Q70 -56 52 -64 Q10 -70 -40 -62 Q-66 -58 -76 -26Z" fill="url(#hairG)" stroke="#1A100A" stroke-width="1.4"/>
  <path d="M-50 -88 Q-10 -104 40 -92" fill="none" stroke="#6B4A30" stroke-width="2" opacity=".6"/>
@@ -125,10 +125,10 @@ function eater(t,o){const lift=o.lift||0, mo=o.mo||0, chew=o.chew||0, lid=o.lid|
  <path d="M-4 -12 Q-6 18 -14 34 Q-8 42 0 40 Q8 42 14 34" fill="none" stroke="#A86F52" stroke-width="2" stroke-linecap="round"/><path d="M4 -8 Q8 16 12 30" fill="none" stroke="#fff" stroke-width="2.4" opacity=".35"/>
  <ellipse cx="-7" cy="38" rx="4" ry="2.4" fill="#6B3A2A" opacity=".6"/><ellipse cx="7" cy="38" rx="4" ry="2.4" fill="#6B3A2A" opacity=".6"/>
  ${mouth}
- <path d="M-36 ${88+4*mo} Q0 ${102+8*mo} 36 ${88+4*mo}" fill="none" stroke="#B47A5C" stroke-width="1" opacity=".5"/>
+ <path d="M-36 ${88+4*mo+6*ck} Q0 ${102+8*mo+8*ck} 36 ${88+4*mo+6*ck}" fill="none" stroke="#B47A5C" stroke-width="1" opacity=".5"/>
  </g></g>`;
  // front: burger in hands + forearms
- const bx=320, by=lerp(262,176,lift), rot=-6*lift, sc=0.55;
+ const bx=320+sw*0.6, by=lerp(262,176,lift)+Math.sin(t*3.1)*2.5, rot=-6*lift+Math.sin(t*2.4)*2, sc=0.55;
  const B=[[[34,-92,32],[64,-80,26],[8,-98,20],[84,-56,16]],[[-26,-94,32],[-56,-82,26],[-80,-60,18],[-4,-100,18]]];
  let mk=''; for(let k=0;k<Math.min(2,o.bites||0);k++) for(const c of B[k]) mk+=`<circle cx="${bx+c[0]*sc}" cy="${by+c[1]*sc}" r="${c[2]*sc}" fill="#000"/>`;
  const hl=[bx-50,by+4], hr=[bx+50,by+4];
@@ -149,9 +149,12 @@ S.hook=(t,ta)=>{
   look = t<aw('hook','one',1)?-0.4:(t<aw('hook','one',2)?-1:1);
   for(const b of [tBite1-0.25,tBite2-0.25]){const k=bite(b); lift=Math.max(lift,lerp(0.3,1,k)); mo=Math.max(mo,k>0.1&&k<0.8&&t<b+0.3?k:0);}
   bites=(t>tBite1+0.05?1:0)+(t>tBite2+0.05?1:0);
+  chew=clamp((t-tWatch-0.3)/0.3);
   if(t>tBite1+0.1){chew=clamp((t-tBite1-0.1)/0.2)*clamp(1-(t-tIn)/0.6); lid=0.85*clamp((t-tBite1-0.1)/0.25)*clamp(1-(t-tIn-0.2)/0.4); sm=lid; look=0;}
  }
- const M=eater(t,{lift,mo,chew,lid,brow,smile:sm,look,bites});
+ if(mo<0.05&&chew>0.2){const j=Math.max(0,Math.sin(t*7)); if(j>0.55) mo=0.08+0.22*(j-0.55)/0.45*chew;}
+ const wig=clamp((t-tBite2-0.2)/0.3)*clamp(1-(t-tIn)/0.4);
+ const M=eater(t,{lift,mo,chew,lid,brow,smile:sm,look,bites,wig});
  let h=`<rect width="640" height="360" fill="#2F4A52"/>`+kitchenBG(270);
  h+=M.back+`<rect x="0" y="270" width="640" height="90" fill="url(#wood)"/><rect x="0" y="267" width="640" height="6" fill="#D9B48A"/>`;
  h+=tray(320,318,560)+fries(110,300,0.6)+cup(538,282,0.6)+M.front;
