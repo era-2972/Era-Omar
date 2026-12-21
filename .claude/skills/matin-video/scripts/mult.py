@@ -123,15 +123,56 @@ def voice(plan):
     from piper import PiperVoice, SynthesisConfig
     v = PiperVoice.load(mp); sr = v.config.sample_rate
     out = [np.zeros(int(sr * 0.15), np.int16)]
-    for sc in P["scenes"]:
+    def synth(txt, speed, ns=None, nw=None):
         b = io.BytesIO()
         with wave.open(b, "wb") as w:
-            v.synthesize_wav(sc["text"].replace("*", ""), w, syn_config=SynthesisConfig(length_scale=1 / vc.get("speed", 1.0)))
+            v.synthesize_wav(txt, w, syn_config=SynthesisConfig(length_scale=1 / speed, noise_scale=ns, noise_w_scale=nw))
         b.seek(0)
         with wave.open(b) as r:
-            out.append(np.frombuffer(r.readframes(r.getnframes()), np.int16))
+            return np.frombuffer(r.readframes(r.getnframes()), np.int16)
+    def shift(x, st, gain_db):
+        """Тон (полутоны, форманты сохраняются) + громкость через ffmpeg rubberband."""
+        if abs(st) < 0.05 and abs(gain_db) < 0.05: return x
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            i, o = os.path.join(td, "i.wav"), os.path.join(td, "o.wav")
+            with wave.open(i, "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(x.tobytes())
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", i, "-af", f"rubberband=pitch={2 ** (st / 12):.4f}:formant=preserved,volume={gain_db}dB,alimiter=limit=0.97", "-ar", str(sr), "-ac", "1", o], check=True)
+            with wave.open(o) as r:
+                return np.frombuffer(r.readframes(r.getnframes()), np.int16)
+    import re as _re
+    for sc in P["scenes"]:
+        if not vc.get("expressive"):
+            out.append(synth(sc["text"].replace("*", ""), vc.get("speed", 1.0)))
+        else:
+            # фразы по знакам препинания: свой тон, темп и громкость у каждой — живая интонация
+            parts = [p.strip() for p in _re.findall(r"[^.,:;?!]+[.,:;?!]*", sc["text"]) if p.strip()]
+            for k, ph in enumerate(parts):
+                words = ph.replace("*", "").split(); last = ph.rstrip()[-1:]
+                punch = k == 0 and len(words) <= 3 and last in ".:,!"
+                emph = "*" in ph; quest = last == "?"
+                sp = vc.get("speed", 1.0); st = (0.6 if k % 2 == 0 else -0.4); g = 0.0
+                if punch: sp *= 0.93; st = 2.6; g = 3.5
+                elif emph: sp *= 0.94; st = 1.4; g = 2.5
+                if quest: st = 2.2; g = max(g, 1.5)
+                if k == len(parts) - 1 and not quest and not emph: st -= 0.8  # конец мысли — вниз
+                x = shift(synth(ph.replace("*", ""), sp, 0.8, 0.95), st, g)
+                out.append(x)
+                ps = {",": 0.07, ":": 0.2, ";": 0.12, ".": 0.16, "!": 0.16, "?": 0.22}.get(last, 0.0)
+                if punch: ps += 0.12
+                if k < len(parts) - 1 and ps: out.append(np.zeros(int(sr * ps), np.int16))
         out.append(np.zeros(int(sr * (vc.get("gap", 0.45) + sc.get("pause", 0))), np.int16))
     a = np.concatenate(out)
+    if vc.get("expressive"):  # «радио»-окраска: компрессор + присутствие
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            i, o = os.path.join(td, "i.wav"), os.path.join(td, "o.wav")
+            with wave.open(i, "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(a.tobytes())
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", i, "-af", "highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,equalizer=f=3200:t=q:w=1:g=3,equalizer=f=180:t=q:w=1:g=2,alimiter=limit=0.95", o], check=True)
+            with wave.open(o) as r:
+                a = np.frombuffer(r.readframes(r.getnframes()), np.int16)
     dst = P["audio"]; os.makedirs(os.path.dirname(dst), exist_ok=True)
     with wave.open(dst, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(a.tobytes())

@@ -7,8 +7,9 @@
  "vh": 640,
  "voice": {
   "model": "en_US-ryan-high",
-  "speed": 1.15,
-  "gap": 0.25
+  "speed": 1.25,
+  "gap": 0.25,
+  "expressive": true
  },
  "music": "auto",
  "music_volume": 0.12,
