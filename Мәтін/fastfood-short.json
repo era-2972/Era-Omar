@@ -1,0 +1,68 @@
+{
+ "name": "fastfood-short",
+ "lang": "en",
+ "audio": ".matin/fastfood-short/voice.wav",
+ "page": "fastfood-short.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.15,
+  "gap": 0.25
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "ffs_sfx": true,
+ "scenes": [
+  {
+   "text": "*Stop.* Watch what one fast food meal does to your body in *24 hours.*",
+   "act": "hook",
+   "head": "*24 HOURS* AFTER FAST FOOD 🍔",
+   "pause": 0.45
+  },
+  {
+   "text": "Minute one: your brain gets a *dopamine* hit. That's why you can't stop at *one fry.*",
+   "act": "brain",
+   "head": "MINUTE 1: *DOPAMINE* 🧠",
+   "pause": 0.45
+  },
+  {
+   "text": "Minute twenty: a large soda can carry over *seventy grams* of sugar. Nearly *three times* the daily limit for women.",
+   "act": "sugar",
+   "head": "MINUTE 20: *SUGAR* 🥤",
+   "pause": 0.45
+  },
+  {
+   "text": "Minute thirty: acid attacks your teeth for about *twenty minutes* after every sip.",
+   "act": "teeth",
+   "head": "MINUTE 30: *ACID* 🦷",
+   "pause": 0.45
+  },
+  {
+   "text": "Hour three, the *weirdest* part: fats in your blood peak. In a test tube, blood can even look *cloudy.*",
+   "act": "fat",
+   "head": "HOUR 3: **CLOUDY BLOOD** 🩸",
+   "pause": 0.45
+  },
+  {
+   "text": "Hour five: the *crash.* In an NIH study, people on ultra-processed food ate about *five hundred* extra calories a day.",
+   "act": "crash",
+   "head": "HOUR 5: *THE CRASH* 😴",
+   "pause": 0.45
+  },
+  {
+   "text": "To burn this meal off? About *four hours* of walking.",
+   "act": "burn",
+   "head": "BURN IT OFF? 🚶",
+   "pause": 0.45
+  },
+  {
+   "text": "The full eight-minute X-ray is on my channel. Hit *like,* and *subscribe!*",
+   "act": "end",
+   "head": "",
+   "pause": 3.0
+  }
+ ]
+}
