@@ -151,6 +151,9 @@ function build(){
  <filter id="blur1"><feGaussianBlur stdDeviation="1.2"/></filter>`);
 }
 function setup(data){D=data; build();
+ $('#endtxt').innerHTML='HIT <b>SUBSCRIBE</b> 🔔<br>FOR MORE FACTS<br>LIKE THIS!';
+ const ar=document.createElement('div'); ar.id='arrow'; ar.style.cssText='position:absolute;left:14px;top:372px;font-size:46px;opacity:0'; ar.textContent='👉'; $('#stage').appendChild(ar);
+ const ar2=document.createElement('div'); ar2.id='arrow2'; ar2.style.cssText='position:absolute;right:14px;top:372px;font-size:46px;opacity:0'; ar2.textContent='👈'; $('#stage').appendChild(ar2);
  if(D.cover){const st=document.createElement("style"); st.textContent=`#sub,#mcur,#pills,#meter,#lsbar{visibility:hidden!important}
   #head{top:64px!important;font-size:31px!important;line-height:1.04!important;opacity:1!important}
   #cvl{position:absolute;left:50%;top:574px;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;background:#E5322D;color:#fff;font:900 italic 15px MS;padding:9px 16px;border:3.5px solid #1d1d2b;border-radius:999px;box-shadow:5px 5px 0 #1d1d2b}`;
@@ -344,15 +347,16 @@ function draw(t){
  sub.style.top=(act==='end'?530:548)+'px';
  $('#stat').style.opacity=0;
  const sp=$('#stamp'); if(act==='hook'){const kk=clamp((ts-0.12)/0.16); sp.style.top='170px'; sp.innerHTML='<span style="font-size:60px">✋ STOP!</span>'; sp.style.transform=`scale(${lerp(2.6,1,eob(kk))}) rotate(-8deg)`; sp.style.opacity=kk>0?1-clamp((ts-1.15)/0.2):0;} else sp.style.opacity=0;
- const endOn=act==='end'; $('#dim').style.opacity=endOn?0.62*clamp(ts/0.35):0;
+ const endOn=act==='end'; $('#dim').style.opacity=endOn?0.78*clamp(ts/0.35):0;
  ov('#end',endOn,ts); $('#endtxt').style.opacity=endOn?clamp(ts/0.3):0; $('#endtxt').style.transform=`scale(${endOn?0.7+0.3*eob(clamp(ts/0.35)):1}) rotate(${Math.sin(t*2)*1.5}deg)`;
  $('#share').style.opacity=endOn?clamp((ts-0.2)/0.3):0; $('#disc').style.opacity=endOn?clamp(ts/0.4):0;
- if(endOn){const tl=s.t0+0.25, tsb=wt(s,'subscribe'); const cu2=$('#cursor'); cu2.style.opacity=clamp(ts/0.3);
+ {const k=endOn?clamp((ts-0.3)/0.2):0, b=Math.sin(t*12)*8; $('#arrow').style.opacity=k; $('#arrow').style.transform=`translateX(${b}px)`; $('#arrow2').style.opacity=k; $('#arrow2').style.transform=`translateX(${-b}px)`;}
+ if(endOn){const tl=wt(s,'like'), tsb=wt(s,'subscribe'); const cu2=$('#cursor'); cu2.style.opacity=clamp(ts/0.3);
   const tgt=t<tsb-0.35?[150,310]:[232,390]; const from=t<tsb-0.35?[280,520]:[150,310]; const mk=eio(clamp((t-(t<tsb-0.35?tl-0.6:tsb-0.6))/0.5));
   cu2.style.left=lerp(from[0],tgt[0],mk)+'px'; cu2.style.top=lerp(from[1],tgt[1],mk)+'px';
   const pl=clamp((t-tl)/0.25), ps=clamp((t-tsb)/0.25);
   $('#like').style.transform=`scale(${t>=tl?1+0.18*Math.sin(Math.PI*pl):1})`; $('#like').style.background=t>=tl?'#3E8EDE':'#fff'; $('#like').style.color=t>=tl?'#fff':'#0B1020';
-  $('#subs').style.transform=`scale(${t>=tsb?1+0.18*Math.sin(Math.PI*ps):1})`; $('#subs').textContent=t>=tsb?'SUBSCRIBED ✓':'SUBSCRIBE 🔔'; $('#subs').style.background=t>=tsb?'#59607A':'#E5322D';
+  $('#subs').style.transform=`scale(${(t>=tsb?1+0.18*Math.sin(Math.PI*ps):1)*(1.12+0.06*Math.sin(t*10))})`; $('#subs').textContent=t>=tsb?'SUBSCRIBED ✓':'SUBSCRIBE 🔔'; $('#subs').style.background=t>=tsb?'#59607A':'#E5322D';
  } else $('#cursor').style.opacity=0;
  drawMeter(t,s,ts,act,prev);
  $('#flash').style.opacity=act==='hook'?0.8*(1-clamp(Math.abs(ts-0.14)/0.12)):0.35*(1-clamp(ts/0.12));
