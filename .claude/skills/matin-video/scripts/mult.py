@@ -364,6 +364,47 @@ def salami_events(data):
     return ev
 
 
+def ff_events(data):
+    """fastfood.html: главы, таблицы, фритюр, газировка."""
+    ev = []
+    sc_ = data["scenes"]
+    A = {}
+    for i, sc in enumerate(sc_):
+        a = sc.get("act"); A.setdefault(a, {"t0": sc["t0"], "t1": sc["t1"], "w": []}); A[a]["t1"] = sc["t1"]; A[a]["w"] += sc.get("words", [])
+    def aw(a, w):
+        for x in A[a]["w"]:
+            if "".join(c for c in x["w"].lower() if c.isalnum()).startswith(w): return x["t"]
+        return A[a]["t0"] + 0.5
+    for i, sc in enumerate(sc_[:-1]):
+        if sc["act"] != sc_[i + 1]["act"] and sc.get("words"):
+            ev.append((sc["words"][-1]["t"] + 0.5, "pssh", 0.5))
+    for a, v in A.items():
+        t0, t1 = v["t0"], v["t1"]; d = t1 - t0
+        if a == "hook": ev += [(t0 + 0.05, "thud", 0), (aw(a, "twenty"), "beep", 0)]
+        if a == "order": ev += [(aw(a, w), "click", 0) for w in ("thousand", "sodium", "sugar", "portions")]
+        if a == "brain": ev += [(aw(a, "dopamine"), "clink", 0), (aw(a, "sixty"), "click", 0)]
+        if a == "fries": ev += [(t0, "fizz", min(6, d), 0.22), (aw(a, "acrylamide"), "click", 0)]
+        if a == "sugar": ev += [(t0 + 0.2, "pssh", 0.8), (t0 + 0.4, "fizz", 3.0, 0.15), (aw(a, "insulin"), "clink", 0)]
+        if a == "teeth":
+            k = aw(a, "twenty")
+            for j in range(10): ev.append((k + j * 0.25, "tick", 0))
+        if a == "salt": ev += [(aw(a, "thirsty"), "water", 1.0, 0.25), (aw(a, "thirty"), "thud", 0)]
+        if a == "fat": ev += [(t0 + 0.3, "clink", 0), (aw(a, "cloudy"), "click", 0)]
+        if a == "crash": ev += [(aw(a, "strict"), "click", 0), (aw(a, "five"), "beep", 0)]
+        if a == "gut": ev += [(aw(a, "six"), "click", 0), (aw(a, "ninety"), "click", 0)]
+        if a == "sleep":
+            k = t0 + 0.3
+            while k < t0 + 4: ev.append((k, "tick", 0)); k += 1.0
+        if a == "morning": ev += [(t0 + 0.1, "alarm", 1.5), (aw(a, "scale"), "click", 0)]
+        if a == "habit":
+            k = t0 + 0.4
+            while k < t0 + 3.4: ev.append((k, "rustle", 0)); k += 0.4
+        if a == "burn": ev += [(aw(a, "four"), "beep", 0)]
+        if a == "rules": ev += [(aw(a, w), "clink", 0) for w in ("one", "two", "three")]
+    ev += [(0.55, "click", 0), (1.25, "click", 0), (aw("end", "like"), "click", 0), (aw("end", "subscribe"), "click", 0)]
+    return ev
+
+
 def egg_events(data):
     """eggs.html: вода, двери, тиканье."""
     ev = []
@@ -554,6 +595,7 @@ def mixdown(plan, data=None):
         if P.get("bath_sfx"): bed += room_sfx(data["dur"], bath_events(data))
         if P.get("egg_sfx"): bed += room_sfx(data["dur"], egg_events(data))
         if P.get("salami_sfx"): bed += room_sfx(data["dur"], salami_events(data))
+        if P.get("ff_sfx"): bed += room_sfx(data["dur"], ff_events(data))
         if P.get("botu_sfx"): bed += room_sfx(data["dur"], botu_events(data))
         if P.get("cola_sfx"): bed += room_sfx(data["dur"], cola_events(data))
         mus = os.path.join(wd, "music.wav")
