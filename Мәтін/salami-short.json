@@ -1,0 +1,104 @@
+{
+ "name": "salami-short",
+ "lang": "en",
+ "audio": ".matin/salami-short/voice.wav",
+ "page": "salami.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.35,
+  "gap": 0.1
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "salami_sfx": true,
+ "scenes": [
+  {
+   "text": "*Stop* eating this salami!",
+   "act": "hook",
+   "cam": "wide",
+   "head": "*SALAMI* FOR BREAKFAST? 🥪"
+  },
+  {
+   "text": "It sits in your fridge for *months,* and it doesn't rot. Doesn't that *scare* you?",
+   "act": "days",
+   "cam": "wide",
+   "head": "DAY 180: *STILL PINK?* 😨"
+  },
+  {
+   "text": "To keep it *pink,* they add sodium *nitrite.*",
+   "act": "nitrite",
+   "cam": "wide",
+   "head": "THE SECRET: *NITRITE* 🧪"
+  },
+  {
+   "text": "In your gut, it can form compounds that damage your *colon.* Day after day.",
+   "act": "gut",
+   "cam": "wide",
+   "head": "*DAY AFTER DAY* ⏳"
+  },
+  {
+   "text": "And that can lead to *colon cancer.*",
+   "act": "cancer",
+   "cam": "wide",
+   "head": "**COLON CANCER**"
+  },
+  {
+   "text": "This isn't a myth. The *World Health Organization* put processed meat in *Group One,* with *tobacco.*",
+   "act": "who",
+   "cam": "wide",
+   "head": "WHO: *GROUP 1* 🚨"
+  },
+  {
+   "text": "About *thirty-four thousand* cancer deaths a year are linked to it. That's one every *fifteen minutes.*",
+   "act": "timer",
+   "cam": "wide",
+   "head": "*EVERY 15 MINUTES* ⏱️"
+  },
+  {
+   "text": "Just *fifty grams* a day, about two slices, raises colon cancer risk by *eighteen percent.*",
+   "act": "grams",
+   "cam": "wide",
+   "head": "*2 SLICES* A DAY = **+18%**"
+  },
+  {
+   "text": "Hot dogs, bacon, ham, pepperoni: same thing. Even *uncured* meat often uses celery powder, a *natural* nitrite.",
+   "act": "family",
+   "cam": "wide",
+   "head": "*UNCURED* = STILL NITRITE 🥬"
+  },
+  {
+   "text": "Rule one: *holidays* only.",
+   "act": "rule1",
+   "cam": "wide",
+   "head": "RULE 1: *HOLIDAYS ONLY* 🎄"
+  },
+  {
+   "text": "Two: swap it for *roast chicken.* It keeps three to four days.",
+   "act": "rule2",
+   "cam": "wide",
+   "head": "RULE 2: *ROAST CHICKEN* 🍗"
+  },
+  {
+   "text": "Three: add *veggies.* Fiber helps lower the risk.",
+   "act": "rule3",
+   "cam": "wide",
+   "head": "RULE 3: *ADD VEGGIES* 🥦"
+  },
+  {
+   "text": "Send this to someone at the fridge with a knife, right now!",
+   "act": "share",
+   "cam": "wide",
+   "head": "SEND THIS TO *THEM* 📲"
+  },
+  {
+   "text": "*Subscribe* to see more interesting facts!",
+   "act": "end",
+   "cam": "wide",
+   "head": ""
+  }
+ ]
+}

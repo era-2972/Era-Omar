@@ -333,6 +333,37 @@ def botu_events(data):
     return ev
 
 
+def salami_events(data):
+    """salami.html: нож, календарь, штамп, таймер, весы."""
+    ev = []
+    def wt(sc, w):
+        for x in sc.get("words", []):
+            if "".join(c for c in x["w"].lower() if c.isalnum()).startswith(w): return x["t"]
+        return sc["t0"] + 0.3
+    for sc in data["scenes"]:
+        a, t0, t1 = sc.get("act"), sc["t0"], sc["t1"]; d = t1 - t0
+        if a == "hook": ev += [(t0 + c, "thud", 0) for c in (0.12, 0.55, 0.98)] + [(t0 + 0.13, "cork", 0)]
+        if a == "days": ev += [(t0 + d * k, "rustle", 0) for k in (0.0, 0.3, 0.62)]
+        if a == "nitrite": ev.append((wt(sc, "nitrite"), "clink", 0))
+        if a == "gut":
+            k = 0.3
+            while k < d: ev.append((t0 + k, "thud", 0)); k += 0.7
+        if a == "cancer": ev.append((wt(sc, "colon"), "thud", 0))
+        if a == "who": ev += [(wt(sc, "group") + k, "thud", 0) for k in (0, 0.15, 0.3)]
+        if a == "timer":
+            k = 0.1
+            while k < d - 0.2: ev.append((t0 + k, "tick", 0)); k += 0.25
+            ev.append((t1 - 0.2, "beep", 0))
+        if a == "grams": ev += [(wt(sc, "fifty") + 0.1, "click", 0), (wt(sc, "two") + 0.2, "click", 0), (wt(sc, "eighteen"), "beep", 0)]
+        if a == "family": ev += [(wt(sc, w), "click", 0) for w in ("hot", "bacon", "ham", "pepperoni")] + [(wt(sc, "uncured"), "rustle", 0)]
+        if a in ("rule1", "rule2", "rule3"): ev.append((t0 + 0.15, "clink", 0))
+        if a == "share": ev.append((t0, "creak", 0.6))
+    ev += [(0.55, "click", 0), (1.25, "click", 0)]
+    t = 2.2 + 4.6 + 0.6
+    while t < data["dur"] - 4: ev.append((t, "click", 0)); t += 5.5
+    return ev
+
+
 def egg_events(data):
     """eggs.html: вода, двери, тиканье."""
     ev = []
@@ -522,6 +553,7 @@ def mixdown(plan, data=None):
         if P.get("kitchen_sfx"): bed += room_sfx(data["dur"], kitchen_events(data))
         if P.get("bath_sfx"): bed += room_sfx(data["dur"], bath_events(data))
         if P.get("egg_sfx"): bed += room_sfx(data["dur"], egg_events(data))
+        if P.get("salami_sfx"): bed += room_sfx(data["dur"], salami_events(data))
         if P.get("botu_sfx"): bed += room_sfx(data["dur"], botu_events(data))
         if P.get("cola_sfx"): bed += room_sfx(data["dur"], cola_events(data))
         mus = os.path.join(wd, "music.wav")
