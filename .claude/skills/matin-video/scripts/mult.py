@@ -405,6 +405,28 @@ def salami_events(data):
     return ev
 
 
+def ffs_events(data):
+    """fastfood-short.html: вертикальный Short."""
+    ev = []; sc_ = data["scenes"]; A = {}
+    for sc in sc_:
+        a = sc.get("act"); A.setdefault(a, {"t0": sc["t0"], "t1": sc["t1"], "w": []}); A[a]["t1"] = sc["t1"]; A[a]["w"] += sc.get("words", [])
+    def aw(a, w):
+        for x in A.get(a, {"w": []})["w"]:
+            if "".join(c for c in x["w"].lower() if c.isalnum()).startswith(w): return x["t"]
+        return A.get(a, {"t0": 0})["t0"] + 0.5
+    for i, sc in enumerate(sc_[:-1]):
+        if sc["act"] != sc_[i + 1]["act"]: ev.append((sc_[i + 1]["t0"] - 0.05, "pssh", 0.35))
+    ev += [(0.03, "thud", 0), (aw("hook", "meal") + 0.1, "rustle", 0), (aw("hook", "24") - 0.1, "beep", 0)]
+    ev += [(aw("brain", "dopamine"), "clink", 0)] + [(aw("brain", "thats") + 0.2 + j * 0.12, "tick", 0) for j in range(10)]
+    ev += [(aw("sugar", "seventy"), "click", 0), (aw("sugar", "three"), "thud", 0), (aw("sugar", "soda"), "fizz", 1.5, 0.2)]
+    k = aw("teeth", "twenty"); ev += [(k + j * 0.25, "tick", 0) for j in range(10)]
+    ev += [(aw("fat", "peak"), "click", 0), (aw("fat", "test"), "clink", 0), (aw("fat", "cloudy"), "click", 0)]
+    ev += [(aw("crash", "nih"), "click", 0), (aw("crash", "five"), "thud", 0)]
+    k = aw("burn", "four") - 0.6; ev += [(k + j * 0.14, "tick", 0) for j in range(10)]
+    ev += [(aw("end", "like"), "click", 0), (aw("end", "subscribe"), "click", 0)]
+    return ev
+
+
 def ff_events(data):
     """fastfood.html: главы, таблицы, фритюр, газировка."""
     ev = []
@@ -637,6 +659,7 @@ def mixdown(plan, data=None):
         if P.get("egg_sfx"): bed += room_sfx(data["dur"], egg_events(data))
         if P.get("salami_sfx"): bed += room_sfx(data["dur"], salami_events(data))
         if P.get("ff_sfx"): bed += room_sfx(data["dur"], ff_events(data))
+        if P.get("ffs_sfx"): bed += room_sfx(data["dur"], ffs_events(data))
         if P.get("botu_sfx"): bed += room_sfx(data["dur"], botu_events(data))
         if P.get("cola_sfx"): bed += room_sfx(data["dur"], cola_events(data))
         mus = os.path.join(wd, "music.wav")
