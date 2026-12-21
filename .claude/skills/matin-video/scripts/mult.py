@@ -380,7 +380,7 @@ def ff_events(data):
             ev.append((sc["words"][-1]["t"] + 0.5, "pssh", 0.5))
     for a, v in A.items():
         t0, t1 = v["t0"], v["t1"]; d = t1 - t0
-        if a == "hook": ev += [(t0 + 0.05, "thud", 0), (aw(a, "twenty"), "beep", 0)]
+        if a == "hook": ev += [(t0 + 0.05, "thud", 0), (aw(a, "tastes") + 0.05, "rustle", 0), (aw(a, "heaven") + 0.05, "rustle", 0), (aw(a, "inside"), "beep", 0)] + [(aw(a, w), "click", 0) for w in ("burger", "fries", "soda", "chain", "brain", "blood", "sleep")]
         if a == "order": ev += [(aw(a, w), "click", 0) for w in ("thousand", "sodium", "sugar", "portions")]
         if a == "brain": ev += [(aw(a, "dopamine"), "clink", 0), (aw(a, "sixty"), "click", 0)]
         if a == "fries": ev += [(t0, "fizz", min(6, d), 0.22), (aw(a, "acrylamide"), "click", 0)]

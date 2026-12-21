@@ -96,12 +96,83 @@ function salt(x,y,n,t){let h='';for(let i=0;i<n;i++){const xx=x+60*(rnd(i)-.5), 
 function bact(x,y,c,t,i,s=1){return `<g transform="translate(${x} ${y}) rotate(${Math.sin(t*3+i)*20}) scale(${s})"><ellipse rx="12" ry="6" fill="${c}" stroke="#0B1020" stroke-width="1.4"/><path d="M12 0 q6 -4 12 0" stroke="${c}" stroke-width="1.6" fill="none"/><circle cx="-4" cy="-1" r="1.6" fill="#fff"/></g>`}
 // ---------------- scenes ----------------
 const S={};
-S.hook=(t,ta)=>{let h=kitchenBG(250)+tray(250,290,440);
- h+=burger(250,232,1.0)+fries(96,260,0.9)+cup(400,236,0.86);
- const k=pop(t,aw('hook','twenty')-0.2,0.6);
- h+=`<g opacity="${k}">${`<rect width="640" height="360" fill="#0B1020" opacity="${0.55*k}"/>`}${body(520,190,0.85,t,null)}</g>`;
- const sx=(t*260)%800-80; h+=`<rect x="${sx}" y="0" width="8" height="360" fill="#7CFF6B" opacity=".35"/><rect x="${sx-30}" y="0" width="30" height="360" fill="#7CFF6B" opacity=".08"/>`;
- const q=pop(t,aw('hook','hour'),0.3); h+=`<g opacity="${q}" transform="translate(520 300) scale(${0.6+0.4*eob(q)})">${tag(0,0,'⚠️ HOUR 3 = WEIRDEST','#E5322D','#fff',-3,14)}</g>`;
+// ---- realistic eater (front view) ----
+function eater(t,o){const lift=o.lift||0, mo=o.mo||0, chew=o.chew||0, lid=o.lid||0, brow=o.brow||0, sm=o.smile||0, lk=o.look||0;
+ const nod=Math.sin(t*1.6)*1.2, hy=118+nod;
+ const eye=(x,dir)=>{const top=-8+15*lid; return `<g transform="translate(${x} -6)"><path d="M-17 0 Q0 -12 17 0 Q0 10 -17 0Z" fill="#FBF7F2" stroke="#6B4A3A" stroke-width="1.2"/>
+  <clipPath id="fe${dir}"><path d="M-17 0 Q0 -12 17 0 Q0 10 -17 0Z"/></clipPath><g clip-path="url(#fe${dir})"><circle cx="${lk*4}" cy="1" r="7.5" fill="url(#iris)"/><circle cx="${lk*4}" cy="1" r="3.4" fill="#120A06"/><circle cx="${lk*4+2.4}" cy="-1.6" r="1.6" fill="#fff"/>
+  <path d="M-20 -14 H20 V${top} Q0 ${top-6+4*lid} -20 ${top}Z" fill="url(#lidG)"/></g>
+  <path d="M-17 ${Math.min(0,top-1)} Q0 ${top-7+5*lid} 17 ${Math.min(0,top-1)}" fill="none" stroke="#2A1810" stroke-width="2.2" stroke-linecap="round"/></g>`;};
+ let mouth;
+ if(mo>0.05){const ry=5+17*mo; mouth=`<ellipse cx="0" cy="${70+ry*0.3}" rx="${22+5*mo}" ry="${ry}" fill="#3A1210" stroke="#7A3A34" stroke-width="2.4"/><rect x="${-16-3*mo}" y="${70+ry*0.3-ry+1}" width="${32+6*mo}" height="${5+2*mo}" rx="2" fill="#FFF8EE"/><ellipse cx="0" cy="${70+ry*1.05}" rx="${12+3*mo}" ry="${4+4*mo}" fill="#C8545A"/>`;}
+ else {const cy=Math.sin(t*14)*3*chew; mouth=`<g transform="translate(0 ${cy})"><path d="M-24 66 Q-10 60 0 63 Q10 60 24 66 Q12 ${74-2*sm} 0 ${75} Q-12 ${74-2*sm} -24 66Z" fill="url(#lipG)" stroke="#7A3A34" stroke-width="1.2"/><path d="M-26 ${66-4*sm} Q0 ${70+8*sm} 26 ${66-4*sm}" fill="none" stroke="#5A2420" stroke-width="1.8" stroke-linecap="round"/></g>`;}
+ const ck=chew*(0.5+0.5*Math.abs(Math.sin(t*14)));
+ let back=`<g>
+ <path d="M175 370 Q178 228 256 208 L294 192 L346 192 L384 208 Q462 228 465 370Z" fill="url(#shirtG)" stroke="#0B1020" stroke-width="2"/>
+ <path d="M256 210 Q236 226 232 260" fill="none" stroke="#7A5206" stroke-width="2" opacity=".5"/><path d="M384 210 Q404 226 408 260" fill="none" stroke="#7A5206" stroke-width="2" opacity=".5"/>
+ <path d="M302 150 L300 198 Q320 210 340 198 L338 150Z" fill="url(#neckG)"/><path d="M298 196 Q320 214 342 196" fill="none" stroke="#7A5206" stroke-width="4"/>
+ <path d="M240 232 L232 290" stroke="#9A6248" stroke-width="30" stroke-linecap="round"/><path d="M240 232 L232 290" stroke="#E2A882" stroke-width="26" stroke-linecap="round"/><path d="M250 214 L242 248" stroke="url(#shirtG)" stroke-width="40" stroke-linecap="round"/>
+ <path d="M400 232 L408 290" stroke="#9A6248" stroke-width="30" stroke-linecap="round"/><path d="M400 232 L408 290" stroke="#E2A882" stroke-width="26" stroke-linecap="round"/><path d="M390 214 L398 248" stroke="url(#shirtG)" stroke-width="40" stroke-linecap="round"/>
+ <g transform="translate(320 ${hy}) scale(0.55)">
+ <ellipse cx="-74" cy="-6" rx="11" ry="20" fill="url(#skinG)" stroke="#9A6248" stroke-width="1.2"/><ellipse cx="74" cy="-6" rx="11" ry="20" fill="url(#skinG)" stroke="#9A6248" stroke-width="1.2"/>
+ <path d="M-72 -30 Q-74 60 -40 92 Q-18 112 0 112 Q18 112 40 92 Q74 60 72 -30 Q70 -100 0 -104 Q-70 -100 -72 -30Z" fill="url(#skinG)" stroke="#9A6248" stroke-width="1.4"/>
+ <ellipse cx="-52" cy="50" rx="${12+10*ck}" ry="${10+6*ck}" fill="#E5AC86" opacity="${ck}"/><ellipse cx="52" cy="50" rx="${12+10*ck}" ry="${10+6*ck}" fill="#E5AC86" opacity="${ck}"/>
+ <ellipse cx="-40" cy="34" rx="18" ry="11" fill="#E8907A" opacity="${0.28+0.25*sm}"/><ellipse cx="40" cy="34" rx="18" ry="11" fill="#E8907A" opacity="${0.28+0.25*sm}"/>
+ <path d="M-76 -26 Q-84 -96 -20 -112 Q40 -124 74 -80 Q86 -56 76 -24 Q70 -56 52 -64 Q10 -70 -40 -62 Q-66 -58 -76 -26Z" fill="url(#hairG)" stroke="#1A100A" stroke-width="1.4"/>
+ <path d="M-50 -88 Q-10 -104 40 -92" fill="none" stroke="#6B4A30" stroke-width="2" opacity=".6"/>
+ <path d="M-46 ${-30-9*brow} Q-30 ${-40-12*brow} -12 ${-32-8*brow}" fill="none" stroke="#3A2416" stroke-width="5" stroke-linecap="round"/><path d="M12 ${-32-8*brow} Q30 ${-40-12*brow} 46 ${-30-9*brow}" fill="none" stroke="#3A2416" stroke-width="5" stroke-linecap="round"/>
+ ${eye(-28,-1)}${eye(28,1)}
+ <path d="M-4 -12 Q-6 18 -14 34 Q-8 42 0 40 Q8 42 14 34" fill="none" stroke="#A86F52" stroke-width="2" stroke-linecap="round"/><path d="M4 -8 Q8 16 12 30" fill="none" stroke="#fff" stroke-width="2.4" opacity=".35"/>
+ <ellipse cx="-7" cy="38" rx="4" ry="2.4" fill="#6B3A2A" opacity=".6"/><ellipse cx="7" cy="38" rx="4" ry="2.4" fill="#6B3A2A" opacity=".6"/>
+ ${mouth}
+ <path d="M-36 ${88+4*mo} Q0 ${102+8*mo} 36 ${88+4*mo}" fill="none" stroke="#B47A5C" stroke-width="1" opacity=".5"/>
+ </g></g>`;
+ // front: burger in hands + forearms
+ const bx=320, by=lerp(262,176,lift), rot=-6*lift, sc=0.55;
+ const B=[[[34,-92,32],[64,-80,26],[8,-98,20],[84,-56,16]],[[-26,-94,32],[-56,-82,26],[-80,-60,18],[-4,-100,18]]];
+ let mk=''; for(let k=0;k<Math.min(2,o.bites||0);k++) for(const c of B[k]) mk+=`<circle cx="${bx+c[0]*sc}" cy="${by+c[1]*sc}" r="${c[2]*sc}" fill="#000"/>`;
+ const hl=[bx-50,by+4], hr=[bx+50,by+4];
+ let front=`<path d="M236 290 L${hl[0]-4} ${hl[1]+8}" stroke="#9A6248" stroke-width="28" stroke-linecap="round"/><path d="M236 290 L${hl[0]-4} ${hl[1]+8}" stroke="#E2A882" stroke-width="24" stroke-linecap="round"/>
+ <path d="M404 290 L${hr[0]+4} ${hr[1]+8}" stroke="#9A6248" stroke-width="28" stroke-linecap="round"/><path d="M404 290 L${hr[0]+4} ${hr[1]+8}" stroke="#E2A882" stroke-width="24" stroke-linecap="round"/>
+ <mask id="bm" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="360"><rect width="640" height="360" fill="#fff"/>${mk}</mask>
+ <g transform="rotate(${rot} ${bx} ${by})"><g mask="url(#bm)">${burger(bx,by,sc)}</g>`;
+ const hand=(x,y,d)=>`<g transform="translate(${x} ${y}) scale(${d} 1)"><ellipse cx="0" cy="0" rx="15" ry="20" fill="url(#skinG)" stroke="#9A6248" stroke-width="1.4"/>${[-10,-3,4,11].map(yy=>`<path d="M2 ${yy} Q12 ${yy-1} 13 ${yy+3}" fill="none" stroke="#9A6248" stroke-width="1.2"/>`).join('')}<path d="M-6 -14 Q4 -24 12 -16" fill="none" stroke="#9A6248" stroke-width="1.3"/></g>`;
+ front+=hand(hl[0],hl[1],1)+hand(hr[0],hr[1],-1)+'</g>';
+ return {back,front,mouth:[320,hy+0.55*72]}}
+S.hook=(t,ta)=>{
+ const tStop=0, tWatch=aw('hook','watch'), tBite1=aw('hook','tastes'), tBite2=aw('hook','heaven'), tIn=aw('hook','inside');
+ // man state
+ let lift, mo=0, chew=0, lid=0, brow=0, sm=0, look=0, bites=0;
+ const bite=(t0)=>{const u=(t-t0)/0.55; return u<0||u>1?0:Math.sin(Math.PI*u)};
+ if(t<tWatch){lift=lerp(0.35,0.55,eo(clamp(t/0.25))); mo=eo(clamp(t/0.25)); brow=clamp((t-0.15)/0.2); look=0;}
+ else {lift=lerp(0.55,0.3,eio(clamp((t-tWatch)/0.4))); brow=clamp(1-(t-tWatch)/0.3);
+  look = t<aw('hook','one',1)?-0.4:(t<aw('hook','one',2)?-1:1);
+  for(const b of [tBite1-0.25,tBite2-0.25]){const k=bite(b); lift=Math.max(lift,lerp(0.3,1,k)); mo=Math.max(mo,k>0.1&&k<0.8&&t<b+0.3?k:0);}
+  bites=(t>tBite1+0.05?1:0)+(t>tBite2+0.05?1:0);
+  if(t>tBite1+0.1){chew=clamp((t-tBite1-0.1)/0.2)*clamp(1-(t-tIn)/0.6); lid=0.85*clamp((t-tBite1-0.1)/0.25)*clamp(1-(t-tIn-0.2)/0.4); sm=lid; look=0;}
+ }
+ const M=eater(t,{lift,mo,chew,lid,brow,smile:sm,look,bites});
+ let h=`<rect width="640" height="360" fill="#2F4A52"/>`+kitchenBG(270);
+ h+=M.back+`<rect x="0" y="270" width="640" height="90" fill="url(#wood)"/><rect x="0" y="267" width="640" height="6" fill="#D9B48A"/>`;
+ h+=tray(320,318,560)+fries(110,300,0.6)+cup(538,282,0.6)+M.front;
+ // crumbs after bites
+ for(const b of [tBite1,tBite2]){const u=(t-b)/0.6; if(u>0&&u<1) for(let i=0;i<7;i++){const a=rnd(i+b)*Math.PI; h+=`<circle cx="${M.mouth[0]+Math.cos(a)*50*u*(rnd(i)+.4)}" cy="${M.mouth[1]+10-Math.sin(a)*30*u+60*u*u}" r="${2+2*rnd(i+3)}" fill="#D99A4E" opacity="${1-u}"/>`;}}
+ // STOP stamp
+ const ks=pop(t,0.05,0.25)*clamp(1-(t-tWatch+0.1)/0.25); if(ks>0) h+=`<g opacity="${ks}" transform="translate(500 120) rotate(-12) scale(${0.6+0.4*eob(clamp(ks))})"><rect x="-92" y="-36" width="184" height="72" rx="14" fill="#E5322D" stroke="#fff" stroke-width="5"/>${T(0,17,'STOP ✋',46,'#fff')}</g>`;
+ // item tags
+ const it=[[aw('hook','burger'),205,150,'🍔 1 BURGER','#FFD84A','#0B1020'],[aw('hook','fries'),110,182,'🍟 FRIES','#FFD84A','#0B1020'],[aw('hook','soda'),540,140,'🥤 LARGE SODA','#FFD84A','#0B1020']];
+ for(const [w,x,y,tx,bg,fg] of it){const k=pop(t,w-0.05,0.3)*clamp(1-(t-tBite1+0.2)/0.3); if(k>0) h+=`<g opacity="${k}" transform="translate(${x} ${y}) scale(${0.6+0.4*eob(clamp(k))})">${tag(0,0,tx,bg,fg,-4,15)}</g>`;}
+ const kh=pop(t,tBite2-0.1,0.3)*clamp(1-(t-tIn+0.1)/0.3); if(kh>0){h+=`<g opacity="${kh}" transform="translate(500 150) scale(${0.6+0.4*eob(clamp(kh))})">${tag(0,0,'😋 10 MIN OF HEAVEN','#2FA866','#fff',-5,16)}</g>`; for(let i=0;i<6;i++){const a=i/6*6.28+t*2; h+=T(320+Math.cos(a)*120,130+Math.sin(a)*70,'⭐',18,'#FFD84A',{op:kh*(0.6+0.4*Math.sin(t*8+i))});}}
+ // x-ray scan
+ const sx=lerp(-20,700,eio(clamp((t-tIn)/1.4)));
+ if(t>tIn){const foc=t>aw('hook','sleep')-0.05?null:t>aw('hook','vessels')-0.1?'vessels':t>aw('hook','blood')-0.1?'heart':t>aw('hook','brain')-0.1?'brain':null;
+  h+=`<clipPath id="xc"><rect x="0" y="0" width="${Math.max(0,sx)}" height="360"/></clipPath><g clip-path="url(#xc)"><rect width="640" height="360" fill="url(#lab)"/><rect width="640" height="360" fill="#0B1020" opacity=".55"/>${body(320,288,1.27,t,foc)}</g>`;
+  if(sx<660) h+=`<rect x="${sx-4}" y="0" width="8" height="360" fill="#7CFF6B" opacity=".85"/><rect x="${sx-40}" y="0" width="36" height="360" fill="#7CFF6B" opacity=".15"/>`;
+  const L=[[aw('hook','chain'),130,150,'🔗 24-HOUR CHAIN REACTION','#FFD84A','#0B1020',aw('hook','brain')-0.05],[aw('hook','brain'),150,110,'🧠 BRAIN','#B36BFF','#fff',aw('hook','three')+0.6],[aw('hook','blood'),150,160,'🔴 BLOOD','#E5322D','#fff',aw('hook','three')+0.6],[aw('hook','vessels'),150,210,'❤️ VESSELS','#E5322D','#fff',aw('hook','three')+0.6],[aw('hook','sleep'),490,110,'🌙 SLEEP','#3A6BD6','#fff',aw('hook','three')+0.6]];
+  for(const [w,x,y,tx,bg,fg,e] of L){const k=pop(t,w-0.05,0.3)*clamp(1-(t-e)/0.3); if(k>0) h+=`<g opacity="${k}" transform="translate(${x} ${y}) scale(${0.6+0.4*eob(clamp(k))})">${tag(0,0,tx,bg,fg,-3,14)}</g>`;}
+  const q=pop(t,aw('hook','three')-0.1,0.3); if(q>0) h+=`<g opacity="${q}" transform="translate(490 210) scale(${0.6+0.4*eob(q)}) rotate(${Math.sin(t*20)*2*clamp(1-(t-aw('hook','three'))/0.6)})">${tag(0,0,'⚠️ HOUR 3 = WEIRDEST','#E5322D','#fff',-4,18)}</g>`;
+  const s2=aw('hook','xray'); if(t>s2){const x2=lerp(-20,700,eio(clamp((t-s2)/1.0))); if(x2<660) h+=`<rect x="${x2-4}" y="0" width="8" height="360" fill="#7CFF6B" opacity=".85"/><rect x="${x2-40}" y="0" width="36" height="360" fill="#7CFF6B" opacity=".15"/>`;}
+ }
  return h};
 S.order=(t,ta)=>{let h=kitchenBG(255)+tray(170,300,320)+burger(170,236,0.72)+fries(62,268,0.62)+cup(282,244,0.6);
  const c=pop(t,aw('order','thousand')-0.3), na=pop(t,aw('order','sodium')), su=pop(t,aw('order','sugar')), ah=pop(t,aw('order','american'));
