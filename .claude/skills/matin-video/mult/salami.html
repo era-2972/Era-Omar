@@ -182,13 +182,13 @@ const TX=(x,y,txt,sz,fill,o={})=>T(x,y,txt,sz,fill,Object.assign({st:'#0B1020',s
 const S={};
 S.hook=(t,s,ts)=>{let h=kitchen(330);
  h+=`<path d="M-20 380 L380 360 L380 560 L-20 580Z" fill="url(#board)" stroke="#8A5A2E" stroke-width="2"/><path d="M-20 380 L380 360" stroke="#F4D7A8" stroke-width="3"/>`;
- h+=bread(268,468,170,90);
+ h+=bread(286,490,150,84);
  const chop=[0.12,0.55,0.98]; let nc=chop.filter(c=>ts>c).length;
- for(let i=0;i<nc;i++){const k=eo(clamp((ts-chop[i]-0.05)/0.35)); h+=slice(lerp(190,236+i*30,k),lerp(400,450-i*8,k),40,{sq:lerp(1,0.42,k),seed:i*13,rot:lerp(0,-10+i*8,k)});}
- h+=log(60-nc*10,400,270,44);
+ for(let i=0;i<nc;i++){const k=eo(clamp((ts-chop[i]-0.05)/0.35)); h+=slice(lerp(212,258+i*26,k),lerp(396,470-i*10,k),58,{sq:lerp(1,0.45,k),seed:i*13,rot:lerp(0,-10+i*8,k)});}
+ h+=log(40-nc*12,396,340,64);
  let kd=0; for(const c of chop){const d=ts-c; if(d>-0.18&&d<0.25) kd=Math.max(kd,d<0?1-Math.abs(d)/0.18:1-d/0.25);}
- h+=knife(90,lerp(262,350,kd),lerp(-10,2,kd));
- if(kd>0.9) for(let i=0;i<6;i++) h+=`<path d="M${190+40*(rnd(i)-.5)} 360 l${20*(rnd(i+1)-.5)} ${-14*rnd(i+2)}" stroke="#fff" stroke-width="2.4" opacity=".8"/>`;
+ h+=knife(110,lerp(250,334,kd),lerp(-10,2,kd));
+ if(kd>0.9) for(let i=0;i<6;i++) h+=`<path d="M${215+40*(rnd(i)-.5)} 330 l${20*(rnd(i+1)-.5)} ${-14*rnd(i+2)}" stroke="#fff" stroke-width="2.4" opacity=".8"/>`;
  return h};
 function spoil(k){return clamp(k)}
 S.days=(t,s,ts,dur)=>{// open fridge shelf
@@ -196,6 +196,7 @@ S.days=(t,s,ts,dur)=>{// open fridge shelf
  h+=`<rect x="10" y="150" width="340" height="360" rx="10" fill="#E9F2F8" stroke="#B5C6D3" stroke-width="3"/><rect x="10" y="440" width="340" height="12" fill="url(#shelfG)" stroke="#9FB5C5"/><circle cx="180" cy="160" r="120" fill="url(#glowW)" opacity=".7"/>`;
  const days=[1,88,180], times=[s.t0, s.t0+dur*0.3, s.t0+dur*0.62]; let di=0; times.forEach((x,i)=>{if(t>=x) di=i});
  const sp=lerp(0,1,clamp((t-times[0])/(times[2]-times[0]+0.4)));
+ h+=`<g transform="translate(27 -40) scale(.85)">`;
  // milk carton
  h+=`<g transform="translate(62 360) scale(${1+0.06*sp} 1)"><path d="M-34 -80 L0 -110 L34 -80 V80 H-34Z" fill="#F7FAFC" stroke="#9AA8B6" stroke-width="2"/><path d="M-34 -80 L0 -110 L34 -80Z" fill="#DCE8F1"/><rect x="-34" y="-50" width="68" height="44" fill="#3E8EDE"/>${T(0,-22,'MILK',15,'#fff')}${T(0,40,sp>0.5?'SOUR':'',13,'#7A8A3A')}</g>`;
  if(sp>0.45) h+=`<path d="M30 440 q20 -8 40 0 q-14 8 -40 0Z" fill="#F3EFD6" stroke="#C8C29A" opacity="${clamp((sp-0.45)*3)}"/>`;
@@ -205,12 +206,13 @@ S.days=(t,s,ts,dur)=>{// open fridge shelf
  h+=`</g>`;
  // pepper
  const pc=sp>0.5?'#5A3A18':'#E5322D'; h+=`<g transform="translate(250 404) scale(${1-0.18*sp} ${1-0.25*sp})"><path d="M-30 -20 Q-38 20 -20 36 Q0 46 20 36 Q38 20 30 -20 Q16 -34 0 -28 Q-16 -34 -30 -20Z" fill="${sp<0.5?'#E5322D':'#7A3A1C'}" stroke="#4A0E0E" stroke-width="2"/><path d="M0 -28 Q2 -44 12 -48" stroke="#3E7A2E" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M-16 -16 Q-20 6 -12 24" stroke="#fff" stroke-width="5" opacity="${0.5-0.4*sp}" fill="none" stroke-linecap="round"/>${sp>0.3?[...Array(6)].map((_,i)=>`<path d="M${-24+10*i} ${-10+30*rnd(i)} q4 6 0 12" stroke="#2A1A0A" stroke-width="2" fill="none" opacity="${sp}"/>`).join(''):''}</g>`;
- // sealed salami pack
- h+=`<g transform="translate(308 400)"><rect x="-30" y="-50" width="60" height="96" rx="8" fill="#fff" opacity=".35" stroke="#fff" stroke-width="2"/>${log(0,0,70,20,{rot:90})}<rect x="-30" y="-50" width="60" height="96" rx="8" fill="#DFF3FF" opacity=".22"/><path d="M-24 -44 L-20 36" stroke="#fff" stroke-width="3" opacity=".7"/></g>`;
- h+=`<g opacity="${clamp((ts-0.3)/0.3)}">${tag(294,470,'🔒 UNOPENED','#fff','#0B1020',0)}</g>`;
+ h+=`</g>`;
+ // sealed salami pack — big
+ h+=`<g transform="translate(180 492) rotate(-3)"><rect x="-160" y="-46" width="320" height="92" rx="16" fill="#fff" opacity=".3" stroke="#fff" stroke-width="2.5"/>${log(0,0,280,38)}<rect x="-160" y="-46" width="320" height="92" rx="16" fill="#DFF3FF" opacity=".2"/><path d="M-150 -34 L140 -40" stroke="#fff" stroke-width="4" opacity=".7"/><rect x="-60" y="-30" width="120" height="30" rx="4" fill="#F7F1E4" stroke="#B5A88E"/>${T(0,-9,'ITALIAN DRY SALAMI',10,'#7A1E18')}</g>`;
+ h+=`<g opacity="${clamp((ts-0.3)/0.3)}">${tag(270,440,'🔒 UNOPENED','#fff','#0B1020',4)}</g>`;
  // calendar
  const flip=clamp((t-times[di])/0.18);
- h+=`<g transform="translate(180 222) rotate(-3)"><rect x="-70" y="-50" width="140" height="104" rx="10" fill="#fff" stroke="#0B1020" stroke-width="3"/><rect x="-70" y="-50" width="140" height="28" rx="10" fill="#E5322D" stroke="#0B1020" stroke-width="3"/>${T(0,-30,'DAY',16,'#fff')}<g transform="scale(1 ${0.3+0.7*eob(flip)})">${T(0,30,days[di],48,'#0B1020')}</g></g>`;
+ h+=`<g transform="translate(276 206) rotate(4) scale(.85)"><rect x="-70" y="-50" width="140" height="104" rx="10" fill="#fff" stroke="#0B1020" stroke-width="3"/><rect x="-70" y="-50" width="140" height="28" rx="10" fill="#E5322D" stroke="#0B1020" stroke-width="3"/>${T(0,-30,'DAY',16,'#fff')}<g transform="scale(1 ${0.3+0.7*eob(flip)})">${T(0,30,days[di],48,'#0B1020')}</g></g>`;
  return h};
 S.nitrite=(t,s,ts)=>{let h=kitchen(470,{nowin:1});
  // label close-up
@@ -269,7 +271,7 @@ S.grams=(t,s,ts)=>{let h=kitchen(440);
  const d1=clamp((t-wt(s,'fifty')+0.2)/0.35), d2=clamp((t-wt(s,'two')+0.1)/0.35); const g=Math.round(25*eo(d1)+25*eo(d2));
  h+=`<g transform="translate(180 430)"><ellipse cx="0" cy="44" rx="120" ry="12" fill="#000" opacity=".25"/><rect x="-110" y="-10" width="220" height="52" rx="12" fill="url(#steel)" stroke="#2E343C" stroke-width="2"/><rect x="-60" y="4" width="120" height="30" rx="5" fill="#0E1410"/>
   <text x="0" y="27" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-weight="700" font-size="22" fill="#7CFF6B">${g} g</text><ellipse cx="0" cy="-12" rx="104" ry="14" fill="#DDE3EA" stroke="#8E98A6" stroke-width="2"/></g>`;
- h+=slice(150,lerp(200,408,eob(d1)),34,{sq:0.4,seed:2,rot:-6})+slice(206,lerp(200,402,eob(d2)),34,{sq:0.4,seed:5,rot:8});
+ h+=slice(146,lerp(200,404,eob(d1)),44,{sq:0.4,seed:2,rot:-6})+slice(214,lerp(200,398,eob(d2)),44,{sq:0.4,seed:5,rot:8});
  // risk gauge
  const r=clamp((t-wt(s,'eighteen')+0.1)/0.5); const ang=lerp(-90,0,eio(r));
  h+=`<g transform="translate(180 290)" opacity="${clamp(d2*2)}"><path d="M-90 0 A90 90 0 0 1 90 0" fill="none" stroke="#2FA866" stroke-width="18"/><path d="M-90 0 A90 90 0 0 1 90 0" fill="none" stroke="#E5322D" stroke-width="18" stroke-dasharray="${141*eio(r)} 400"/><path d="M0 0 L0 -78" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(${ang})"/><circle r="10" fill="#fff" stroke="#0B1020" stroke-width="3"/>${TX(0,48,r>0.3?'+18%':'',38,'#FFD84A')}${T(-90,26,'NORMAL',11,'#9FD8FF')}</g>`;
@@ -314,7 +316,7 @@ S.share=(t,s,ts,noTag)=>{let h=`<rect width="360" height="640" fill="#0A0F1A"/>`
  h+=`<g transform="translate(180 330)"><rect x="-150" y="-250" width="300" height="470" rx="10" fill="url(#fridgeL)" stroke="#5E6676" stroke-width="3"/><circle cx="0" cy="-220" r="220" fill="url(#glowW)" opacity=".8"/>${[-120,0,120].map(y=>`<rect x="-146" y="${y}" width="292" height="9" fill="url(#shelfG)" stroke="#9FB5C5"/>`).join('')}
   <g transform="translate(70 -40)"><path d="M-30 -70 L0 -96 L30 -70 V0 H-30Z" fill="#F7FAFC" stroke="#9AA8B6" stroke-width="2"/><rect x="-30" y="-50" width="60" height="30" fill="#3E8EDE"/>${T(0,-29,'MILK',12,'#fff')}</g>
   <g transform="translate(-80 -30)"><path d="M-40 28 L30 28 L30 -6 L-40 -24Z" fill="#F7C948" stroke="#B88A14" stroke-width="2"/><path d="M-40 -24 L30 -6 L40 -20 L-26 -38Z" fill="#FFE07A" stroke="#B88A14" stroke-width="2"/></g>
-  ${log(-20,90,170,30,{rot:-4})}</g>`;
+  ${log(-10,92,250,44,{rot:-4})}</g>`;
  const k=eio(clamp(ts/0.9)); const x0=lerp(330,150,k), y0=lerp(640,250,k)+Math.sin(t*5)*3;
  h+=knife(x0,y0,-125)+hand(x0+28,y0+40,-125,1.0);
  if(!noTag) h+=`<g opacity="${clamp((ts-0.3)/0.3)}">${tag(180,512,'📲 SEND THIS TO THEM','#E5322D','#fff',-2)}</g>`;
