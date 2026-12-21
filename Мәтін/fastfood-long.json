@@ -1,0 +1,406 @@
+{
+ "name": "fastfood-long",
+ "lang": "en",
+ "audio": ".matin/fastfood-long/voice.wav",
+ "page": "fastfood.html",
+ "vw": 640,
+ "vh": 360,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.015,
+  "gap": 0.28
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "ff_sfx": true,
+ "scenes": [
+  {
+   "text": "Stop. Before you take that bite, watch this. One burger, one fries, one large soda.",
+   "act": "hook",
+   "k": 0
+  },
+  {
+   "text": "It tastes like ten minutes of heaven. But inside your body, it starts a *twenty-four hour* chain reaction.",
+   "act": "hook",
+   "k": 1
+  },
+  {
+   "text": "Your brain, your blood, your blood vessels, even your sleep. And the strangest part happens at *hour three*.",
+   "act": "hook",
+   "k": 2
+  },
+  {
+   "text": "Let's X-ray it. Hour by hour.",
+   "act": "hook",
+   "k": 3,
+   "pause": 3.0
+  },
+  {
+   "text": "First, what's on the tray. A double cheeseburger, medium fries and a large soda can add up to *over a thousand calories*.",
+   "act": "order",
+   "k": 0
+  },
+  {
+   "text": "That.s about half of the two thousand calories on a nutrition label. Sodium?",
+   "act": "order",
+   "k": 1
+  },
+  {
+   "text": "It can reach about *fifteen hundred milligrams*. That's about two-thirds of the daily limit of twenty-three hundred.",
+   "act": "order",
+   "k": 2
+  },
+  {
+   "text": "And a large soda can hold over *seventy grams* of sugar. The American Heart Association says men should stay under thirty-six grams of added sugar a day.",
+   "act": "order",
+   "k": 3
+  },
+  {
+   "text": "Women, under twenty-five. One cup. Double the limit. And in America, this isn't rare.",
+   "act": "order",
+   "k": 4
+  },
+  {
+   "text": "On any given day, about *one in three* adults eats fast food. And portions keep growing.",
+   "act": "order",
+   "k": 5
+  },
+  {
+   "text": "According to the CDC, the average restaurant meal today is more than *four times* larger than in the 1950s.",
+   "act": "order",
+   "k": 6
+  },
+  {
+   "text": "Stay until hour twenty-four — the morning surprise is not what you think.",
+   "act": "order",
+   "k": 7,
+   "pause": 3.0
+  },
+  {
+   "text": "First bite. Fat, salt and sugar hit your tongue at the same time. In nature, that combo is rare.",
+   "act": "brain",
+   "k": 0
+  },
+  {
+   "text": "Your brain loves it. It releases *dopamine* — the same reward chemical that makes you want to do something again.",
+   "act": "brain",
+   "k": 1
+  },
+  {
+   "text": "Scientists even have a name for food like this: *hyper-palatable*. A 2019 study found that about *sixty-two percent* of foods in the American food supply fit that description.",
+   "act": "brain",
+   "k": 2
+  },
+  {
+   "text": "That's why you don't stop at three fries. Your brain is not weak. The food is built to be hard to stop eating.",
+   "act": "brain",
+   "k": 3,
+   "pause": 3.0
+  },
+  {
+   "text": "Now the fries. When potatoes are fried at high heat, a chemical called *acrylamide* can form.",
+   "act": "fries",
+   "k": 0
+  },
+  {
+   "text": "It's the same reaction that makes them golden and crispy. The FDA says acrylamide forms in foods like french fries and potato chips.",
+   "act": "fries",
+   "k": 1
+  },
+  {
+   "text": "And the World Health Organization's cancer agency lists it as *probably carcinogenic* to humans, based mostly on animal studies.",
+   "act": "fries",
+   "k": 2
+  },
+  {
+   "text": "One portion won't hurt you. But the FDA's tip is simple: cook potatoes to a *golden yellow*, not dark brown.",
+   "act": "fries",
+   "k": 3
+  },
+  {
+   "text": "Darker means more acrylamide. And the oil? A medium fries can carry around *fifteen grams* of fat.",
+   "act": "fries",
+   "k": 4
+  },
+  {
+   "text": "That fat is now on its way to your blood.",
+   "act": "fries",
+   "k": 5,
+   "pause": 3.0
+  },
+  {
+   "text": "Now the soda. Liquid sugar doesn't need chewing. It goes straight down, and your blood sugar starts to *climb* fast.",
+   "act": "sugar",
+   "k": 0
+  },
+  {
+   "text": "Your pancreas sees the spike and releases *insulin* — the key that moves sugar out of your blood and into your cells.",
+   "act": "sugar",
+   "k": 1
+  },
+  {
+   "text": "Some goes to your muscles. Some is stored in your liver. And when your liver gets more sugar than it needs, especially fructose, it can turn part of it into *fat*.",
+   "act": "sugar",
+   "k": 2
+  },
+  {
+   "text": "One meal won't fill your liver with fat. But this is the factory line that does it, if it runs every day.",
+   "act": "sugar",
+   "k": 3,
+   "pause": 3.0
+  },
+  {
+   "text": "While the sugar hits your blood, it's also hitting your *teeth*. The bacteria in your mouth love sugar as much as you do.",
+   "act": "teeth",
+   "k": 0
+  },
+  {
+   "text": "They eat it, and they make *acid*. According to the American Dental Association, every sip of a sugary drink starts an acid attack that lasts about *twenty minutes*.",
+   "act": "teeth",
+   "k": 1
+  },
+  {
+   "text": "And if you sip slowly for an hour? Your teeth stay under attack for an hour.",
+   "act": "teeth",
+   "k": 2
+  },
+  {
+   "text": "Soda brings its own acid too. Cola sits close to *lemon juice* on the pH scale.",
+   "act": "teeth",
+   "k": 3
+  },
+  {
+   "text": "Over time, that acid softens the enamel — the hard shield on your teeth.",
+   "act": "teeth",
+   "k": 4
+  },
+  {
+   "text": "Easy fix: drink it with the meal, not all day, and rinse with water.",
+   "act": "teeth",
+   "k": 5,
+   "pause": 3.0
+  },
+  {
+   "text": "Hour one. The salt kicks in. You get *thirsty*. That's your body trying to dilute the sodium in your blood.",
+   "act": "salt",
+   "k": 0
+  },
+  {
+   "text": "And something you can't feel is happening in your blood vessels. In a study of healthy adults, a single high-salt meal reduced how well blood vessels could *relax and widen* — measured just thirty minutes after eating.",
+   "act": "salt",
+   "k": 1
+  },
+  {
+   "text": "It's temporary. But your arteries just had a stressful afternoon.",
+   "act": "salt",
+   "k": 2,
+   "pause": 3.0
+  },
+  {
+   "text": "Remember hour three? Here it is. The fat from the burger and the fries is now in your blood.",
+   "act": "fat",
+   "k": 0
+  },
+  {
+   "text": "Your triglycerides — blood fats — rise after a fatty meal and usually *peak around three to four hours* later.",
+   "act": "fat",
+   "k": 1
+  },
+  {
+   "text": "If you could look at a blood sample right now, it could even look slightly *cloudy*.",
+   "act": "fat",
+   "k": 2
+  },
+  {
+   "text": "And in a classic study, after a single high-fat fast-food breakfast, blood vessel function dropped for *up to four hours*.",
+   "act": "fat",
+   "k": 3
+  },
+  {
+   "text": "Meanwhile, your stomach is working slowly. Fat slows down how fast the stomach empties.",
+   "act": "fat",
+   "k": 4
+  },
+  {
+   "text": "That's the heavy, sleepy feeling.",
+   "act": "fat",
+   "k": 5,
+   "pause": 3.0
+  },
+  {
+   "text": "Then comes the crash. After that big sugar wave, you may feel *tired* and, strangely, *hungry again* — even after a thousand calories.",
+   "act": "crash",
+   "k": 0
+  },
+  {
+   "text": "And this is not just a feeling. In a strict NIH experiment, people ate a diet of ultra-processed food, then a diet of unprocessed food.",
+   "act": "crash",
+   "k": 1
+  },
+  {
+   "text": "On the ultra-processed diet, they ate about *five hundred more calories a day* — and gained weight in just two weeks.",
+   "act": "crash",
+   "k": 2
+  },
+  {
+   "text": "Same people. Same access to food. Different food.",
+   "act": "crash",
+   "k": 3,
+   "pause": 3.0
+  },
+  {
+   "text": "Hours four to eight. What's left of the meal moves toward your large intestine.",
+   "act": "gut",
+   "k": 0
+  },
+  {
+   "text": "Down here live *trillions* of bacteria — your gut microbiome. Their favorite food is *fiber*.",
+   "act": "gut",
+   "k": 1
+  },
+  {
+   "text": "And this meal? A burger, fries and a soda have only about *six grams* of fiber.",
+   "act": "gut",
+   "k": 2
+  },
+  {
+   "text": "The daily value is *twenty-eight*. When gut bacteria get fiber, they make short-chain fatty acids — tiny molecules that feed the cells lining your colon and help keep that lining healthy.",
+   "act": "gut",
+   "k": 3
+  },
+  {
+   "text": "Without fiber, those bacteria go hungry. And most of us already fall short: over *ninety percent* of Americans don't get enough fiber.",
+   "act": "gut",
+   "k": 4,
+   "pause": 3.0
+  },
+  {
+   "text": "Night. You lie down — and the burger is still not done. A full stomach plus a fatty meal can push acid up into your throat.",
+   "act": "sleep",
+   "k": 0
+  },
+  {
+   "text": "That's *heartburn*, and fatty food is one of its classic triggers. Your sleep may change too.",
+   "act": "sleep",
+   "k": 1
+  },
+  {
+   "text": "In a study from Columbia University, days with more saturated fat and sugar and less fiber were linked to *lighter, less restful sleep*, and people woke up more during the night.",
+   "act": "sleep",
+   "k": 2
+  },
+  {
+   "text": "And there's one more thing in that cup: *caffeine*. A large cola can have around *eighty milligrams*.",
+   "act": "sleep",
+   "k": 3
+  },
+  {
+   "text": "For many adults, it takes about *five hours* for half of it to leave the body.",
+   "act": "sleep",
+   "k": 4
+  },
+  {
+   "text": "So a soda at dinner can still be working at bedtime. The meal you ate today can show up in your sleep tonight.",
+   "act": "sleep",
+   "k": 5,
+   "pause": 3.0
+  },
+  {
+   "text": "Morning. Hour twenty-four. You step on the scale, and it went *up*. Don't panic.",
+   "act": "morning",
+   "k": 0
+  },
+  {
+   "text": "Most of that overnight jump is likely *water*, held in your body by all that salt — not a thousand calories of new fat.",
+   "act": "morning",
+   "k": 1
+  },
+  {
+   "text": "Your blood fats are back down. Your blood vessels are back to normal. Overnight, your kidneys worked the late shift, filtering your blood and getting rid of the extra sodium.",
+   "act": "morning",
+   "k": 2
+  },
+  {
+   "text": "Until they finish, your body holds on to water to keep the salt diluted.",
+   "act": "morning",
+   "k": 3
+  },
+  {
+   "text": "That's why your rings may feel tight and your face looks a little puffy.",
+   "act": "morning",
+   "k": 4
+  },
+  {
+   "text": "Your body handled it. *One* meal is not the problem.",
+   "act": "morning",
+   "k": 5,
+   "pause": 3.0
+  },
+  {
+   "text": "The problem is the *habit*. A famous American study followed young adults for fifteen years.",
+   "act": "habit",
+   "k": 0
+  },
+  {
+   "text": "People who ate fast food *more than twice a week* gained about *ten extra pounds* compared with people who ate it less than once a week.",
+   "act": "habit",
+   "k": 1
+  },
+  {
+   "text": "And their insulin resistance — the first step toward type two diabetes — increased about *twice as much*.",
+   "act": "habit",
+   "k": 2
+  },
+  {
+   "text": "Twenty-four hours, repeated a few times a week, for years.",
+   "act": "habit",
+   "k": 3,
+   "pause": 3.0
+  },
+  {
+   "text": "Think you can just burn it off? According to Harvard Health, a hundred-fifty-five-pound person walking at a brisk pace burns about *one hundred thirty calories* in thirty minutes.",
+   "act": "burn",
+   "k": 0
+  },
+  {
+   "text": "To burn off this one meal, that's almost *four hours* of walking. You can't outrun your fork.",
+   "act": "burn",
+   "k": 1
+  },
+  {
+   "text": "But you can make the meal smaller.",
+   "act": "burn",
+   "k": 2,
+   "pause": 3.0
+  },
+  {
+   "text": "So, three simple rules. One: swap the soda for *water*. That alone can cut over seventy grams of sugar.",
+   "act": "rules",
+   "k": 0
+  },
+  {
+   "text": "Two: go *small* on the fries, or add a side salad. Three: take a *ten to fifteen minute walk* after you eat.",
+   "act": "rules",
+   "k": 1
+  },
+  {
+   "text": "Studies show even light walking after a meal can lower the blood sugar spike.",
+   "act": "rules",
+   "k": 2,
+   "pause": 3.0
+  },
+  {
+   "text": "Now you know what twenty-four hours of fast food really looks like inside.",
+   "act": "end",
+   "k": 0
+  },
+  {
+   "text": "Send this to the friend who says, «It's just one burger.» Hit *like*, and *subscribe* for more of your everyday life — X-rayed.",
+   "act": "end",
+   "k": 1,
+   "pause": 8.0
+  }
+ ]
+}
