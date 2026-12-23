@@ -1,0 +1,248 @@
+{
+ "name": "fasting-long",
+ "lang": "en",
+ "audio": ".matin/fasting-long/voice.wav",
+ "page": "fasting.html",
+ "vw": 640,
+ "vh": 360,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.0,
+  "gap": 0.28,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "fast_sfx": true,
+ "scenes": [
+  {
+   "text": "This man is about to *stop eating* for thirty-six hours. No food. Just water. A video like this got *twenty-eight million* views, but experts said a lot of it was *made up.*",
+   "act": "hook",
+   "k": 0
+  },
+  {
+   "text": "So today: hour by hour, only *real science.* By hour twelve, his body flips a hidden switch. By hour twenty-two, two thirds of his blood sugar is *brand new.*",
+   "act": "hook",
+   "k": 1
+  },
+  {
+   "text": "And the scale is going to *lie* to him. Hit subscribe, and let's start the clock!",
+   "act": "hook",
+   "k": 2,
+   "pause": 1.6
+  },
+  {
+   "text": "Hour zero. Tony finishes his last meal. Over the next few hours, his gut breaks it down. Blood sugar *rises,* and his pancreas releases *insulin,* the hormone that tells cells: store everything!",
+   "act": "store",
+   "k": 0
+  },
+  {
+   "text": "Extra sugar goes into the liver and muscles as *glycogen,* a packed form of sugar. Extra fat goes into fat cells. Right now, Tony is in *storage mode.*",
+   "act": "store",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Hour four. The meal is mostly absorbed. Insulin drops, and a second hormone takes over: *glucagon.* Its job is the opposite. It tells the liver: open the warehouse!",
+   "act": "ware",
+   "k": 0
+  },
+  {
+   "text": "The liver breaks glycogen back into sugar and keeps his blood sugar steady. Tony feels totally fine. In fact, this happens to *everyone,* every single night, while they sleep.",
+   "act": "ware",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Hour six. Tony wants *coffee.* Is that allowed? Good news: a cup of *black* coffee has only about *two calories,* so it barely counts.",
+   "act": "coffee",
+   "k": 0
+  },
+  {
+   "text": "Plain tea and water are fine too. But add sugar, cream, or order a big latte, and that's real food. The fast is *over.*",
+   "act": "coffee",
+   "k": 1
+  },
+  {
+   "text": "Diet soda has zero calories, but research on how sweeteners affect hunger is still *mixed.* And if Tony usually drinks coffee and suddenly skips it?",
+   "act": "coffee",
+   "k": 2
+  },
+  {
+   "text": "A caffeine-withdrawal *headache* can hit, and he might blame the fasting.",
+   "act": "coffee",
+   "k": 3,
+   "pause": 1.6
+  },
+  {
+   "text": "Hour eight. Tony's stomach *growls.* Here's the weird part: an empty gut sends *cleaning waves* through itself about every ninety minutes to two hours, sweeping out leftovers.",
+   "act": "waves",
+   "k": 0
+  },
+  {
+   "text": "That's a lot of the rumbling. And hunger? Scientists tracked the hunger hormone *ghrelin* in people fasting for thirty-three hours. It didn't climb nonstop.",
+   "act": "waves",
+   "k": 1
+  },
+  {
+   "text": "It *spiked* around their usual meal times, then dropped again *on its own.* So hunger comes in *waves.* If Tony waits it out, it passes.",
+   "act": "waves",
+   "k": 2,
+   "pause": 1.6
+  },
+  {
+   "text": "Hour twelve. Here's the switch. The liver's sugar warehouse is running *low.* So the body does two things. First, fat cells start releasing fat into the blood, and muscles burn it for energy.",
+   "act": "switch",
+   "k": 0
+  },
+  {
+   "text": "Second, the liver starts *making new sugar* from scratch, out of building blocks like amino acids and glycerol. It's called *gluconeogenesis.* In a study with magnetic scans of the liver, during the first twenty-two hours, about *two thirds* of the sugar coming out of the liver was brand-new sugar made this way. Tony is now running on *fat.*",
+   "act": "switch",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Hour sixteen. Tony is *cranky.* That's real: a 2022 study found that hunger was linked to more anger and irritability. People even have a word for it: *hangry.*",
+   "act": "hangry",
+   "k": 0
+  },
+  {
+   "text": "Meanwhile, the liver turns some fat into *ketones,* a backup fuel the brain can use. At this point, the levels are still small.",
+   "act": "hangry",
+   "k": 1
+  },
+  {
+   "text": "Only after *weeks* of starvation can ketones cover up to *two thirds* of the brain's energy. One side effect: ketones can make your breath smell a little *fruity,* like nail polish remover.",
+   "act": "hangry",
+   "k": 2,
+   "pause": 1.6
+  },
+  {
+   "text": "Hour twenty. But can Tony still *think?* In 2025, scientists combined *seventy-one* studies on short fasts. Their result: healthy adults who fasted did about the *same* on thinking tests as people who had just eaten.",
+   "act": "brain",
+   "k": 0
+  },
+  {
+   "text": "There were catches. Fasts longer than about twelve hours showed *small* drops, and kids did worse than adults. And the biggest effect?",
+   "act": "brain",
+   "k": 1
+  },
+  {
+   "text": "Tests about *food.* A hungry brain gets distracted by pictures of burgers. So Tony isn't dumber. He's just thinking about *pizza.*",
+   "act": "brain",
+   "k": 2,
+   "pause": 1.6
+  },
+  {
+   "text": "Hour twenty-four. One full day. Tony steps on the scale, and he's down a couple of pounds! But here's the lie. Every gram of glycogen is stored with about *three grams of water.*",
+   "act": "scale",
+   "k": 0
+  },
+  {
+   "text": "As the glycogen runs out, that water leaves too. And with insulin low, his kidneys flush out extra *salt* and water. Most of that drop is *water,* and it comes right back when he eats.",
+   "act": "scale",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Hour twenty-four to thirty. Now the famous word: *autophagy.* It means \"self-eating.\" Cells break down old, damaged parts and recycle them, like a cleanup crew.",
+   "act": "auto",
+   "k": 0
+  },
+  {
+   "text": "In mice, fasting for one to two days clearly *boosts* autophagy, even in the brain. But here's the honest part: in humans, it's very hard to measure, and nobody has proven a magic hour when it peaks.",
+   "act": "auto",
+   "k": 1
+  },
+  {
+   "text": "So if a video tells you autophagy maxes out at exactly hour thirty-six, that's *not* science.",
+   "act": "auto",
+   "k": 2,
+   "pause": 1.6
+  },
+  {
+   "text": "Hour twenty-eight. Tony grabs a hoodie. Why is he *cold?* Two reasons. First, digesting food actually makes *heat.* About a tenth of the calories you eat are burned just processing the meal.",
+   "act": "cold",
+   "k": 0
+  },
+  {
+   "text": "No meal, no heater. Second, during fasts, the body turns down the active thyroid hormone, *T3.* In a study of a sixty-hour fast, T3 dropped by a quarter to more than *half.*",
+   "act": "cold",
+   "k": 1
+  },
+  {
+   "text": "Cold hands can be normal. But shaking, dizziness, or fainting are *not.* That means stop, and eat.",
+   "act": "cold",
+   "k": 2,
+   "pause": 1.6
+  },
+  {
+   "text": "Hour thirty. Another surprise: *growth hormone* goes up. In a study of a five-day fast, daily growth hormone release roughly *tripled.* It helps the body save muscle while it burns fat.",
+   "act": "horm",
+   "k": 0
+  },
+  {
+   "text": "And his metabolism overall? Not crashing. In a study of an eighty-four-hour fast, resting energy use actually went *up* by day three, thanks to an adrenaline-like hormone.",
+   "act": "horm",
+   "k": 1
+  },
+  {
+   "text": "Hour thirty-six. The clock stops! So how much *fat* did Tony actually lose? He burned roughly three and a half thousand calories, but only part of that came from fat.",
+   "act": "horm",
+   "k": 2
+  },
+  {
+   "text": "About *half a pound* of real fat. Not a miracle.",
+   "act": "horm",
+   "k": 3,
+   "pause": 1.6
+  },
+  {
+   "text": "How should he break it? Easy. Water first, then a normal, balanced meal. Not a giant pizza in five minutes, or his stomach will *hate* him.",
+   "act": "refeed",
+   "k": 0
+  },
+  {
+   "text": "The dangerous \"refeeding\" problem doctors worry about happens after *many days* of eating almost nothing, not after thirty-six hours.",
+   "act": "refeed",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Quick myths! Myth one: one day of fasting puts you in \"starvation mode.\" *False.* Myth two: you'll burn all your muscle. Over thirty-six hours, the body mostly burns fat and makes new sugar, and growth hormone helps protect muscle.",
+   "act": "myths",
+   "k": 0
+  },
+  {
+   "text": "Myth three: fasting \"detoxes\" you. Your liver and kidneys do that *every day,* fasting or not. Myth four: fasting is magic for weight loss.",
+   "act": "myths",
+   "k": 1
+  },
+  {
+   "text": "A year-long study in JAMA found alternate-day fasting worked about the *same* as regular calorie cutting.",
+   "act": "myths",
+   "k": 2,
+   "pause": 1.6
+  },
+  {
+   "text": "And this matters: don't try this if you're *under eighteen,* pregnant or breastfeeding, have *diabetes* or take blood sugar medicine, or have ever had an *eating disorder.* Talk to a doctor first.",
+   "act": "who",
+   "k": 0,
+   "pause": 1.6
+  },
+  {
+   "text": "So, thirty-six hours: storage mode, the switch to fat, hunger waves, new sugar, ketones, a cleanup crew, and a scale that *lies.*",
+   "act": "recap",
+   "k": 0,
+   "pause": 1.6
+  },
+  {
+   "text": "Hit *like* if you learned something, and *subscribe* to XRAY Lab for more!",
+   "act": "end",
+   "k": 0,
+   "pause": 3.0
+  }
+ ]
+}

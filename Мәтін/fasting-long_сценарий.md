@@ -112,9 +112,9 @@
 **Кадр:** большая жёлтая табличка «⚠️ NOT FOR: UNDER 18 · PREGNANT · DIABETES · EATING DISORDER» (*не для: до 18, беременность, диабет, РПП*) + «ASK A DOCTOR» (*спроси врача*).
 
 ## 7:07 — END
-**EN:** So, thirty-six hours: storage mode, the switch to fat, hunger waves, new sugar, ketones, a cleanup crew, and a scale that *lies.* Like this video if you learned something, and *subscribe* to XRAY Lab for more!
+**EN:** So, thirty-six hours: storage mode, the switch to fat, hunger waves, new sugar, ketones, a cleanup crew, and a scale that *lies.* Hit *like* if you learned something, and *subscribe* to XRAY Lab for more!
 
-*RU: Итак, 36 часов: режим запаса, переключение на жир, волны голода, новый сахар, кетоны, бригада уборщиков и весы, которые врут. Поставь лайк, если узнал что-то новое, и подпишись на XRAY Lab, чтобы не пропустить новое!*
+*RU: Итак, 36 часов: режим запаса, переключение на жир, волны голода, новый сахар, кетоны, бригада уборщиков и весы, которые врут. Жми лайк, если узнал что-то новое, и подпишись на XRAY Lab, чтобы не пропустить новое!*
 
 **Кадр:** итоговая таблица по часам, кнопки LIKE / SUBSCRIBE с курсором.
 

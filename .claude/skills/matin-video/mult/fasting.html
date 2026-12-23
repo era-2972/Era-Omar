@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:MS;font-weight:800;font-style:normal;unicode-range:U+0000-024F,U+2000-206F,U+203A;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:MS;font-weight:900;font-style:italic;unicode-range:U+0000-024F,U+2000-206F;src:url(fonts/montserrat-latin-900-italic.woff2)}
+@font-face{font-family:MS;font-weight:600;font-style:normal;unicode-range:U+0000-024F,U+2000-206F;src:url(fonts/montserrat-latin-600-normal.woff2)}
+*{box-sizing:border-box}
+html,body{margin:0;width:640px;height:360px;overflow:hidden;background:#0A1330}
+#stage{position:absolute;inset:0;overflow:hidden;font-family:MS,sans-serif;background:#0B1020}
+#v{position:absolute;left:0;top:0;width:640px;height:360px;transform-origin:50% 50%}
+#head{position:absolute;left:118px;right:190px;top:10px;text-align:center;font:900 italic 21px/1.05 MS;color:#fff;letter-spacing:-.5px;
+ text-shadow:2.5px 2.5px 0 #0B1020,-2.5px 2.5px 0 #0B1020,2.5px -2.5px 0 #0B1020,-2.5px -2.5px 0 #0B1020,0 4px 0 #0B1020;transform-origin:50% 60%}
+#head b{color:#0B1020;background:#FFD84A;padding:0 6px;border-radius:6px;text-shadow:none;box-shadow:2.5px 2.5px 0 #0B1020;display:inline-block;margin:1px 0}
+#head b.r{background:#E5322D;color:#fff}
+#sub{position:absolute;left:60px;right:60px;top:306px;text-align:center;font:800 21px/1.1 MS;color:#fff;
+ text-shadow:2px 2px 0 #0B1020,-2px 2px 0 #0B1020,2px -2px 0 #0B1020,-2px -2px 0 #0B1020,0 3px 0 #0B1020}
+#sub span{display:inline-block;white-space:pre}
+#sub .e{color:#FFD84A;font-style:italic}
+#logo{position:absolute;left:10px;top:10px;font:900 italic 12px/1 MS;color:#fff;background:#0B1020;padding:5px 9px;border:2px solid #fff;border-radius:9px;box-shadow:2.5px 2.5px 0 #0B1020}
+#logo b{color:#7CFF6B}
+#clock{position:absolute;left:10px;top:40px;font:900 italic 13px MS;color:#fff;background:#E5322D;padding:5px 10px;border:2.5px solid #0B1020;border-radius:10px;box-shadow:2.5px 2.5px 0 #0B1020}
+#lsbar{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.mb{display:inline-block;font:900 italic 11px MS;padding:5px 9px;border:2.5px solid #0B1020;border-radius:9px;box-shadow:2.5px 2.5px 0 #0B1020;background:#fff;color:#0B1020;transform-origin:50% 50%}
+#msub{background:#E5322D;color:#fff} #bell{display:inline-block;font-style:normal;transform-origin:50% 10%}
+#mcur{position:absolute;width:24px;height:24px;opacity:0;pointer-events:none}
+#card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(20,30,70,.92),rgba(5,8,20,.97))}
+#card .k{font:900 italic 16px MS;color:#9FD8FF;letter-spacing:3px}
+#card .n{font:900 italic 64px/1 MS;color:#FFD84A;text-shadow:4px 4px 0 #0B1020,0 0 30px rgba(255,216,74,.35);margin:4px 0}
+#card .s{font:800 15px MS;color:#fff}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 60%,rgba(5,8,20,.45) 100%)}
+#end{position:absolute;inset:0;opacity:0}
+#endtxt{position:absolute;left:0;right:0;top:64px;text-align:center;font:900 italic 26px/1.1 MS;color:#fff;text-shadow:3px 3px 0 #0B1020,-2px 2px 0 #0B1020,2px -2px 0 #0B1020,-2px -2px 0 #0B1020}
+#endtxt b{color:#0B1020;background:#FFD84A;padding:0 6px;border-radius:7px;text-shadow:none}
+.btn{position:absolute;display:inline-flex;align-items:center;gap:8px;font:900 italic 20px MS;padding:9px 18px;border:3px solid #0B1020;border-radius:14px;box-shadow:4px 4px 0 #0B1020}
+#like{left:150px;top:150px;background:#fff;color:#0B1020} #subs{left:300px;top:150px;background:#E5322D;color:#fff}
+.slot{position:absolute;top:214px;width:190px;height:96px;border:3px dashed rgba(255,255,255,.55);border-radius:12px;color:rgba(255,255,255,.75);font:900 italic 13px MS;display:flex;align-items:center;justify-content:center}
+#disc{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:600 8.5px MS;color:#9fb0e0;opacity:0;padding:0 20px}
+#cursor{position:absolute;width:34px;height:34px;opacity:0}
+</style></head><body><div id="stage">
+<svg id="v" viewBox="0 0 640 360" width="640" height="360"><defs>
+ <radialGradient id="skinG" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#F7D2B4"/><stop offset=".6" stop-color="#E5AC86"/><stop offset="1" stop-color="#B9785A"/></radialGradient>
+ <linearGradient id="neckG" x1="0" x2="1"><stop offset="0" stop-color="#B9785A"/><stop offset=".5" stop-color="#E2A882"/><stop offset="1" stop-color="#A86A4E"/></linearGradient>
+ <linearGradient id="lidG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D99C78"/><stop offset="1" stop-color="#C48463"/></linearGradient>
+ <radialGradient id="iris"><stop offset="0" stop-color="#7A5230"/><stop offset=".7" stop-color="#5A3A1E"/><stop offset="1" stop-color="#2A1A0C"/></radialGradient>
+ <linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3020"/><stop offset="1" stop-color="#22150C"/></linearGradient>
+ <linearGradient id="lipG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C86A62"/><stop offset="1" stop-color="#A24E48"/></linearGradient>
+ <linearGradient id="shirtG" x1="0" x2="1"><stop offset="0" stop-color="#A87408"/><stop offset=".45" stop-color="#E8B23A"/><stop offset="1" stop-color="#9A6A06"/></linearGradient>
+ <linearGradient id="armG" x1="0" x2="1"><stop offset="0" stop-color="#B9785A"/><stop offset=".5" stop-color="#E8B290"/><stop offset="1" stop-color="#B9785A"/></linearGradient>
+ <linearGradient id="bunTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C46E"/><stop offset=".45" stop-color="#D98B34"/><stop offset="1" stop-color="#A4581C"/></linearGradient>
+ <radialGradient id="bunHi" cx=".35" cy=".25" r=".6"><stop offset="0" stop-color="#FFF1C9" stop-opacity=".8"/><stop offset="1" stop-color="#FFF1C9" stop-opacity="0"/></radialGradient>
+ <linearGradient id="bunBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2CF92"/><stop offset=".3" stop-color="#D99A4E"/><stop offset="1" stop-color="#9C5A22"/></linearGradient>
+ <linearGradient id="patty" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B3A1E"/><stop offset=".5" stop-color="#4A2512"/><stop offset="1" stop-color="#2A140A"/></linearGradient>
+ <linearGradient id="cheese" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD35A"/><stop offset="1" stop-color="#F29A1C"/></linearGradient>
+ <linearGradient id="lettuce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8E86A"/><stop offset="1" stop-color="#4F9A2A"/></linearGradient>
+ <linearGradient id="fry" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9A93A"/><stop offset=".4" stop-color="#FFE08A"/><stop offset="1" stop-color="#D48D24"/></linearGradient>
+ <linearGradient id="fryDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A4210"/><stop offset=".4" stop-color="#A9621E"/><stop offset="1" stop-color="#5E300A"/></linearGradient>
+ <linearGradient id="carton" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9E1414"/><stop offset=".35" stop-color="#E5322D"/><stop offset=".6" stop-color="#C21F1A"/><stop offset="1" stop-color="#7A0B0E"/></linearGradient>
+ <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9D2DC"/><stop offset=".3" stop-color="#FFFFFF"/><stop offset=".65" stop-color="#E9EEF3"/><stop offset="1" stop-color="#AEB8C4"/></linearGradient>
+ <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#C9D2DC" stop-opacity=".95"/></linearGradient>
+ <linearGradient id="tray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7472E"/><stop offset="1" stop-color="#7A2A18"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C89A6A"/><stop offset=".25" stop-color="#A9764A"/><stop offset="1" stop-color="#6E4628"/></linearGradient>
+ <radialGradient id="lab" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#1A2A55"/><stop offset=".7" stop-color="#0B1530"/><stop offset="1" stop-color="#050A18"/></radialGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3FA9FF" stop-opacity=".10"/><stop offset=".5" stop-color="#7FD0FF" stop-opacity=".22"/><stop offset="1" stop-color="#3FA9FF" stop-opacity=".10"/></linearGradient>
+ <radialGradient id="brainG" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFC6CF"/><stop offset=".6" stop-color="#E88A9C"/><stop offset="1" stop-color="#A84E64"/></radialGradient>
+ <radialGradient id="stomG" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFB9A8"/><stop offset=".6" stop-color="#E8806E"/><stop offset="1" stop-color="#A4483A"/></radialGradient>
+ <radialGradient id="liverG" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#C2594A"/><stop offset=".6" stop-color="#8E2E24"/><stop offset="1" stop-color="#5A1812"/></radialGradient>
+ <radialGradient id="heartG" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FF7A6E"/><stop offset=".6" stop-color="#D5302A"/><stop offset="1" stop-color="#7A0E0E"/></radialGradient>
+ <radialGradient id="gutG" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFC0B2"/><stop offset=".6" stop-color="#E29484"/><stop offset="1" stop-color="#A55A50"/></radialGradient>
+ <radialGradient id="kidG" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#D56A5E"/><stop offset="1" stop-color="#7A2420"/></radialGradient>
+ <radialGradient id="tooth" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EEF0E8"/><stop offset="1" stop-color="#C2C6B8"/></radialGradient>
+ <linearGradient id="vessel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E06A6A"/><stop offset=".5" stop-color="#B8323A"/><stop offset="1" stop-color="#7A1420"/></linearGradient>
+ <linearGradient id="blood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C0202A"/><stop offset="1" stop-color="#7A0E16"/></linearGradient>
+ <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".15" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset=".93" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
+ <linearGradient id="oil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C14A"/><stop offset="1" stop-color="#A8701A"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FA"/><stop offset=".35" stop-color="#A9B4C0"/><stop offset=".7" stop-color="#6E7A88"/><stop offset="1" stop-color="#3E4652"/></linearGradient>
+ <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1030"/><stop offset="1" stop-color="#1B2550"/></linearGradient>
+ <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB86B"/><stop offset=".5" stop-color="#FFD9A0"/><stop offset="1" stop-color="#E6EEF5"/></linearGradient>
+ <radialGradient id="glowY"><stop offset="0" stop-color="#FFE45C" stop-opacity=".9"/><stop offset="1" stop-color="#FFE45C" stop-opacity="0"/></radialGradient>
+ <radialGradient id="glowR"><stop offset="0" stop-color="#FF4B45" stop-opacity=".8"/><stop offset="1" stop-color="#FF4B45" stop-opacity="0"/></radialGradient>
+ <radialGradient id="glowB"><stop offset="0" stop-color="#7FD0FF" stop-opacity=".8"/><stop offset="1" stop-color="#7FD0FF" stop-opacity="0"/></radialGradient>
+ <radialGradient id="glowG"><stop offset="0" stop-color="#5CFF9A" stop-opacity=".8"/><stop offset="1" stop-color="#5CFF9A" stop-opacity="0"/></radialGradient>
+ <radialGradient id="bokeh"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <filter id="blurBg"><feGaussianBlur stdDeviation="3"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="1.5"/></filter>
+ <filter id="drop" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".45"/></filter>
+</defs><g id="L"></g></svg>
+<div id="vig"></div>
+<div id="end"><div id="endtxt">HIT <b>SUBSCRIBE</b> 🔔 FOR MORE<br>REAL SCIENCE FROM XRAY LAB!</div>
+ <span class="btn" id="like">👍 LIKE</span><span class="btn" id="subs">SUBSCRIBE 🔔</span>
+ <div class="slot" style="left:110px">▶ WATCH NEXT</div><div class="slot" style="left:340px">▶ WATCH NEXT</div></div>
+<svg id="cursor" viewBox="0 0 44 44"><path d="M12 4 L12 30 L18 25 L23 37 L28 35 L23 23 L31 23 Z" fill="#fff" stroke="#0B1020" stroke-width="3" stroke-linejoin="round"/></svg>
+<div id="card"><div class="k" id="ck">CHAPTER</div><div class="n" id="cn">HOUR 1</div><div class="s" id="cs"></div></div>
+<div id="logo"><svg width="12" height="14" viewBox="0 0 30 34" style="vertical-align:-2px;margin-right:3px"><path d="M11 2 H19 M12 2 V12 L3 29 Q2 32 6 32 H24 Q28 32 27 29 L18 12 V2" fill="#E8F6FF" fill-opacity=".25" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 20 H22 L26.5 29 Q27 31 24 31 H6 Q3 31 3.5 29Z" fill="#7CFF6B"/><circle cx="12" cy="25" r="2" fill="#fff" opacity=".8"/><circle cx="18" cy="22" r="1.4" fill="#fff" opacity=".8"/></svg><b>XRAY</b> LAB</div>
+<div id="clock">⏱ HOUR 0</div>
+<div id="lsbar"><span class="mb" id="mlike">👍 LIKE</span><span class="mb" id="msub">SUBSCRIBE <i id="bell">🔔</i></span></div>
+<svg id="mcur" viewBox="0 0 44 44"><path d="M12 4 L12 30 L18 25 L23 37 L28 35 L23 23 L31 23 Z" fill="#fff" stroke="#0B1020" stroke-width="3" stroke-linejoin="round"/></svg>
+<div id="head"></div>
+<div id="sub"></div>
+<div id="disc">Animated illustration, not medical advice. Sources: Natalucci 2005 (Eur J Endocrinol); Rothman 1991 (Science); Swami 2022 (PLOS ONE); Owen 1967, Ho 1988 (J Clin Invest); Alirezaei 2010 (Autophagy); Zauner 2000 (AJCN); Trepanowski 2017 (JAMA Intern Med); Bamberg &amp; Moreau 2025 (Psychol Bull); USDA FoodData Central.</div>
+<div id="flash"></div>
+</div>
+<script src="fastfood.js"></script>
+<script src="chars.js"></script>
+<script src="fasting.js"></script>
+</body></html>
