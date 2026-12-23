@@ -7,11 +7,11 @@
 ---
 
 ## 0:00 — HOOK
-**EN:** This man is about to *stop eating* for thirty-six hours. No food. Just water. A video like this got *twenty-eight million* views, but experts said a lot of it was *made up.* So today: hour by hour, only *real science.* By hour twelve, his body flips a hidden switch. By hour twenty-two, two thirds of his blood sugar is *brand new.* And the scale is going to *lie* to him. Hit subscribe, and let's start the clock!
+**EN:** Meet two Tonys. Same body, same *pizza.* One keeps eating. The other *stops* for thirty-six hours. Just water. A video like this got *twenty-eight million* views, but experts said a lot of it was *made up.* So today: hour by hour, only *real science.* By hour twelve, his body flips a hidden switch. By hour twenty-two, two thirds of his blood sugar is *brand new.* And the scale is going to *lie* to him. Hit subscribe, and let's start the clock!
 
-*RU: Этот мужчина сейчас перестанет есть на 36 часов. Без еды, только вода. Похожее видео набрало 28 миллионов просмотров, но эксперты сказали, что многое там выдумано. Поэтому сегодня — час за часом, только настоящая наука. К 12-му часу тело включит скрытый переключатель. К 22-му две трети сахара в его крови будут новыми. А весы ему соврут. Подпишись, и запускаем таймер!*
+*RU: Знакомьтесь — два Тони. Одно тело, одна пицца. Один продолжает есть. Второй перестаёт — на 36 часов. Только вода. Похожее видео набрало 28 миллионов просмотров, но эксперты сказали, что многое там выдумано. Поэтому сегодня — час за часом, только настоящая наука. К 12-му часу тело включит скрытый переключатель. К 22-му две трети сахара в его крови будут новыми. А весы ему соврут. Подпишись, и запускаем таймер!*
 
-**Кадр:** Тони за кухонным столом отодвигает бургер, большой таймер «36:00:00 — NO FOOD» (*без еды*), стакан воды, вспышка рентгена.
+**Кадр:** экран пополам: слева «EATING TONY» (*Тони, который ест*), справа «FASTING TONY» (*Тони, который голодает*). Правый закрывает коробку с пиццей, большой таймер «36:00:00 — NO FOOD» (*без еды*), стакан воды, вспышка рентгена.
 
 ## 0:30 — HOUR 0–4: STORAGE MODE (*режим запаса*)
 **EN:** Hour zero. Tony finishes his last meal. Over the next few hours, his gut breaks it down. Blood sugar *rises,* and his pancreas releases *insulin,* the hormone that tells cells: store everything! Extra sugar goes into the liver and muscles as *glycogen,* a packed form of sugar. Extra fat goes into fat cells. Right now, Tony is in *storage mode.*

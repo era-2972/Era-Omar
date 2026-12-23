@@ -6,12 +6,12 @@ Object.assign(HEAD,{hook:'*36 HOURS* WITHOUT FOOD',store:'HOUR 0: *STORAGE MODE*
 const _ffSetup=window.setup;
 window.setup=function(d){_ffSetup(d); const v=$('#v defs'); if(v&&!v.dataset.g){v.dataset.g=1; v.insertAdjacentHTML('beforeend',guyDefs().replace(/^<defs>|<\/defs>$/g,'')+`<radialGradient id="fatC" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFF4C2"/><stop offset=".6" stop-color="#F6D26A"/><stop offset="1" stop-color="#C89A2A"/></radialGradient><radialGradient id="cellG" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#C9F3FF" stop-opacity=".9"/><stop offset=".8" stop-color="#5FB8E6" stop-opacity=".55"/><stop offset="1" stop-color="#2E7AB0" stop-opacity=".8"/></radialGradient><linearGradient id="mug" x1="0" x2="1"><stop offset="0" stop-color="#C9D2DC"/><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#9AA6B4"/></linearGradient><linearGradient id="canD" x1="0" x2="1"><stop offset="0" stop-color="#7A8696"/><stop offset=".35" stop-color="#E9EEF3"/><stop offset=".7" stop-color="#B7C2CF"/><stop offset="1" stop-color="#6E7A88"/></linearGradient>`);}};
 // ---------- Tony ----------
-const TONY={skin:'light',hair:'bald',hairCol:'#B45A22',beard:1,beardCol:'#B45A22',browCol:'#8A3A12',top:'flannel',eyeCol:'#3A6A9A'};
+const TONY={real:1,skin:'light',hair:'bald',hairCol:'#B45A22',beard:1,beardCol:'#B45A22',browCol:'#8A3A12',top:'flannel',eyeCol:'#3A6A9A'};
 // arm: 'belly' | 'head' | 'cup' | 'push' | 'wave' | null
 function tony(cx,cy,s,t,o={}){const q=Object.assign({},TONY,o); const shake=o.shiver?Math.sin(t*60)*1.2:0;
  let h=`<g transform="translate(${shake} 0)">`+guy(cx,cy,s,t,q);
  const arm=(side,hx,hy)=>{const sx=side*112, sy=150; const mx=(sx+hx)/2+side*20, my=Math.max(sy,hy)+30;
-  return `<path d="M${sx} ${sy} Q${mx} ${my} ${hx} ${hy}" stroke="${q.top==='hoodie'?'#B02A24':'#2E6E3E'}" stroke-width="42" fill="none" stroke-linecap="round"/><path d="M${sx} ${sy} Q${mx} ${my} ${hx} ${hy}" stroke="url(#plaid)" stroke-width="38" fill="none" stroke-linecap="round" opacity="${q.top==='hoodie'?0:1}"/><circle cx="${hx}" cy="${hy}" r="22" fill="url(#sk_light)" stroke="#9A6248" stroke-width="2"/><path d="M${hx-14} ${hy-6} q14 -8 28 0" stroke="#9A6248" stroke-width="2" fill="none"/>`};
+  return `<path d="M${sx} ${sy} Q${mx} ${my} ${hx} ${hy}" stroke="#0B1020" stroke-width="48" fill="none" stroke-linecap="round"/><path d="M${sx} ${sy} Q${mx} ${my} ${hx} ${hy}" stroke="${q.top==='hoodie'?'#B02A24':'#2E6E3E'}" stroke-width="42" fill="none" stroke-linecap="round"/><path d="M${sx} ${sy} Q${mx} ${my} ${hx} ${hy}" stroke="url(#plaid)" stroke-width="38" fill="none" stroke-linecap="round" opacity="${q.top==='hoodie'?0:1}"/><ellipse cx="${hx}" cy="${hy}" rx="24" ry="21" fill="url(#sk_light)" stroke="#7A4A30" stroke-width="2.5"/><path d="M${hx-14} ${hy-6} q14 -8 28 0" stroke="#9A6248" stroke-width="2" fill="none"/>`};
  let a='';
  if(o.arm==='belly') a=arm(1,30+Math.sin(t*3)*4,215)+arm(-1,-30,225);
  else if(o.arm==='head') a=arm(1,52,-48+Math.sin(t*5)*3)+arm(-1,-52,-46);
@@ -19,6 +19,8 @@ function tony(cx,cy,s,t,o={}){const q=Object.assign({},TONY,o); const shake=o.sh
  else if(o.arm==='push') a=arm(1,90+40*(o.k||0),230);
  else if(o.arm==='wave') a=arm(1,120,40+Math.sin(t*10)*14);
  else if(o.arm==='hug') a=arm(1,-60,190)+arm(-1,60,180);
+ else if(o.arm==='eat') a=arm(1,lerp(80,26,o.k||0),lerp(200,36,o.k||0));
+ else if(o.arm==='hold') a=arm(1,90,150);
  if(a) h+=`<g transform="translate(${cx} ${cy}) scale(${s})">${a}</g>`;
  if(o.steam){for(let i=0;i<6;i++){const p=(t*1.2+i/6)%1; h+=`<circle cx="${cx+(i%2?1:-1)*(38+10*p)*s/0.7}" cy="${cy-60*s/0.7-p*50}" r="${6+10*p}" fill="#fff" opacity="${0.6*(1-p)}"/>`;}}
  if(o.red) h+=`<ellipse cx="${cx}" cy="${cy-30*s}" rx="${46*s}" ry="${56*s}" fill="#FF3B30" opacity="${0.18*o.red}"/>`;
@@ -29,7 +31,7 @@ function emo(t,act,L,def){let st={mood:def,fx:[],e:null,t0:-9}; for(const r of L
 function bubble(t,st,x,y){if(!st.e) return ''; const k=t-st.t0; if(k>1.8||k<0) return ''; const a=clamp(k/0.2), f=1-clamp((k-1.4)/0.4);
  return `<g transform="translate(${x} ${y-12*k}) scale(${0.5+0.5*eob(a)})" opacity="${f}"><circle r="28" fill="#fff" stroke="#0B1020" stroke-width="3"/><path d="M-22 16 L-36 30 L-12 24Z" fill="#fff" stroke="#0B1020" stroke-width="3" stroke-linejoin="round"/><circle r="25" fill="#fff"/><text y="11" font-size="30" text-anchor="middle">${st.e}</text></g>`}
 function tonyE(cx,cy,s,t,act,L,def,o={}){const st=emo(t,act,L,def); const bounce=(t-st.t0)<0.5?Math.sin(Math.PI*clamp((t-st.t0)/0.5))*-8*s/0.7:0;
- return `<g transform="translate(0 ${bounce})">`+tony(cx,cy,s,t,Object.assign({},o,{mood:st.mood,fx:(o.fx||[]).concat(st.fx)}))+`</g>`+bubble(t,st,cx+100*s/0.7,cy-62*s/0.7)}
+ return `<g transform="translate(0 ${bounce})">`+tony(cx,cy,s,t,Object.assign({},o,{mood:st.mood,fx:(o.fx||[]).concat(st.fx)}))+`</g>`+bubble(t,st,cx+100*s/0.7,cy-30*s/0.7)}
 // small face-cam for lab scenes
 function cam(t,act,L,def,x=52,y=112,r=36){const st=emo(t,act,L,def); const id='cam'+Math.round(x);
  return `<defs><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath></defs><circle cx="${x}" cy="${y}" r="${r+4}" fill="#0B1020"/><g clip-path="url(#${id})"><rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="#4C6E78"/>${tony(x,y+46,0.78,t,{mood:st.mood,fx:st.fx})}</g><circle cx="${x}" cy="${y}" r="${r+2}" fill="none" stroke="#fff" stroke-width="3"/>${T(x,y+r+16,'TONY',9,'#fff',{st:'#0B1020',sw:3})}`+bubble(t,st,x+r+14,y-r+4)}
