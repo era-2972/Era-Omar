@@ -1,0 +1,56 @@
+{
+ "name": "coffee-short",
+ "lang": "en",
+ "audio": ".matin/coffee-short/voice.wav",
+ "page": "fastshort.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.0,
+  "gap": 0.3,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "text": "Fasting? This coffee has *three hundred calories.* That one has *two.* Only one *breaks* your fast.",
+   "act": "hook",
+   "pause": 0.3
+  },
+  {
+   "text": "Black coffee is about *two calories* a cup. Most experts say that's *fine* on a fast.",
+   "act": "black",
+   "pause": 0.3
+  },
+  {
+   "text": "A big latte with whole milk? Up to *three hundred.* That's not coffee, that's a *snack!*",
+   "act": "latte",
+   "pause": 0.3
+  },
+  {
+   "text": "Each teaspoon of sugar adds about *sixteen* calories. Three spoons? Almost *fifty.*",
+   "act": "sugar",
+   "pause": 0.3
+  },
+  {
+   "text": "A tablespoon of heavy cream? About *fifty* more.",
+   "act": "cream",
+   "pause": 0.3
+  },
+  {
+   "text": "Zero-calorie sweeteners? The research is still *mixed.* Plain tea and water? *Zero.* Totally fine.",
+   "act": "sweet",
+   "pause": 0.3
+  },
+  {
+   "text": "Black: yes. Latte: that's *breakfast!* *Subscribe* to XRAY Lab for more!",
+   "act": "end",
+   "pause": 2.6
+  }
+ ],
+ "fast_sfx": true
+}

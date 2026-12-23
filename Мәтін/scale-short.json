@@ -1,0 +1,56 @@
+{
+ "name": "scale-short",
+ "lang": "en",
+ "audio": ".matin/scale-short/voice.wav",
+ "page": "fastshort.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.0,
+  "gap": 0.3,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "text": "Tony skipped food for *twenty-four hours.* The scale says *minus two pounds!* All fat? *Nope.*",
+   "act": "hook",
+   "pause": 0.7
+  },
+  {
+   "text": "Your body stores sugar as *glycogen.* Each gram is packed with about *three grams of water.*",
+   "act": "glyco",
+   "pause": 0.7
+  },
+  {
+   "text": "After a day without food, your liver has used up *most* of its glycogen, so that water *leaves.*",
+   "act": "burn",
+   "pause": 0.7
+  },
+  {
+   "text": "Low insulin also tells your kidneys to flush out *salt and water.*",
+   "act": "kidney",
+   "pause": 0.7
+  },
+  {
+   "text": "Real fat lost in one day? Usually *less than half a pound.*",
+   "act": "fat",
+   "pause": 0.7
+  },
+  {
+   "text": "Eat normally, and the water comes *right back.* That's not failure. It's just *water!*",
+   "act": "back",
+   "pause": 0.7
+  },
+  {
+   "text": "*Subscribe* to XRAY Lab for more real science!",
+   "act": "end",
+   "pause": 2.6
+  }
+ ],
+ "fast_sfx": true
+}
