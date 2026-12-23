@@ -68,7 +68,7 @@ function mist(x,y,k,t,dir=-1){let h=''; for(let i=0;i<26;i++){const p=(t*1.4+rnd
 // ---------- scenes ----------
 R.hook=(t)=>{const tD=aw('hook','coming')-0.1, tW=aw('hook','wrong')-0.1;
  const jump=eio(clamp((t-0.38)/0.32)), back=eio(clamp((t-tW+0.1)/0.4));
- const sc=lerp(lerp(2.0,3.7,jump),2.6,back), rx=lerp(lerp(150,180,jump),180,back), ry=lerp(lerp(470,500,jump),440,back), rot=lerp(lerp(-15,-90,jump),-70,back);
+ const sc=lerp(lerp(2.5,3.9,jump),3.0,back), rx=lerp(lerp(160,180,jump),180,back), ry=lerp(lerp(480,510,jump),470,back), rot=lerp(lerp(-15,-90,jump),-70,back);
  const shake=t>0.6&&t<1.1?Math.sin(t*90)*7*(1-(t-0.6)/0.5):0;
  let h=`<g transform="translate(${shake} ${shake*0.6})">`+rk(400);
  h+=`<ellipse cx="205" cy="485" rx="70" ry="16" fill="#fff" opacity=".9"/><ellipse cx="205" cy="482" rx="56" ry="11" fill="#F1ECE4"/>`;
@@ -85,8 +85,8 @@ R.fear=(t)=>{let h=`<rect width="360" height="640" fill="url(#skyA)"/>`; const a
  h+=`<path d="M0 360 L40 300 L80 330 L130 270 L170 320 L220 280 L270 330 L320 290 L360 320 V640 H0Z" fill="#3A1412"/><path d="M0 420 Q180 380 360 420 V640 H0Z" fill="#24100C"/>`;
  // dino silhouette (generic)
  const dr=Math.sin(t*14)*4; h+=`<g transform="translate(70 ${330+dr}) scale(1.05)"><path d="M0 0 Q20 -40 60 -44 Q84 -46 92 -30 Q100 -18 88 -12 L70 -14 Q66 0 74 10 L60 14 Q50 4 46 12 L52 46 L40 46 L34 18 Q20 22 10 16 L14 46 L2 46 L-2 14 Q-30 4 -70 20 Q-40 -4 0 0Z" fill="#120806"/><circle cx="80" cy="-34" r="3" fill="#FF6A3A"/></g>`;
- h+=`<g transform="translate(250 440)"><ellipse rx="100" ry="26" fill="#4A2A1C"/><ellipse rx="60" ry="14" cy="-6" fill="#6A3A22"/></g>`;
- h+=roach(250,392,1.35,{t,mood:'smug',shades:1,look:0,rot:-90});
+ h+=`<g transform="translate(240 470)"><ellipse rx="130" ry="30" fill="#4A2A1C"/><ellipse rx="60" ry="14" cy="-6" fill="#6A3A22"/></g>`;
+ h+=roach(240,420,2.0,{t,mood:'smug',shades:1,look:0,rot:-90});
  const ph=pop(t,aw('fear','dinosaurs'),0.3); if(ph>0) h+=`<g opacity="${ph}" transform="translate(268 300) rotate(-6) scale(${0.6+0.4*eob(ph)})"><rect x="-70" y="-30" width="140" height="56" rx="12" fill="#fff" stroke="#0B1020" stroke-width="3"/>${T(0,-6,'Why the panic? 😏',12,'#0B1020',{w:800})}${T(0,12,'u won\'t last bro',12,'#59607A',{w:800})}<path d="M-10 26 l-8 14 l20 -14" fill="#fff" stroke="#0B1020" stroke-width="3"/></g>`;
  const tt=aw('fear','three'); h+=card3(t,[tt,tt+0.25,tt+0.5],[['💧','WATER'],['❄️','COLD'],['☠️','POISON']],560,['#3E8EDE','#59A8D6','#E5322D']);
  return h};
@@ -104,6 +104,7 @@ R.water=(t)=>{const tDry=aw('water','dry')-0.1, tC=aw('water','closed')-0.2; let
  const fl=t>tC&&t<tC+0.4?(Math.sin(t*60)>0?1:0.2):1;
  h+=`<g transform="translate(258 268)" opacity="${fl}"><rect x="-74" y="-24" width="148" height="44" rx="10" fill="#0B1020" stroke="${neonOn?'#FF4FD8':'#E5322D'}" stroke-width="3"/>${T(0,8,neonOn?'🍹 OPEN BAR':'⛔ BAR CLOSED',18,neonOn?'#FF8BEA':'#FF5A50')}</g>${neonOn?`<ellipse cx="258" cy="268" rx="100" ry="44" fill="#FF4FD8" opacity=".14"/>`:''}<path d="M276 292 L296 420" stroke="${neonOn?'#FF4FD8':'#E5322D'}" stroke-width="2" stroke-dasharray="5 5" opacity=".6"/>`;
  for(let k=0;k<3;k++){const sad=t>tC; h+=roach(278+k*22+(sad?(t-tC)*70:0),424+(k%2)*6,0.4,{t:t+k,mood:sad?'sad':'happy',rot:sad?10:-80,walk:sad?1:0});}
+ {const sad=t>tC; h+=roach(150+(sad?(t-tC)*-90:0),540,1.7,{t,mood:sad?'sad':'happy',rot:sad?160:-60,walk:sad?1:0,look:-1});}
  const lb=(y,lab,days,col,speed)=>{const k=clamp((t-A.water.t0-0.6)*speed); return `${T(30,y-6,lab,14,'#fff',{a:'start',st:'#0B1020',sw:3})}<rect x="30" y="${y}" width="300" height="18" rx="9" fill="#0B1020" stroke="#fff" stroke-width="2"/><rect x="32" y="${y+2}" width="${296*(1-0.85*k)}" height="14" rx="7" fill="${col}"/>${T(330,y-6,days,14,col,{a:'end',st:'#0B1020',sw:3})}`;};
  const bk=pop(t,aw('water','roaches')-0.1,0.3)*clamp(1-(t-tDry)/0.3);
  if(bk>0) h+=`<g opacity="${bk}">${lb(160,'🍔 NO FOOD','≈ 30 DAYS','#2FA866',0.08)}${lb(205,'💧 NO WATER','≈ 7 DAYS','#E5322D',pop(t,aw('water','week')-0.2)>0?0.6:0.05)}</g>`;
@@ -116,14 +117,14 @@ R.cold=(t)=>{let h=rk(430)+`<rect width="360" height="640" fill="#8FC4F0" opacit
  const k=clamp((t-a.t0-0.2)/2.0), tmp=Math.round(lerp(72,14,eo(k)));
  h+=`<g transform="translate(66 300)"><rect x="-18" y="-140" width="36" height="250" rx="18" fill="#fff" stroke="#0B1020" stroke-width="3"/><circle cy="120" r="28" fill="#E5322D" stroke="#0B1020" stroke-width="3"/><rect x="-8" y="${110-220*(1-0.8*eo(k))}" width="16" height="${220*(1-0.8*eo(k))}" fill="#E5322D"/>${[0,1,2,3,4].map(i=>`<path d="M18 ${-110+i*50} h10" stroke="#0B1020" stroke-width="2"/>`).join('')}</g>`;
  h+=`<g transform="translate(66 175)">${tag(0,0,tmp+'°F','#0B1020','#fff',0,18)}</g>`;
- h+=roach(220,410,1.55,{t:t*(1-0.9*k),mood:'sleepy',ice:eo(k),rot:-20,antUp:-1});
+ h+=roach(215,420,2.1,{t:t*(1-0.9*k),mood:'sleepy',ice:eo(k),rot:-20,antUp:-1});
  h+=rtag(t,aw('cold','hours'),220,540,'❄️ DEAD IN HOURS','#0B1020','#9FD8FF',-3,18);
  return h};
 R.poison=(t)=>{const tB=aw('poison','survivors')-0.2, tP=aw('poison','purdue')-0.2, tT=aw('poison','youre')-0.2; let h='';
  if(t<tP){h+=rk(420);
   if(t<tB){h+=spray(180,330,1.4,0)+`<g transform="translate(180 320)"><circle r="120" fill="none" stroke="#E5322D" stroke-width="16"/><path d="M-85 85 L85 -85" stroke="#E5322D" stroke-width="16"/></g>`+rtag(t,aw('poison','spray'),180,520,'❌ SPRAY = NO','#E5322D','#fff',-3,20);}
-  else {const u=t-tB; const pos=[[80,400],[190,430],[290,395],[110,500],[260,510]];
-   pos.forEach((p,i)=>{const dies=i%2==0&&i<4; h+=roach(p[0],p[1],0.72,{t:t+i,dead:dies?clamp(u/0.5):0,mood:dies?'scared':'angry',rot:dies?180*clamp(u/0.5):-30+i*15});});
+  else {const u=t-tB; const pos=[[90,410],[270,400],[180,500],[60,560],[300,560]];
+   pos.forEach((p,i)=>{const dies=i%2==0&&i<4; h+=roach(p[0],p[1],1.0,{t:t+i,dead:dies?clamp(u/0.5):0,mood:dies?'scared':'angry',rot:dies?180*clamp(u/0.5):-30+i*15});});
    h+=mist(360,380,clamp(1-u/0.8),t,-1);
    const bb=pop(t,aw('poison','babies')-0.1); for(let i=0;i<6;i++) if(bb>0) h+=`<g opacity="${bb}">${roach(110+i*30,585-8*(i%2),0.26,{t:t+i*0.3,walk:1,mood:'angry'})}</g>`;
    h+=rtag(t,aw('poison','babies'),180,300,'💪 SURVIVORS → TOUGHER BABIES','#FFD84A','#0B1020',-3,13);}
@@ -131,8 +132,8 @@ R.poison=(t)=>{const tB=aw('poison','survivors')-0.2, tP=aw('poison','purdue')-0
   let inner=`${T(30,60,'RESISTANCE',14,'#59607A',{a:'start',w:800})}<path d="M30 250 H290 M30 70 V250" stroke="#9AA6B4" stroke-width="2"/><rect x="60" y="${250-30}" width="70" height="30" rx="6" fill="#9FD8FF"/>${T(95,272,'BEFORE',12,'#0B1020')}${T(95,212,'×1',20,'#3E8EDE')}<rect x="180" y="${250-170*k}" width="70" height="${170*k}" rx="6" fill="#E5322D"/>${T(215,272,'1 GENERATION',11,'#0B1020')}<g opacity="${x6}">${TX(215,250-170*k-12,'×4–6',30,'#E5322D',{sw:0})}</g>`;
   inner+=T(155,292,'Purdue University, Scientific Reports, 2019',10,'#59607A',{w:600}); h+=panel(25,150,310,310,'📈 ROACHES GET TOUGHER',inner);}
  else {h+=rk(430); const lift=Math.abs(Math.sin((t-tT)*6));
-  h+=roach(180,440,1.85,{t,mood:'angry',band:1,muscle:1,rot:-90,look:0});
-  h+=`<g transform="translate(180 ${300-lift*40})"><rect x="-100" y="-5" width="200" height="10" rx="5" fill="#59607A"/>${[-1,1].map(sd=>`<circle cx="${sd*96}" r="22" fill="#D99A4E" stroke="#8A5A1C" stroke-width="3"/><circle cx="${sd*80}" r="16" fill="#C98A3E" stroke="#8A5A1C" stroke-width="3"/>`).join('')}</g>`;
+  h+=roach(180,470,2.4,{t,mood:'angry',band:1,muscle:1,rot:-90,look:0});
+  h+=`<g transform="translate(180 ${290-lift*40})"><rect x="-100" y="-5" width="200" height="10" rx="5" fill="#59607A"/>${[-1,1].map(sd=>`<circle cx="${sd*96}" r="22" fill="#D99A4E" stroke="#8A5A1C" stroke-width="3"/><circle cx="${sd*80}" r="16" fill="#C98A3E" stroke="#8A5A1C" stroke-width="3"/>`).join('')}</g>`;
   h+=rtag(t,tT+0.2,180,560,"YOU'RE TRAINING THEM 💪",'#E5322D','#fff',-4,20);}
  return h};
 R.gel=(t)=>{const tE=aw('gel','he')-0.2, tB=aw('gel','babies')-0.2, tH=aw('gel','trojan')-0.4; let h='';
@@ -141,7 +142,7 @@ R.gel=(t)=>{const tE=aw('gel','he')-0.2, tB=aw('gel','babies')-0.2, tH=aw('gel',
  else if(t<tB){h+=rk(430); const u=t-tE; const walk=clamp((u-1.1)/1.4);
   h+=`<rect x="300" y="400" width="60" height="70" fill="#3A2A1C"/><rect x="296" y="396" width="64" height="10" fill="#8A6A4A"/>${T(330,440,'🏠',22,'#fff')}`;
   if(u<1.0) h+=`<ellipse cx="200" cy="452" rx="${12*(1-u)}" ry="${7*(1-u)}" fill="#C9862A"/>`;
-  h+=roach(lerp(120,300,eio(walk)),470,1.4,{t,walk:walk>0&&walk<1?1:0,mood:'happy',look:1});
+  h+=roach(lerp(130,330,eio(walk)),480,2.0,{t,walk:walk>0&&walk<1?1:0,mood:'happy',look:1});
   h+=rtag(t,aw('gel','feels'),150,330,'😋 FEELS FINE','#2FA866','#fff',-4,17);
   const ph=pop(t,aw('gel','goes'),0.3); if(ph>0) h+=`<g opacity="${ph}" transform="translate(220 230) rotate(-4) scale(${0.6+0.4*eob(ph)})"><rect x="-90" y="-28" width="180" height="56" rx="12" fill="#fff" stroke="#0B1020" stroke-width="3"/>${T(0,-4,'Got snacks, bros 🎁',14,'#0B1020',{w:800})}${T(0,16,'coming home',11,'#59607A',{w:800})}</g>`;}
  else if(t<tH){h+=rlab(t); const st=[tB,aw('gel','then')-0.1,aw('gel','eats',1)-0.1];
@@ -151,7 +152,7 @@ R.gel=(t)=>{const tE=aw('gel','he')-0.2, tB=aw('gel','babies')-0.2, tH=aw('gel',
   h+=`<g transform="translate(${hx} 380) scale(1.1)" filter="url(#drop)"><path d="M-70 0 H60 V30 H-70Z" fill="url(#woodH)" stroke="#4A2A10" stroke-width="3"/><path d="M40 0 L50 -60 Q54 -84 76 -84 L96 -76 L96 -60 L70 -56 L66 0Z" fill="url(#woodH)" stroke="#4A2A10" stroke-width="3"/><circle cx="82" cy="-72" r="4" fill="#2A1206"/><path d="M-60 0 Q-80 -10 -86 10" stroke="#4A2A10" stroke-width="8" fill="none"/>${[-50,-20,20,48].map(x=>`<rect x="${x-5}" y="30" width="10" height="30" fill="#7A4A20" stroke="#4A2A10" stroke-width="2"/>`).join('')}${[-48,-18,22,50].map(x=>`<circle cx="${x}" cy="64" r="12" fill="#5A3A1A" stroke="#2A1206" stroke-width="3" transform="rotate(${u*300} ${x} 64)"/><path d="M${x-10} 64 H${x+10} M${x} 54 V74" stroke="#2A1206" stroke-width="2" transform="rotate(${u*300} ${x} 64)"/>`).join('')}<path d="M90 -80 Q120 -130 160 -120 M86 -82 Q100 -140 130 -150" stroke="#4A2208" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
   h+=rtag(t,aw('gel','trojan'),180,560,'🐴 TROJAN HORSE WITH ANTENNAE','#E5322D','#fff',-3,15);}
  return h};
-R.end=(t)=>{let h=rk(430)+roach(180,520,1.3,{t,mood:'sad',walk:1,rot:-10,fx:-1}); const ts=[aw('end','dry'),aw('end','cold'),aw('end','gel')];
+R.end=(t)=>{let h=rk(430)+roach(180,540,2.0,{t,mood:'sad',walk:1,rot:-10,fx:-1}); const ts=[aw('end','dry'),aw('end','cold'),aw('end','gel')];
  const ov=pop(t,aw('end','more')+0.1,0.3); h+=`<g opacity="${1-ov}">${card3(t,ts,[['✅','DRY SINK'],['✅','COLD'],['✅','GEL BAIT']],300,['#3E8EDE','#59A8D6','#2FA866'])}</g>`;
  h+=`<rect width="360" height="640" fill="#0B1020" opacity="${0.72*pop(t,aw('end','more')+0.1,0.3)}"/>`; return h};
 // ---------- overlays ----------
