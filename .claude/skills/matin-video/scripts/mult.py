@@ -405,6 +405,27 @@ def salami_events(data):
     return ev
 
 
+def roach_events(data):
+    """roach.html: вертикальный Short про тараканов."""
+    ev = []; sc_ = data["scenes"]; A = {}
+    for sc in sc_:
+        a = sc.get("act"); A.setdefault(a, {"t0": sc["t0"], "t1": sc["t1"], "w": []}); A[a]["t1"] = sc["t1"]; A[a]["w"] += sc.get("words", [])
+    def aw(a, w):
+        for x in A.get(a, {"w": []})["w"]:
+            if "".join(c for c in x["w"].lower() if c.isalnum()).startswith(w): return x["t"]
+        return A.get(a, {"t0": 0})["t0"] + 0.5
+    for i, sc in enumerate(sc_[:-1]):
+        if sc["act"] != sc_[i + 1]["act"]: ev.append((sc_[i + 1]["t0"] - 0.05, "pssh", 0.35))
+    ev += [(0.0, "spray", 0.9), (0.6, "thud", 0), (aw("hook", "wrong") - 0.1, "thud", 0)]
+    ev += [(A["fear"]["t0"] + 1.2, "thud", 0), (aw("fear", "dinosaurs"), "click", 0)] + [(aw("fear", "three") + j * 0.25, "click", 0) for j in range(3)]
+    t0 = A["water"]["t0"]; ev += [(t0 + 0.2 + j * 0.71, "tick", 0) for j in range(6)] + [(aw("water", "dry"), "rustle", 0), (aw("water", "closed") - 0.2, "click", 0)]
+    ev += [(A["cold"]["t0"], "wind", A["cold"]["t1"] - A["cold"]["t0"], 0.28), (aw("cold", "hours"), "clink", 0)]
+    ev += [(aw("poison", "spray"), "thud", 0), (aw("poison", "survivors"), "spray", 0.8), (aw("poison", "four"), "click", 0), (aw("poison", "youre"), "clink", 0), (aw("poison", "training"), "clink", 0)]
+    ev += [(aw("gel", "fipronil") - 0.2, "click", 0), (aw("gel", "goes"), "click", 0), (aw("gel", "babies"), "thud", 0), (aw("gel", "then"), "thud", 0), (aw("gel", "eats") + 4.6, "thud", 0), (aw("gel", "trojan"), "creak", 0.8)]
+    ev += [(aw("end", "dry") + j * 0.4, "click", 0) for j in range(3)] + [(aw("end", "more") + 1.0, "click", 0), (aw("end", "more") + 1.9, "click", 0)]
+    return ev
+
+
 def ffs_events(data):
     """fastfood-short.html: вертикальный Short."""
     ev = []; sc_ = data["scenes"]; A = {}
@@ -660,6 +681,7 @@ def mixdown(plan, data=None):
         if P.get("salami_sfx"): bed += room_sfx(data["dur"], salami_events(data))
         if P.get("ff_sfx"): bed += room_sfx(data["dur"], ff_events(data))
         if P.get("ffs_sfx"): bed += room_sfx(data["dur"], ffs_events(data))
+        if P.get("roach_sfx"): bed += room_sfx(data["dur"], roach_events(data))
         if P.get("botu_sfx"): bed += room_sfx(data["dur"], botu_events(data))
         if P.get("cola_sfx"): bed += room_sfx(data["dur"], cola_events(data))
         mus = os.path.join(wd, "music.wav")
