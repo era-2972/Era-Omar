@@ -5,7 +5,10 @@ function guyDefs(){let h='';for(const k in SKIN){const c=SKIN[k];h+=`<radialGrad
  h+=`<linearGradient id="hood" x1="0" x2="1"><stop offset="0" stop-color="#8E1C1C"/><stop offset=".45" stop-color="#D8352E"/><stop offset="1" stop-color="#7E1616"/></linearGradient><linearGradient id="denim" x1="0" x2="1"><stop offset="0" stop-color="#2E4A78"/><stop offset=".45" stop-color="#4E72A8"/><stop offset="1" stop-color="#26406A"/></linearGradient><pattern id="plaid" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#2E6E3E"/><rect width="28" height="8" y="10" fill="#1E4A2A" opacity=".8"/><rect height="28" width="8" x="10" fill="#1E4A2A" opacity=".8"/><rect width="28" height="2" y="13" fill="#E9D27A" opacity=".7"/><rect height="28" width="2" x="13" fill="#E9D27A" opacity=".7"/></pattern>`;
  return `<defs>${h}</defs>`}
 function guy(cx,cy,s,t,o={}){const sk=SKIN[o.skin||'light'], sg=`url(#sk_${o.skin||'light'})`, ln=sk[3];
- const mood=o.mood||'happy', lid=o.lid!=null?o.lid:(mood==='tired'?0.55:0), mo=o.mo!=null?o.mo:(mood==='shock'?1:0), brow=o.brow!=null?o.brow:(mood==='shock'?1:mood==='hungry'?-0.6:0), lk=o.look||0;
+ const MD={happy:{sm:1},excited:{grin:1,brow:0.8},shock:{mo:1,brow:1},hungry:{brow:-0.6,sm:-0.6},angry:{brow:-1.3,sm:-1,grit:1},sad:{sad:1,sm:-0.9},tired:{lid:0.55,sm:-0.3},proud:{sm:1,lid:0.32,brow:0.3},disgust:{brow:-0.5,lid:0.25,wry:1},drool:{mo:0.3,brow:0.6,look:1},pain:{sad:1,lid:0.45,grit:1}};
+ const mood=o.mood||'happy', M=MD[mood]||{};
+ const bk=o.noblink?9:((t+(cx%7)*0.37)%3.3)/0.16, bl=bk<1?Math.sin(Math.PI*bk):0;
+ const lid=Math.max(o.lid!=null?o.lid:(M.lid||0),bl), mo=o.mo!=null?o.mo:(M.mo||0), brow=o.brow!=null?o.brow:(M.brow||0), lk=o.look!=null?o.look:(M.look||0), SM=M.sm||0;
  const nod=Math.sin(t*1.6)*1.5, tilt=Math.sin(t*1.9)*3;
  let h=`<g transform="translate(${cx} ${cy}) scale(${s})">`;
  // torso
@@ -31,13 +34,23 @@ function guy(cx,cy,s,t,o={}){const sk=SKIN[o.skin||'light'], sg=`url(#sk_${o.ski
  // eyes
  const eye=(x,d)=>{const top=-8+15*lid; return `<g transform="translate(${x} -6)"><path d="M-17 0 Q0 -12 17 0 Q0 10 -17 0Z" fill="#FBF7F2" stroke="#6B4A3A" stroke-width="1.2"/><clipPath id="ge${d}${cx|0}"><path d="M-17 0 Q0 -12 17 0 Q0 10 -17 0Z"/></clipPath><g clip-path="url(#ge${d}${cx|0})"><circle cx="${lk*4}" cy="1" r="${mood==='shock'?6:7.5}" fill="${o.eyeCol||'#5A3A1E'}"/><circle cx="${lk*4}" cy="1" r="3.4" fill="#120A06"/><circle cx="${lk*4+2.4}" cy="-1.6" r="1.6" fill="#fff"/><path d="M-20 -14 H20 V${top} Q0 ${top-6+4*lid} -20 ${top}Z" fill="${sk[1]}"/></g><path d="M-17 ${Math.min(0,top-1)} Q0 ${top-7+5*lid} 17 ${Math.min(0,top-1)}" fill="none" stroke="#2A1810" stroke-width="2.2" stroke-linecap="round"/></g>`;};
  const bc=o.browCol||o.hairCol||'#2A1A10';
- h+=`<path d="M-46 ${-30-9*brow} Q-30 ${-40-12*brow+(brow<0?8:0)} -12 ${-32-8*brow+(brow<0?10:0)}" fill="none" stroke="${bc}" stroke-width="6" stroke-linecap="round"/><path d="M12 ${-32-8*brow+(brow<0?10:0)} Q30 ${-40-12*brow+(brow<0?8:0)} 46 ${-30-9*brow}" fill="none" stroke="${bc}" stroke-width="6" stroke-linecap="round"/>`;
+ if(M.sad) h+=`<path d="M-46 -26 Q-32 -34 -12 -44" fill="none" stroke="${bc}" stroke-width="6" stroke-linecap="round"/><path d="M12 -44 Q32 -34 46 -26" fill="none" stroke="${bc}" stroke-width="6" stroke-linecap="round"/>`;
+ else h+=`<path d="M-46 ${-30-9*brow} Q-30 ${-40-12*brow+(brow<0?8:0)} -12 ${-32-8*brow+(brow<0?10:0)}" fill="none" stroke="${bc}" stroke-width="6" stroke-linecap="round"/><path d="M12 ${-32-8*brow+(brow<0?10:0)} Q30 ${-40-12*brow+(brow<0?8:0)} 46 ${-30-9*brow}" fill="none" stroke="${bc}" stroke-width="6" stroke-linecap="round"/>`;
  h+=eye(-28,'l')+eye(28,'r');
  if(o.glasses) h+=`<g fill="none" stroke="#0B1020" stroke-width="5"><circle cx="-28" cy="-5" r="22"/><circle cx="28" cy="-5" r="22"/><path d="M-6 -6 Q0 -12 6 -6 M-50 -8 L-72 -14 M50 -8 L72 -14"/></g><path d="M-40 -16 L-30 -24 M16 -16 L26 -24" stroke="#fff" stroke-width="3" opacity=".6"/>`;
  h+=`<path d="M-4 -12 Q-6 18 -14 34 Q-8 42 0 40 Q8 42 14 34" fill="none" stroke="${ln}" stroke-width="2" stroke-linecap="round"/>`;
  if(o.beard===2||o.beard===1) h+=`<path d="M-30 52 Q-16 40 0 46 Q16 40 30 52 Q16 58 0 54 Q-16 58 -30 52Z" fill="${o.beardCol||o.hairCol||'#1E140E'}"/>`;
  // mouth
  if(mo>0.05){const ry=5+17*mo; h+=`<ellipse cx="0" cy="${70+ry*0.3}" rx="${20+5*mo}" ry="${ry}" fill="#3A1210" stroke="#7A3A34" stroke-width="2.4"/><rect x="-15" y="${70+ry*0.3-ry+1}" width="30" height="6" rx="2" fill="#FFF8EE"/>`;}
- else {const sm=mood==='happy'?1:mood==='hungry'?-0.6:mood==='tired'?-0.3:0; h+=`<path d="M-24 ${66-4*sm} Q0 ${70+10*sm} 24 ${66-4*sm}" fill="none" stroke="#7A3A34" stroke-width="3.2" stroke-linecap="round"/>${sm>0.5?`<path d="M-16 68 Q0 78 16 68 Q0 74 -16 68Z" fill="#FFF8EE"/>`:''}`;}
+ else if(M.grin) h+=`<path d="M-28 60 Q0 64 28 60 Q24 96 0 98 Q-24 96 -28 60Z" fill="#3A1210" stroke="#7A3A34" stroke-width="2.4"/><path d="M-24 61 Q0 65 24 61 L22 70 Q0 73 -22 70Z" fill="#FFF8EE"/><ellipse cx="0" cy="88" rx="12" ry="6" fill="#D2575A"/>`;
+ else if(M.grit) h+=`<rect x="-24" y="58" width="48" height="16" rx="5" fill="#FFF8EE" stroke="#7A3A34" stroke-width="2.6"/><path d="M-24 66 H24 M-12 58 V74 M0 58 V74 M12 58 V74" stroke="#B9A89A" stroke-width="1.4"/>`;
+ else if(M.wry) h+=`<path d="M-22 70 Q-4 62 22 60" fill="none" stroke="#7A3A34" stroke-width="3.2" stroke-linecap="round"/>`;
+ else {const sm=SM; h+=`<path d="M-24 ${66-4*sm} Q0 ${70+10*sm} 24 ${66-4*sm}" fill="none" stroke="#7A3A34" stroke-width="3.2" stroke-linecap="round"/>${sm>0.5?`<path d="M-16 68 Q0 78 16 68 Q0 74 -16 68Z" fill="#FFF8EE"/>`:''}`;}
+ const FX=o.fx||[];
+ if(FX.includes('blush')||mood==='excited'||mood==='proud') h+=`<ellipse cx="-42" cy="34" rx="16" ry="9" fill="#FF6F7A" opacity=".45"/><ellipse cx="42" cy="34" rx="16" ry="9" fill="#FF6F7A" opacity=".45"/>`;
+ if(FX.includes('sweat')){const p=(t*0.9)%1; h+=`<path d="M64 ${-54+40*p} q10 14 0 22 q-10 -8 0 -22Z" fill="#9FD8FF" stroke="#3E8EDE" stroke-width="2" opacity="${1-p*0.6}"/>`;}
+ if(FX.includes('tear')){const p=(t*0.7)%1; h+=`<path d="M-40 ${6+50*p} q8 12 0 18 q-8 -6 0 -18Z" fill="#9FD8FF" stroke="#3E8EDE" stroke-width="2"/><path d="M40 ${10+46*((p+0.4)%1)} q8 12 0 18 q-8 -6 0 -18Z" fill="#9FD8FF" stroke="#3E8EDE" stroke-width="2"/>`;}
+ if(FX.includes('vein')){const k=1+0.15*Math.sin(t*12); h+=`<g transform="translate(-46 -76) scale(${k})"><path d="M-10 -2 Q-2 -2 -2 -10 M2 -10 Q2 -2 10 -2 M10 2 Q2 2 2 10 M-2 10 Q-2 2 -10 2" stroke="#E5322D" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;}
+ if(FX.includes('drool')) h+=`<path d="M16 ${78} q4 ${14+6*Math.sin(t*3)} 0 ${22+6*Math.sin(t*3)}" stroke="#BFE6FF" stroke-width="5" fill="none" stroke-linecap="round"/>`;
  if(o.cap) h+=`<path d="M-76 -40 Q-70 -112 0 -112 Q70 -112 76 -40Z" fill="${o.cap}"/><path d="M-80 -40 Q0 -54 110 -34 Q110 -24 76 -26 Q0 -34 -80 -30Z" fill="${o.cap}" stroke="#0B1020" stroke-width="2"/>`;
  h+=`</g></g>`; return h}
