@@ -1,0 +1,50 @@
+{
+ "name": "roach-short",
+ "lang": "en",
+ "audio": ".matin/roach-short/voice.wav",
+ "page": "roach.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.22,
+  "gap": 0.22,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "roach_sfx": true,
+ "scenes": [
+  {
+   "text": "*Spraying roaches* and they keep coming back? You're aiming *wrong.*",
+   "act": "hook"
+  },
+  {
+   "text": "They outlived the *dinosaurs,* but they fear *three things.*",
+   "act": "fear"
+  },
+  {
+   "text": "One: water. Roaches last a month without food, but only *a week* without water. Dry your sink at night, and the bar is *closed!*",
+   "act": "water"
+  },
+  {
+   "text": "Two: cold. Hard freezing kills them within *hours.*",
+   "act": "cold"
+  },
+  {
+   "text": "Three: poison, but not spray. Survivors breed babies it barely affects. Purdue found resistance can jump *four to six times* in one generation. You're *training* them!",
+   "act": "poison"
+  },
+  {
+   "text": "Use *gel:* fipronil or indoxacarb. He eats it, feels fine, goes home. Babies eat his droppings, then the family eats *him.* A *Trojan horse* with antennae!",
+   "act": "gel"
+  },
+  {
+   "text": "Dry, cold, gel. *Subscribe* for more!",
+   "act": "end",
+   "pause": 2.6
+  }
+ ]
+}
