@@ -14,7 +14,7 @@ function guy(cx,cy,s,t,o={}){const sk=SKIN[o.skin||'light'], sg=`url(#sk_${o.ski
  // torso
  const top=o.top||'hoodie', fill=top==='hoodie'?'url(#hood)':top==='denim'?'url(#denim)':'url(#plaid)';
  if(top==='hoodie') h+=`<path d="M-70 92 Q-90 70 -60 60 Q0 40 60 60 Q90 70 70 92Z" fill="#7E1616"/>`;
- h+=`<path d="M-150 280 Q-148 118 -64 98 L-26 84 L26 84 L64 98 Q148 118 150 280Z" fill="${fill}" stroke="#0B1020" stroke-width="2"/>`;
+ h+=o.full?`<path d="M-82 112 Q-86 190 -66 266 H66 Q86 190 82 112 Q70 96 26 86 L0 90 L-26 86 Q-70 96 -82 112Z" fill="${fill}" stroke="#0B1020" stroke-width="2.5"/><path d="M-66 256 H66 V270 H-66Z" fill="#3A2A1A"/><rect x="-10" y="255" width="20" height="16" rx="3" fill="#C9B07A"/>`:`<path d="M-150 280 Q-148 118 -64 98 L-26 84 L26 84 L64 98 Q148 118 150 280Z" fill="${fill}" stroke="#0B1020" stroke-width="2"/>`;
  h+=`<path d="M-22 40 L-24 92 Q0 104 24 92 L22 40Z" fill="${sg}"/><path d="M-24 88 Q0 104 24 88" fill="none" stroke="${ln}" stroke-width="2" opacity=".5"/>`;
  if(top==='hoodie') h+=`<path d="M-40 92 Q0 120 40 92" fill="none" stroke="#5E0E0E" stroke-width="6"/><path d="M-14 104 V160 M14 104 V160" stroke="#F4F7FA" stroke-width="3"/><circle cx="-14" cy="162" r="4" fill="#F4F7FA"/><circle cx="14" cy="162" r="4" fill="#F4F7FA"/><path d="M-60 200 H60 L50 250 H-50Z" fill="#000" opacity=".12"/>`;
  if(top==='denim') h+=`<path d="M-26 84 L-6 140 L-40 110Z M26 84 L6 140 L40 110Z" fill="#3A5E92" stroke="#1E3458" stroke-width="2"/><path d="M-20 92 L0 130 L20 92" fill="#F4F7FA"/><path d="M-90 170 H-40 M40 170 H90" stroke="#E9A23A" stroke-width="2" stroke-dasharray="4 3"/><circle cx="-60" cy="190" r="3" fill="#C9B07A"/><circle cx="60" cy="190" r="3" fill="#C9B07A"/>`;
