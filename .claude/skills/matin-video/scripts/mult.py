@@ -405,6 +405,17 @@ def salami_events(data):
     return ev
 
 
+def fast_events(data, wd):
+    """fasting.html: шаги и холодильник из steps.json (node steps.js)."""
+    f = os.path.join(wd, "steps.json")
+    if not os.path.exists(f): return []
+    S = json.load(open(f)); ev = []
+    for t in S.get("steps", []): ev.append((t, "step", 0.2))
+    for t in S.get("fopen", []): ev += [(t, "latch", 0), (t + 0.05, "creak", 0.5)]
+    for t in S.get("fclose", []): ev.append((t, "thud", 0))
+    return ev
+
+
 def roach_events(data):
     """roach.html: вертикальный Short про тараканов."""
     ev = []; sc_ = data["scenes"]; A = {}
@@ -567,6 +578,9 @@ def room_sfx(dur, events, seed=11):
         elif kind == "latch":
             ln = int(0.08 * SR); tt = np.arange(ln) / SR
             put(t, (rng.standard_normal(ln) * 0.5 + np.sin(2 * np.pi * 1400 * tt)) * np.exp(-tt * 90) * 0.25)
+        elif kind == "step":
+            ln = int(0.12 * SR); tt = np.arange(ln) / SR; v = e[2] if len(e) > 2 and e[2] else 0.22
+            put(t, (np.sin(2 * np.pi * (90 + 60 * np.exp(-tt * 40)) * tt) * 0.7 + lp(rng.standard_normal(ln), 5) * 0.5) * np.exp(-tt * 45) * v)
         elif kind == "thud":
             ln = int(0.5 * SR); tt = np.arange(ln) / SR
             put(t, (np.sin(2 * np.pi * (60 + 40 * np.exp(-tt * 20)) * tt) * 0.6 + lp(rng.standard_normal(ln), 8) * 0.3) * np.exp(-tt * 12) * 0.6)
@@ -681,6 +695,7 @@ def mixdown(plan, data=None):
         if P.get("salami_sfx"): bed += room_sfx(data["dur"], salami_events(data))
         if P.get("ff_sfx"): bed += room_sfx(data["dur"], ff_events(data))
         if P.get("ffs_sfx"): bed += room_sfx(data["dur"], ffs_events(data))
+        if P.get("fast_sfx"): bed += room_sfx(data["dur"], fast_events(data, wd))
         if P.get("roach_sfx"): bed += room_sfx(data["dur"], roach_events(data))
         if P.get("botu_sfx"): bed += room_sfx(data["dur"], botu_events(data))
         if P.get("cola_sfx"): bed += room_sfx(data["dur"], cola_events(data))
