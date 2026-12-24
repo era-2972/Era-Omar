@@ -12,16 +12,20 @@ function guy(cx,cy,s,t,o={}){const sk=SKIN[o.skin||'light'], sg=`url(#sk_${o.ski
  const nod=Math.sin(t*1.6)*1.5, tilt=Math.sin(t*1.9)*3;
  let h=`<g transform="translate(${cx} ${cy}) scale(${s})">`;
  // torso
- const top=o.top||'hoodie', fill=top==='hoodie'?'url(#hood)':top==='denim'?'url(#denim)':'url(#plaid)';
+ const top=o.top||'hoodie', fill=top==='hoodie'?'url(#hood)':top==='denim'?'url(#denim)':top==='scrubs'?'#2A9A9A':top==='waiter'?'#F4F7FA':top==='black'?'#23232E':'url(#plaid)';
  if(top==='hoodie') h+=`<path d="M-70 92 Q-90 70 -60 60 Q0 40 60 60 Q90 70 70 92Z" fill="#7E1616"/>`;
  h+=o.full?`<path d="M-94 116 Q-90 190 -68 266 H68 Q90 190 94 116 Q90 98 60 92 L26 84 L0 90 L-26 84 L-60 92 Q-90 98 -94 116Z" fill="${fill}" stroke="#0B1020" stroke-width="2.5"/><path d="M-94 116 Q-90 190 -68 266 H-40 Q-70 190 -66 110Z" fill="#000" opacity=".16"/><path d="M60 96 Q82 104 86 130" stroke="#fff" stroke-width="5" opacity=".14" fill="none"/><path d="M-66 256 H66 V270 H-66Z" fill="#3A2A1A"/><rect x="-10" y="255" width="20" height="16" rx="3" fill="#C9B07A"/>`:`<path d="M-150 280 Q-148 118 -64 98 L-26 84 L26 84 L64 98 Q148 118 150 280Z" fill="${fill}" stroke="#0B1020" stroke-width="2"/>`;
  h+=`<path d="M-22 40 L-24 92 Q0 104 24 92 L22 40Z" fill="${sg}"/><path d="M-24 88 Q0 104 24 88" fill="none" stroke="${ln}" stroke-width="2" opacity=".5"/>`;
  if(top==='hoodie') h+=`<path d="M-40 92 Q0 120 40 92" fill="none" stroke="#5E0E0E" stroke-width="6"/><path d="M-14 104 V160 M14 104 V160" stroke="#F4F7FA" stroke-width="3"/><circle cx="-14" cy="162" r="4" fill="#F4F7FA"/><circle cx="14" cy="162" r="4" fill="#F4F7FA"/><path d="M-60 200 H60 L50 250 H-50Z" fill="#000" opacity=".12"/>`;
  if(top==='denim') h+=`<path d="M-26 84 L-6 140 L-40 110Z M26 84 L6 140 L40 110Z" fill="#3A5E92" stroke="#1E3458" stroke-width="2"/><path d="M-20 92 L0 130 L20 92" fill="#F4F7FA"/><path d="M-90 170 H-40 M40 170 H90" stroke="#E9A23A" stroke-width="2" stroke-dasharray="4 3"/><circle cx="-60" cy="190" r="3" fill="#C9B07A"/><circle cx="60" cy="190" r="3" fill="#C9B07A"/>`;
+ if(top==='scrubs') h+=`<path d="M-26 84 L0 128 L26 84" fill="none" stroke="#1E6E6E" stroke-width="4"/><rect x="30" y="150" width="34" height="30" rx="4" fill="#1E7E7E"/><path d="M40 150 V140" stroke="#3E8EDE" stroke-width="4"/>`;
+ if(top==='waiter') h+=`<path d="M-26 84 L-6 118 L0 104 L6 118 L26 84" fill="#E9EEF3" stroke="#9AA6B4" stroke-width="2"/><path d="M-10 92 L0 100 L10 92 L10 106 L0 100 L-10 106Z" fill="#1C1F26"/><path d="M-70 170 H70 L66 268 H-66Z" fill="#1C1F26"/><path d="M-70 170 H70" stroke="#3A3F4A" stroke-width="4"/>`;
+ if(top==='black') h+=`<path d="M-30 86 Q0 110 30 86" fill="none" stroke="#0B0B10" stroke-width="4"/>`;
  if(top==='flannel') h+=`<path d="M-26 84 L-4 118 L-30 116Z M26 84 L4 118 L30 116Z" fill="#245A32" stroke="#0B1020" stroke-width="1.5"/><path d="M0 118 V280" stroke="#0B1020" stroke-width="1.5" opacity=".5"/>${[140,180,220].map(y=>`<circle cx="0" cy="${y}" r="3" fill="#E9D27A"/>`).join('')}`;
  if(o.phones) h+=`<path d="M-60 96 Q0 130 60 96" fill="none" stroke="#1C1F26" stroke-width="7"/><rect x="-76" y="84" width="22" height="30" rx="8" fill="#1C1F26"/><rect x="54" y="84" width="22" height="30" rx="8" fill="#1C1F26"/>`;
  // head group
  h+=`<g transform="translate(0 ${(o.full?-2:-20)+nod}) rotate(${tilt} 0 80) scale(0.62)">`;
+ if(o.hair==='long'||o.hair==='bun') h+=o.hair==='long'?`<path d="M-84 -20 Q-96 -110 0 -116 Q96 -110 84 -20 Q92 80 96 150 Q60 170 40 120 L-40 120 Q-60 170 -96 150 Q-92 80 -84 -20Z" fill="${o.hairCol||'#5A3A1E'}"/>`:`<circle cx="0" cy="-118" r="34" fill="${o.hairCol||'#3A2414'}"/>`;
  if(o.hair==='curly') h+=[...Array(22)].map((_,i)=>{const a=Math.PI*(0.95+1.1*i/21), r=88+8*rnd(i); return `<circle cx="${Math.cos(a)*r*0.92}" cy="${-30+Math.sin(a)*r}" r="${22+6*rnd(i+3)}" fill="${o.hairCol||'#1E140E'}"/>`}).join('');
  h+=`<ellipse cx="-74" cy="-6" rx="11" ry="20" fill="${sg}" stroke="${ln}" stroke-width="1.2"/><ellipse cx="74" cy="-6" rx="11" ry="20" fill="${sg}" stroke="${ln}" stroke-width="1.2"/>`;
  h+=`<path d="M-72 -30 Q-74 60 -40 92 Q-18 112 0 112 Q18 112 40 92 Q74 60 72 -30 Q70 -100 0 -104 Q-70 -100 -72 -30Z" fill="${sg}" stroke="${ln}" stroke-width="1.4"/>`;
@@ -29,6 +33,8 @@ function guy(cx,cy,s,t,o={}){const sk=SKIN[o.skin||'light'], sg=`url(#sk_${o.ski
  if(o.freckles) h+=[...Array(14)].map((_,i)=>`<circle cx="${(i%2?1:-1)*(26+20*rnd(i))}" cy="${22+14*rnd(i+5)}" r="1.8" fill="#A0603A" opacity=".55"/>`).join('');
  h+=`<ellipse cx="-40" cy="34" rx="18" ry="11" fill="#E8907A" opacity=".25"/><ellipse cx="40" cy="34" rx="18" ry="11" fill="#E8907A" opacity=".25"/>`;
  if(o.hair==='curly') h+=[...Array(9)].map((_,i)=>`<circle cx="${-62+124*i/8}" cy="${-78+10*Math.abs(i-4)/4+6*rnd(i+9)}" r="${18+5*rnd(i)}" fill="${o.hairCol||'#1E140E'}"/>`).join('');
+ if(o.hair==='long'||o.hair==='bun') h+=`<path d="M-76 -10 Q-84 -100 0 -108 Q84 -100 76 -10 Q70 -56 40 -70 Q10 -50 -30 -66 Q-66 -60 -76 -10Z" fill="${o.hairCol||'#5A3A1E'}"/><path d="M-40 -96 Q0 -112 40 -96" stroke="#fff" stroke-width="5" opacity=".22" fill="none"/>`;
+ if(o.lashes) h+=`<path d="M-46 -12 l-8 -6 M-40 -16 l-5 -8 M46 -12 l8 -6 M40 -16 l5 -8" stroke="#1E140E" stroke-width="3" stroke-linecap="round"/>`;
  if(o.hair==='quiff') h+=`<path d="M-76 -26 Q-86 -96 -30 -112 Q-10 -170 60 -150 Q96 -136 80 -100 Q90 -60 76 -24 Q70 -60 50 -66 Q10 -72 -40 -62 Q-66 -58 -76 -26Z" fill="${o.hairCol||'#E0B040'}" stroke="#7A5A10" stroke-width="1.6"/><path d="M-30 -110 Q10 -150 60 -140 M-20 -96 Q20 -130 66 -118" stroke="#FFF0B0" stroke-width="3" fill="none" opacity=".6"/>`;
  if(o.hair==='bald') h+=`<path d="M-76 -10 Q-80 -40 -70 -50 L-66 -10Z M76 -10 Q80 -40 70 -50 L66 -10Z" fill="${o.hairCol||'#B45A22'}"/><ellipse cx="-20" cy="-80" rx="26" ry="12" fill="#fff" opacity=".35" transform="rotate(-20 -20 -80)"/>`;
  if(o.beard===1) h+=`<path d="M-72 -6 Q-76 64 -40 96 Q0 128 40 96 Q76 64 72 -6 Q66 36 40 44 Q20 50 0 50 Q-20 50 -40 44 Q-66 36 -72 -6Z" fill="${o.beardCol||o.hairCol||'#1E140E'}"/>`;
@@ -49,6 +55,7 @@ function guy(cx,cy,s,t,o={}){const sk=SKIN[o.skin||'light'], sg=`url(#sk_${o.ski
  else if(M.grit) h+=`<rect x="-24" y="58" width="48" height="16" rx="5" fill="#FFF8EE" stroke="#7A3A34" stroke-width="2.6"/><path d="M-24 66 H24 M-12 58 V74 M0 58 V74 M12 58 V74" stroke="#B9A89A" stroke-width="1.4"/>`;
  else if(M.wry) h+=`<path d="M-22 70 Q-4 62 22 60" fill="none" stroke="#7A3A34" stroke-width="3.2" stroke-linecap="round"/>`;
  else {const sm=SM; h+=`<path d="M-24 ${66-4*sm} Q0 ${70+10*sm} 24 ${66-4*sm}" fill="none" stroke="#7A3A34" stroke-width="3.2" stroke-linecap="round"/>${sm>0.5?`<path d="M-16 68 Q0 78 16 68 Q0 74 -16 68Z" fill="#FFF8EE"/>`:''}`;}
+ if(o.lips) h+=`<ellipse cx="0" cy="68" rx="16" ry="6" fill="#C8505A" opacity=".55"/>`;
  const FX=o.fx||[];
  if(FX.includes('blush')||mood==='excited'||mood==='proud') h+=`<ellipse cx="-42" cy="34" rx="16" ry="9" fill="#FF6F7A" opacity=".45"/><ellipse cx="42" cy="34" rx="16" ry="9" fill="#FF6F7A" opacity=".45"/>`;
  if(FX.includes('sweat')){const p=(t*0.9)%1; h+=`<path d="M64 ${-54+40*p} q10 14 0 22 q-10 -8 0 -22Z" fill="#9FD8FF" stroke="#3E8EDE" stroke-width="2" opacity="${1-p*0.6}"/>`;}

@@ -14,13 +14,13 @@ function ARM(name,t){const w=Math.sin(t*9)*12, j=Math.sin(t*22)*8;
   facepalm:{R:{a1:-130,a2:-120},L:{a1:130,a2:120}},
   shrug:{R:{a1:-40,a2:-110},L:{a1:40,a2:110}},
   wave:{R:{a1:-150,a2:-30+w*2},L:null}})[name]||{R:null,L:null}}
-function hand(x,y,ang,s='url(#sk_light)'){ // mitten oriented along forearm (ang deg from vertical-down)
+function hand(x,y,ang,s){s=s||`url(#sk_${window.__sk||'light'})`; // mitten oriented along forearm (ang deg from vertical-down)
  return `<g transform="translate(${x} ${y}) rotate(${-ang})"><ellipse cx="0" cy="8" rx="17" ry="21" fill="${s}" stroke="#7A4A30" stroke-width="2.5"/><ellipse cx="-14" cy="0" rx="7" ry="12" transform="rotate(30 -14 0)" fill="${s}" stroke="#7A4A30" stroke-width="2.2"/><path d="M-6 22 V28 M2 23 V29 M10 21 V26" stroke="#7A4A30" stroke-width="2" opacity=".6"/></g>`}
 function sleeveArm(x1,y1,a1,a2,col,flip){const l=limb(x1,y1,a1,90,a2,80,36,30,col); const r=Math.PI/180, fa=a1+a2;
  const cx=l.x2+(l.x3-l.x2)*0.82, cy=l.y2+(l.y3-l.y2)*0.82;
  return {svg:l.svg+`<path d="M${x1} ${y1} L${l.x2} ${l.y2}" stroke="#fff" stroke-width="5" opacity=".13" stroke-linecap="round"/><circle cx="${l.x2}" cy="${l.y2}" r="15" fill="${col}"/><path d="M${cx-Math.cos(fa*r)*15} ${cy+Math.sin(fa*r)*15} L${cx+Math.cos(fa*r)*15} ${cy-Math.sin(fa*r)*15}" stroke="#0B1020" stroke-width="9" stroke-linecap="round" opacity=".55"/>`+hand(l.x3,l.y3,fa),x3:l.x3+Math.sin(fa*r)*14,y3:l.y3+Math.cos(fa*r)*14}}
 window.__wl=null; window.__fr=null;
-function walker(x,y,s,t,o={}){const q=Object.assign({},TONY,o,{full:1}); const w=o.pose==='walk'?1:0; const p=t*7.5+x*0.01;
+function walker(x,y,s,t,o={}){const q=Object.assign({},TONY,window.HERO||{},o,{full:1}); const JEANS=q.pants||'#2E4A78', JEANS2=q.pants2||'#22385E', SHOE=q.shoe||'#F4F7FA'; const w=o.pose==='walk'?1:0; const p=t*7.5+x*0.01;
  if(w&&window.__wl) window.__wl.push([t,Math.floor(p/Math.PI),Math.round(x)]);
  const st=o.pose==='stand', ph=x*0.05;
  const bob=w?Math.abs(Math.sin(p))*-6:0, sway=w?Math.sin(p)*2:(st?Math.sin(t*1.1+ph)*3:0), br=Math.sin(t*2.4+ph)*1.6;
@@ -36,10 +36,10 @@ function walker(x,y,s,t,o={}){const q=Object.assign({},TONY,o,{full:1}); const w
  }
  h+='</g>';
  h+=`<g transform="translate(${sway*s} ${(bob+br*0.5)*s})">`+guy(x,y,s,t,q);
- const sw=w?Math.sin(p)*30:0, sit=o.pose==='sit';
+ const sw=w?Math.sin(p)*30:0, sit=o.pose==='sit'; window.__sk=q.skin||'light';
  const P=o.gesture?ARM(o.gesture,t):{R:null,L:null};
  const AR=o.armR||P.R||(sit?{a1:16,a2:50}:{a1:-6-sw+Math.sin(t*1.3+ph)*3,a2:-18}), AL=o.armL||P.L||(sit?{a1:-16,a2:-50}:{a1:6+sw-Math.sin(t*1.3+ph)*3,a2:18});
- const sleeve=q.top==='hoodie'?'#C0302A':'#2E6E3E';
+ const sleeve=q.top==='hoodie'?'#C0302A':q.top==='scrubs'?'#2A9A9A':q.top==='waiter'?'#F4F7FA':q.top==='black'?'#23232E':'#2E6E3E';
  const ar=sleeveArm(80,116,-AR.a1,-AR.a2,sleeve), al=sleeveArm(-80,116,-AL.a1,-AL.a2,sleeve);
  h+=`<g transform="translate(${x} ${y}) scale(${s})">${al.svg}${ar.svg}${o.hold?o.hold(ar.x3,ar.y3):''}</g>`;
  h+='</g>';
