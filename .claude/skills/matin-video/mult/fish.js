@@ -189,7 +189,7 @@ FR.stat=t=>{let h=noir(t);
  h+=stamp(180,570,'WEEKS ON A VENTILATOR','#E5322D',pop(t,aw('stat','weeks')-0.1,0.3),-4,17);
  return h};
 FR.steps=t=>{let h=noir(t);
- const C=[[aw('steps','one')-0.1,'1','🚫 NO FISH FROM','RANDOM SELLERS','#E5322D'],[aw('steps','two')-0.1,'2','🔪 GUT IT FIRST','🧊 KEEP IT ICE COLD','#3E8EDE'],[aw('steps','three')-0.1,'3','🚑 DOUBLE VISION?','CALL 911 NOW','#2FA866']];
+ const C=[[aw('steps','one')-0.1,'1','🚫 NO FISH FROM','RANDOM SELLERS','#E5322D'],[aw('steps','two')-0.1,'2','🔪 GUT IT FIRST','🧊 KEEP IT ICE COLD','#3E8EDE'],[aw('steps','three',1)-0.1,'3','🚑 DOUBLE VISION?','CALL 911 NOW','#2FA866']];
  C.forEach((c,i)=>{const k=pop(t,c[0],0.3); if(k<=0) return; const y=190+i*96;
   h+=`<g opacity="${k}" transform="translate(180 ${y}) scale(${0.6+0.4*eob(k)}) rotate(${i%2?2:-2})" filter="url(#drop)"><rect x="-155" y="-38" width="310" height="76" rx="16" fill="#fff" stroke="${c[4]}" stroke-width="4"/><circle cx="-122" cy="0" r="24" fill="${c[4]}"/>${T(-122,10,c[1],28,'#fff')}${T(16,-6,c[2],17,'#0B1020')}${T(16,22,c[3],17,c[4])}</g>`;});
  const tsl=aw('steps','sleep')-0.1, ks=pop(t,tsl,0.3);
