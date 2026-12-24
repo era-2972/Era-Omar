@@ -1,0 +1,72 @@
+{
+ "name": "fish-short",
+ "lang": "en",
+ "audio": ".matin/fish-short/voice.wav",
+ "page": "fastshort.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.19,
+  "gap": 0.2,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "text": "Are you *kidding me?* Dried fish can hide one of the *deadliest toxins* on Earth. And people buy it *off the street,* no checks.",
+   "act": "hook"
+  },
+  {
+   "text": "This toxin has *no taste* and *no smell.* The fish looks totally *normal.*",
+   "act": "nosmell"
+  },
+  {
+   "text": "Meet the hitman: *Clostridium botulinum.* No evidence. Works for *free.*",
+   "act": "killer"
+  },
+  {
+   "text": "Its spores sleep in river *mud.* A fish swallows them with the silt. Taxi's *here.* Next stop: *you.*",
+   "act": "taxi"
+  },
+  {
+   "text": "If the fish isn't gutted, it gets salted and dried *whole.* Inside, it's dark, and there's *no air.* The perfect *ambush.*",
+   "act": "ambush"
+  },
+  {
+   "text": "The spores wake up and brew toxin. Silent. *No smell. No taste. No evidence.*",
+   "act": "toxin"
+  },
+  {
+   "text": "Salt? Not always enough. Drying? Doesn't kill the *spores.* Sniff test? *Useless.*",
+   "act": "salt"
+  },
+  {
+   "text": "You wanted a fish with your beer. You got a *hitman.* And you *paid* for it.",
+   "act": "receipt"
+  },
+  {
+   "text": "Real case. New York, 1987. A man and his son ate salt-cured whitefish that was never gutted. Both got *botulism.* Same fish in Israel: six more sick, one *died.*",
+   "act": "case"
+  },
+  {
+   "text": "The toxin shuts down the nerves to your muscles. First, *double vision.* Then it's hard to *swallow.* Then, hard to *breathe.*",
+   "act": "body"
+  },
+  {
+   "text": "With treatment, most people survive. But it can mean *weeks* on a ventilator.",
+   "act": "stat"
+  },
+  {
+   "text": "Three rules. One: skip home-cured fish from *random sellers.* Two: if you cure fish, *gut it first,* and keep it *ice cold.* Three: double vision or trouble swallowing? Call *nine one one.* Don't sleep it off.",
+   "act": "steps"
+  },
+  {
+   "text": "Send this to the friend who says, we've *always* eaten it. And *subscribe!*",
+   "act": "end"
+  }
+ ]
+}
