@@ -1,0 +1,61 @@
+{
+ "name": "veins-short",
+ "lang": "en",
+ "audio": ".matin/veins-short/voice.wav",
+ "page": "fastshort.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.12,
+  "gap": 0.24,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "text": "Why do veins *bulge* like this? Because your blood has to climb *uphill,* from your feet to your heart.",
+   "act": "hook",
+   "pause": 0.25
+  },
+  {
+   "text": "Your calf is a *second heart.* Every step squeezes the veins and pushes blood *up.*",
+   "act": "pump",
+   "pause": 0.25
+  },
+  {
+   "text": "Tiny *one-way doors* inside snap shut, so it can't fall back.",
+   "act": "valves",
+   "pause": 0.25
+  },
+  {
+   "text": "When those doors get *weak,* blood pools, and the vein stretches and *twists.* That's a *varicose vein.*",
+   "act": "broken",
+   "pause": 0.25
+  },
+  {
+   "text": "Standing still, ankle vein pressure is about *three times* higher than when you walk.",
+   "act": "stand",
+   "pause": 0.25
+  },
+  {
+   "text": "Age, pregnancy, genes, extra weight, long hours standing. About *one in four* U.S. adults have them.",
+   "act": "risk",
+   "pause": 0.25
+  },
+  {
+   "text": "So *walk,* raise your legs, ask about compression socks, and get pain or swelling *checked.*",
+   "act": "help",
+   "pause": 0.25
+  },
+  {
+   "text": "*Subscribe* to XRAY Lab for more real science!",
+   "act": "end",
+   "pause": 2.4
+  }
+ ],
+ "fast_sfx": true
+}

@@ -139,3 +139,65 @@ window.draw=function(t){
  $('#flash').style.opacity=act==='hook'?0.7*(1-clamp(ta/0.15)):0.3*(1-clamp(ta/0.12));
  rBar(t,act);
 };
+// ===== VEINS short =====
+const RH_VEIN={hook:'WHY DO VEINS<br>*BULGE?* 🦵',pump:'YOUR CALF =<br>*2ND HEART* 💪',valves:'ONE-WAY<br>*DOORS* 🚪',broken:'**WEAK DOORS**<br>= VARICOSE',stand:'STANDING<br>*≈ 3× PRESSURE*',risk:'WHO GETS<br>*THEM?* 🤔',help:'WHAT<br>*HELPS* ✅',end:''};
+const VR={};
+function vdefs(){return `<defs><linearGradient id="vSkin" x1="0" x2="1"><stop offset="0" stop-color="#C98A68"/><stop offset=".35" stop-color="#F2C2A0"/><stop offset=".7" stop-color="#E8AE8A"/><stop offset="1" stop-color="#A86A4A"/></linearGradient>
+<linearGradient id="vIn" x1="0" x2="1"><stop offset="0" stop-color="#5A0A14"/><stop offset=".5" stop-color="#B0182A"/><stop offset="1" stop-color="#5A0A14"/></linearGradient>
+<linearGradient id="vMus" x1="0" x2="1"><stop offset="0" stop-color="#6E1018"/><stop offset=".5" stop-color="#D8404A"/><stop offset="1" stop-color="#6E1018"/></linearGradient>
+<linearGradient id="vXr" x1="0" x2="1"><stop offset="0" stop-color="#3EC8FF" stop-opacity=".55"/><stop offset=".5" stop-color="#9EE8FF" stop-opacity=".18"/><stop offset="1" stop-color="#3EC8FF" stop-opacity=".55"/></linearGradient>
+<radialGradient id="rbc" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8A0A16"/><stop offset=".55" stop-color="#C81E2E"/><stop offset="1" stop-color="#E8404A"/></radialGradient>
+<filter id="glw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`}
+const rbcell=(x,y,s,r=0,o=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" opacity="${o}"><ellipse rx="10" ry="7" fill="url(#rbc)"/><ellipse rx="4.5" ry="3" fill="#8A0A16" opacity=".7"/></g>`;
+function legSkin(t,bulge){ // close-up calf with bulging veins
+ let h=`<rect width="360" height="640" fill="#1A1420"/><path d="M60 -10 Q40 200 70 360 Q90 520 120 650 H260 Q300 520 300 360 Q320 180 290 -10Z" fill="url(#vSkin)"/><path d="M120 -10 Q100 200 130 380" stroke="#fff" stroke-width="18" opacity=".1" fill="none"/>`;
+ const V=[{x:150,f:0.018,a:22,ph:0.3,w:1},{x:226,f:0.024,a:16,ph:2.1,w:0.8}];
+ const vpath=(v,y0,y1)=>{let d=''; for(let y=y0;y<=y1;y+=12){const x=v.x+Math.sin(y*v.f+v.ph)*v.a*(0.5+bulge)+Math.sin(y*0.09+v.ph)*5*bulge; d+=(y===y0?'M':' L')+x.toFixed(1)+' '+y;} return d};
+ const drawV=(d,w)=>`<path d="${d}" stroke="#23356E" stroke-width="${w+5}" fill="none" stroke-linecap="round" opacity=".45"/><path d="${d}" stroke="#4E66B8" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#B8C6F4" stroke-width="${Math.max(1.5,w*0.28)}" fill="none" stroke-linecap="round" opacity=".55" transform="translate(${-w*0.22} 0)"/>`;
+ // small branches
+ [[150,180,100,250],[226,330,280,420],[150,420,200,500],[226,120,270,60]].forEach(([x1,y1,x2,y2],k)=>{h+=drawV(`M${x1} ${y1} Q${(x1+x2)/2+10} ${(y1+y2)/2-14} ${x2} ${y2}`,3+2*bulge)});
+ V.forEach((v,i)=>{const w=(7+9*bulge)*v.w+1.5*Math.sin(t*2+i); h+=drawV(vpath(v,-10,660),w);
+  for(let k=0;k<5;k++){const y=90+k*120+i*50, x=v.x+Math.sin(y*v.f+v.ph)*v.a*(0.5+bulge); const r=(6+10*bulge)*v.w*(0.7+0.5*rnd(k+i*7)); h+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.5}" fill="#4E66B8" stroke="#23356E" stroke-width="2" opacity="${bulge}"/><ellipse cx="${x-r*0.35}" cy="${y-r*0.4}" rx="${r*0.35}" ry="${r*0.6}" fill="#B8C6F4" opacity="${0.5*bulge}"/>`;}});
+ return h+`<rect width="360" height="640" fill="url(#cineV)"/>`}
+function legXray(t,o={}){ // full leg x-ray with vein and rising cells
+ let h=rlab(t)+`<g filter="url(#glw)"><path d="M108 110 Q100 300 124 420 Q134 500 126 556 Q112 596 70 610 Q60 626 90 630 H206 Q222 600 210 548 Q204 470 220 404 Q246 280 244 110Z" fill="url(#vXr)" stroke="#7FDBFF" stroke-width="2.5"/></g>`;
+ h+=`<path d="M170 120 L166 400 M190 404 L186 560" stroke="#E8F6FF" stroke-width="10" stroke-linecap="round" opacity=".7"/><ellipse cx="176" cy="402" rx="16" ry="11" fill="#E8F6FF" opacity=".7"/>`;
+ const vp=y=>156+Math.sin(y*0.02)*8+(y>440?(y-440)*-0.1:0); let d='M'+vp(580)+' 580'; for(let y=580;y>=120;y-=20) d+=` L${vp(y)} ${y}`;
+ h+=`<path d="${d}" stroke="#5A0A14" stroke-width="16" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#D8303E" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+ const sp=o.speed==null?1:o.speed; for(let i=0;i<14;i++){const u=((t*0.25*sp+i/14)%1+1)%1, y=580-u*460; h+=rbcell(vp(y),y,0.6,u*200);}
+ if(o.heart) h+=`<g transform="translate(180 110) scale(${1+0.08*Math.max(0,Math.sin(t*7))})" filter="url(#glw)"><path d="M0 22 C-34 -4 -22 -30 0 -14 C22 -30 34 -4 0 22Z" fill="#E5322D"/></g>`;
+ return h}
+function veinTube(t,o={}){const W=o.w||64, tw=o.twist||0, flow=o.flow==null?1:o.flow, Y0=150, Y1=470;
+ const cx=y=>180+Math.sin(y*0.025+t*0.5)*tw*20; let L='',R='';
+ for(let y=Y0;y<=Y1;y+=10){const ww=W/2*(1+(o.pool||0)*0.6*Math.max(0,Math.sin((y-Y0)/(Y1-Y0)*Math.PI*2+0.6))); L+=(y===Y0?'M':' L')+(cx(y)-ww)+' '+y; R=' L'+(cx(y)+ww)+' '+y+R;}
+ let h='';
+ if(o.mus!=null){const sq=o.mus; h+=`<path d="M0 130 Q${250+50*sq} 310 0 490 Z" fill="url(#vMus)"/><path d="M360 130 Q${110-50*sq} 310 360 490 Z" fill="url(#vMus)"/>`; for(let i=0;i<6;i++) h+=`<path d="M0 ${170+i*50} Q${70-16*sq} ${190+i*50} 0 ${210+i*50}" stroke="#F2808A" stroke-width="1.5" fill="none" opacity=".5"/><path d="M360 ${170+i*50} Q${290+16*sq} ${190+i*50} 360 ${210+i*50}" stroke="#F2808A" stroke-width="1.5" fill="none" opacity=".5"/>`;}
+ h+=`<path d="${L}${R} Z" fill="url(#vIn)" stroke="#7A5AE0" stroke-width="5" filter="url(#glw)"/>`;
+ for(let i=0;i<26;i++){const u=((t*0.18*flow+i/26)%1+1)%1, y=Y1-u*(Y1-Y0); const x=cx(y)+(rnd(i)-0.5)*W*0.6; h+=rbcell(x,y,0.9,u*300+i*30);}
+ if(o.valves){for(const vy of [220,330,440]){const ww=W/2; const gap=o.valves==='broken'?ww*0.55:(o.vopen!=null?o.vopen:0)*ww*0.7; const c=cx(vy);
+  h+=`<path d="M${c-ww} ${vy+24} Q${c-ww*0.4} ${vy+8} ${c-gap-2} ${vy-14}" stroke="#F4E6FF" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${c+ww} ${vy+24} Q${c+ww*0.4} ${vy+8} ${c+gap+2} ${vy-14}" stroke="#F4E6FF" stroke-width="6" fill="none" stroke-linecap="round"/>`;}}
+ return h}
+VR.hook=t=>{const tu=aw('hook','because')-0.1; if(t<tu){const b=clamp(t/1.2); let h=`<g transform="translate(180 330) scale(${1.15-0.1*b}) translate(-180 -330)">`+legSkin(t,b)+`</g>`; return h+stamp(180,560,'❓ WHY?','#E5322D',pop(t,0.4,0.3),-6,30)}
+ let h=legXray(t,{heart:pop(t,aw('hook','heart')-0.2,0.3)>0}); h+=big(t,tu+0.4,280,330,'⬆️ UPHILL','#3E8EDE','#fff',4,20)+big(t,aw('hook','feet')-0.1,90,560,'🦶 FEET','#0B1020','#fff',-3,16)+big(t,aw('hook','heart')-0.1,280,160,'❤️ HEART','#E5322D','#fff',3,16); return h};
+VR.pump=t=>{const sq=Math.max(0,Math.sin(t*3.2)); let h=rlab(t)+veinTube(t,{w:60,mus:sq,flow:0.4+2.2*sq,valves:1,vopen:sq});
+ h+=`<g transform="translate(300 ${590-20*sq})" filter="url(#drop)">${T(0,0,'👟',40,'#fff')}</g>`+big(t,aw('pump','second')-0.1,180,560,'💪 CALF PUMP','#E5322D','#fff',-3,20); return h};
+VR.valves=t=>{const ph=(t*1.4)%2, open=ph<1?Math.sin(ph*Math.PI):0; let h=rlab(t)+veinTube(t,{w:80,flow:open>0.1?1.6:-0.05,valves:1,vopen:open});
+ h+=big(t,aw('valves','oneway')-0.1,180,560,open>0.1?'🔓 OPEN ⬆️':'🔒 CLOSED','#0B1020',open>0.1?'#7CFF6B':'#FF4B45',-2,20); return h};
+VR.broken=t=>{const tw=aw('broken','weak')-0.1, tt=aw('broken','twists')-0.1, tv=aw('broken','varicose')-0.1; const k=clamp((t-tw)/2.5), k2=clamp((t-tt)/1.5);
+ let h=rlab(t)+veinTube(t,{w:80+50*k,flow:t>tw?-0.35:1,valves:'broken',twist:2.2*k2,pool:k}); h+=big(t,tw,90,200,'💔 LEAKY DOORS','#E5322D','#fff',-4,16)+big(t,aw('broken','pools')-0.1,270,240,'⬇️ BLOOD POOLS','#0B1020','#FF4B45',4,16)+stamp(180,560,'VARICOSE VEIN','#7A5AE0',pop(t,tv,0.35),-5,24); return h};
+VR.stand=t=>{const tw=aw('stand','walk')-0.2, walking=t>tw; let h=rk(430);
+ h+=tonyV(110,200,0.6,t,{pose:walking?'walk':'stand',mood:walking?'happy':'tired'});
+ const ang=walking?lerp(70,-40,eio(clamp((t-tw)/0.8))):lerp(-40,70,eio(clamp((t-A.stand.t0-0.3)/1.0)));
+ h+=`<g transform="translate(270 270)" filter="url(#drop)"><circle r="62" fill="#0B1020" stroke="#fff" stroke-width="4"/><path d="M-48 20 A52 52 0 0 1 48 20" stroke="url(#ucl)" stroke-width="0" fill="none"/><path d="M-44 26 A50 50 0 0 1 -10 -46" stroke="#2FA866" stroke-width="10" fill="none"/><path d="M-10 -46 A50 50 0 0 1 30 -38" stroke="#FFD84A" stroke-width="10" fill="none"/><path d="M30 -38 A50 50 0 0 1 46 26" stroke="#E5322D" stroke-width="10" fill="none"/><g transform="rotate(${ang})"><path d="M0 6 L-4 0 L0 -46 L4 0Z" fill="#fff"/></g><circle r="7" fill="#fff"/>${T(0,44,'ANKLE',11,'#9fb0e0')}</g>`;
+ h+=big(t,A.stand.t0+0.5,270,370,walking?'🚶 WALKING: LOW':'🧍 STANDING: HIGH',walking?'#2FA866':'#E5322D','#fff',-3,15); return h};
+VR.risk=t=>{let h=rlab(t); const L=[['age','🎂','AGE'],['pregnancy','🤰','PREGNANCY'],['genes','🧬','GENES'],['extra','⚖️','EXTRA WEIGHT'],['long','🧍','STANDING ALL DAY']];
+ L.forEach((c,i)=>{const k=pop(t,aw('risk',c[0])-0.1,0.3); if(k<=0) return; const x=i%2?250:110, y=170+Math.floor(i/2)*92+(i===4?0:0); const xx=i===4?180:x;
+  h+=`<g opacity="${k}" transform="translate(${xx} ${y}) scale(${0.6+0.4*eob(k)})" filter="url(#drop)"><rect x="-74" y="-36" width="148" height="72" rx="14" fill="#fff" stroke="#E5322D" stroke-width="3"/>${T(0,-2,c[1],26,'#000')}${T(0,26,c[2],11,'#0B1020')}</g>`;});
+ return h+stamp(180,580,'1 IN 4 U.S. ADULTS','#E5322D',pop(t,aw('risk','one')-0.1,0.35),-4,22)};
+VR.help=t=>{let h=rk(430); const tr=aw('help','raise')-0.1, tc=aw('help','compression')-0.1, tp=aw('help','pain')-0.1;
+ const walk=t<tr; h+=tonyV(100,200,0.58,t,{pose:walk?'walk':'stand',mood:'happy',gesture:walk?null:'point'});
+ const cards=[[A.help.t0+0.3,'🚶 WALK'],[tr,'🦵 LEGS UP'],[tc,'🧦 COMPRESSION'],[tp,'🩺 PAIN? → DOCTOR']];
+ cards.forEach((c,i)=>{h+=big(t,c[0],262,190+i*62,(i===3?'':'✅ ')+c[1],i===3?'#E5322D':'#2FA866','#fff',i%2?3:-3,15)}); return h};
+VR.end=t=>{let h=legXray(t,{heart:1,speed:1.4})+stamp(180,560,'✅ KEEP MOVING','#2FA866',1,-4,24); h+=`<rect width="360" height="640" fill="#0B1020" opacity="${0.72*pop(t,aw('end','more')+0.1,0.3)}"/>`; return h};
+const _vSetup=window.setup; window.setup=function(d){_vSetup(d); if(d.scenes.some(s=>s.act==='valves')){RH=RH_VEIN; for(const k in R) delete R[k]; Object.assign(R,VR); const v=$('#v defs'); if(v&&!v.dataset.vn){v.dataset.vn=1; v.insertAdjacentHTML('beforeend',vdefs().replace(/^<defs>|<\/defs>$/g,''));}
+ $('#disc').innerHTML='Animated illustration, not medical advice. Sources: NIH NHLBI (varicose veins: causes &amp; risk factors); Hamdan, JAMA 2012 (~23% of U.S. adults); physiology textbooks (calf muscle pump, ambulatory venous pressure).';}};
