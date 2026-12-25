@@ -1,0 +1,60 @@
+{
+ "name": "juice-short",
+ "lang": "en",
+ "audio": ".matin/juice-short/voice.wav",
+ "page": "fastshort.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.04,
+  "gap": 0.25,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "text": "One orange has fiber, vitamin C and potassium. Squeeze it into juice, and one of them *disappears.* Guess which?",
+   "act": "hook"
+  },
+  {
+   "text": "Your juicer works like a *filter.* Most of the fiber goes straight into the *trash.*",
+   "act": "juicer"
+  },
+  {
+   "text": "But the sugar *stays.* One glass takes about *three oranges.* That's around *twenty-one grams* of sugar. About *five teaspoons.*",
+   "act": "sugar"
+  },
+  {
+   "act": "full",
+   "text": "And without fiber, juice won't keep you *full.* An orange takes a few minutes to eat. A glass is gone in *ten seconds.*"
+  },
+  {
+   "text": "Fiber is like a *speed bump* for sugar. Without it, sugar hits your blood like a *rocket.*",
+   "act": "speed"
+  },
+  {
+   "text": "Your pancreas rushes out *insulin,* the key that lets sugar into your cells. Every single day, that's a lot of *extra work.*",
+   "act": "insulin"
+  },
+  {
+   "text": "A Harvard study followed about *one hundred eighty-seven thousand* people. Whole fruit was linked to *lower* type two diabetes risk. Juice, to *higher* risk.",
+   "act": "study"
+  },
+  {
+   "act": "who",
+   "text": "No sugar added? Doesn't matter. The World Health Organization counts juice sugar as *free sugar,* the same group as the sugar in *soda.*"
+  },
+  {
+   "text": "Sugar-wise, a glass of juice is close to a glass of *cola.* Twenty-one grams versus twenty-six. But cola is the *bad guy,* and juice is *healthy?*",
+   "act": "cola"
+  },
+  {
+   "text": "Want the benefits? Eat the orange *whole.* Send this to a juice lover, and *subscribe* for more!",
+   "act": "end"
+  }
+ ]
+}
