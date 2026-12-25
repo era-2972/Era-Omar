@@ -54,7 +54,8 @@
   },
   {
    "text": "Want the benefits? Eat the orange *whole.* Send this to a juice lover, and *subscribe* for more!",
-   "act": "end"
+   "act": "end",
+   "pause": 2.6
   }
  ]
 }
