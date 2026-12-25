@@ -1,0 +1,53 @@
+{
+ "name": "alcohol-short",
+ "lang": "en",
+ "audio": ".matin/alcohol-short/voice.wav",
+ "page": "fastshort.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.08,
+  "gap": 0.25,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "text": "One drink in, and you feel *funnier.* But alcohol is already switching off your brain. Floor by floor, *top to bottom.*",
+   "act": "hook"
+  },
+  {
+   "text": "Stage one. Alcohol slows your *frontal cortex,* the part in charge of self-control. That's why you're suddenly brave, loud, and ready to text your *ex* at two A M. You're not funnier. Your *brakes* are off.",
+   "act": "stage1"
+  },
+  {
+   "text": "Stage two. It hits your *cerebellum,* your balance center. Your feet go the wrong way, your words get *slurred,* and your reactions slow way down.",
+   "act": "stage2"
+  },
+  {
+   "text": "Meanwhile, your liver turns alcohol into *acetaldehyde,* a toxic chemical. And it clears only about *one drink an hour.*",
+   "act": "liver"
+  },
+  {
+   "text": "Stage three is the dangerous one. Alcohol reaches your *brain stem,* which runs breathing and heart rate. A person can pass out and *stop breathing.* That's alcohol *poisoning.*",
+   "act": "stage3"
+  },
+  {
+   "text": "If someone won't wake up, or breathes slowly, call *nine one one.* Don't let them sleep it off.",
+   "act": "help"
+  },
+  {
+   "text": "And the morning after? You're *dehydrated,* your head pounds, and your body is still clearing the *toxins.*",
+   "act": "hangover"
+  },
+  {
+   "text": "Send this to the friend who says, I know my *limit.* And *subscribe* for more!",
+   "act": "end",
+   "pause": 2.6
+  }
+ ]
+}

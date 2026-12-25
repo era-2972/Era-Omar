@@ -39,7 +39,7 @@ function walker(x,y,s,t,o={}){const q=Object.assign({},TONY,window.HERO||{},o,{f
  const sw=w?Math.sin(p)*30:0, sit=o.pose==='sit'; window.__sk=q.skin||'light';
  const P=o.gesture?ARM(o.gesture,t):{R:null,L:null};
  const AR=o.armR||P.R||(sit?{a1:16,a2:50}:{a1:-6-sw+Math.sin(t*1.3+ph)*3,a2:-18}), AL=o.armL||P.L||(sit?{a1:-16,a2:-50}:{a1:6+sw-Math.sin(t*1.3+ph)*3,a2:18});
- const sleeve=q.top==='hoodie'?'#C0302A':q.top==='scrubs'?'#2A9A9A':q.top==='waiter'?'#F4F7FA':q.top==='black'?'#23232E':'#2E6E3E';
+ const sleeve=q.top==='hoodie'?'#C0302A':q.top==='scrubs'?'#2A9A9A':q.top==='waiter'?'#F4F7FA':q.top==='black'?'#23232E':q.top==='teal'?'#1FA6A0':'#2E6E3E';
  const ar=sleeveArm(80,116,-AR.a1,-AR.a2,sleeve), al=sleeveArm(-80,116,-AL.a1,-AL.a2,sleeve);
  h+=`<g transform="translate(${x} ${y}) scale(${s})">${al.svg}${ar.svg}${o.hold?o.hold(ar.x3,ar.y3):''}</g>`;
  h+='</g>';
