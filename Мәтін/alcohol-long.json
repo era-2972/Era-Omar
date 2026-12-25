@@ -1,0 +1,223 @@
+{
+ "name": "alcohol-long",
+ "lang": "en",
+ "audio": ".matin/alcohol-long/voice.wav",
+ "page": "alclong.html",
+ "vw": 640,
+ "vh": 360,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 0.94,
+  "gap": 0.28,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "text": "This is Alex. Tonight, he's having a few drinks with friends. One drink in, and he feels *funnier,* braver, maybe even smarter. But inside his head, something else is happening. Alcohol is switching his brain off, floor by floor, from the *top* down.",
+   "act": "hook",
+   "k": 0
+  },
+  {
+   "text": "Today we follow one night out, drink by drink. What happens in his brain, his liver, his sleep, and why the next morning feels like *that.* Only real science, from the National Institutes of Health and the C D C.",
+   "act": "hook",
+   "k": 1
+  },
+  {
+   "text": "And stay to the end, because one of these myths, almost everyone *believes.* We'll also cover why your friend seems fine after the same drinks, and why some people turn *red.* Hit subscribe, and let's pour the first one.",
+   "act": "hook",
+   "k": 2,
+   "pause": 1.6
+  },
+  {
+   "text": "First, what counts as one drink? In the U S, a standard drink has about *fourteen grams* of pure alcohol. That's a twelve ounce beer, a five ounce glass of wine, or one and a half ounces of liquor, like one shot.",
+   "act": "drink",
+   "k": 0
+  },
+  {
+   "text": "So a big cocktail, or a strong craft beer, can be *two or three* drinks in one glass. Alex doesn't know that yet. He thinks he's had one. His body is already counting *more.*",
+   "act": "drink",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Minute one. Alcohol is a tiny molecule. It doesn't need to be digested. About *twenty percent* soaks right through his stomach wall. The rest rushes into the small intestine, and from there, straight into his *blood.*",
+   "act": "absorb",
+   "k": 0
+  },
+  {
+   "text": "Within minutes, it reaches every organ, including the brain. Food in the stomach *slows* this down, which is why drinking on an empty stomach hits so much faster. Alex skipped dinner. *Bad idea.*",
+   "act": "absorb",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Stage one. The first floor to go dark is the top one: the *frontal cortex.* That's the part of your brain that plans, judges, and says, maybe don't do that. Alcohol slows it down.",
+   "act": "s1",
+   "k": 0
+  },
+  {
+   "text": "At the same time, the brain releases a little *dopamine,* the reward chemical. So Alex feels good, loud, and confident. He's laughing at everything. He's thinking about texting his *ex.*",
+   "act": "s1",
+   "k": 1
+  },
+  {
+   "text": "Here's the trick. Alcohol isn't a stimulant. It's a *depressant.* It slows the brain down. Alex isn't funnier. His *brakes* are just turning off.",
+   "act": "s1",
+   "k": 2,
+   "pause": 1.6
+  },
+  {
+   "text": "Now look at Alex's face. It's getting *red,* and he feels warm. Alcohol widens the blood vessels in the skin, so warm blood rushes to the surface. But that warm feeling is a trick. He's actually *losing* body heat.",
+   "act": "body",
+   "k": 0
+  },
+  {
+   "text": "That's why drinking outside in the cold is so dangerous. People feel cozy while their body temperature *drops.* And some people turn bright red after just one drink. That's often because their body breaks down *acetaldehyde* too slowly. It's especially common in people of *East Asian* descent.",
+   "act": "body",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Wait, why does his friend Sam seem totally fine after the same drinks? Because the same amount of alcohol hits people *differently.* Body size matters. A smaller body means the alcohol is less *diluted.*",
+   "act": "differ",
+   "k": 0
+  },
+  {
+   "text": "Women, on average, have less water in their bodies than men of the same weight, so the same drink gives a *higher* blood alcohol level. Drinking fast, drinking on an empty stomach, and some *medications* make it hit harder too. So matching your friend drink for drink is a *bad* plan.",
+   "act": "differ",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Stage two. A few more drinks, and alcohol reaches the *cerebellum,* at the back of the brain. It controls balance and coordination. Now Alex's feet go the wrong way, and his words start to *slur.*",
+   "act": "s2",
+   "k": 0
+  },
+  {
+   "text": "His reaction time slows down too. In most of the U S, the legal limit for driving is a blood alcohol level of *zero point zero eight* percent. But skills like judgment and reaction time start slipping well *before* that.",
+   "act": "s2",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Then comes the part Alex won't remember. Deep inside the brain is the *hippocampus,* the memory recorder. At high levels, alcohol can stop it from saving new memories. That's a *blackout.*",
+   "act": "memory",
+   "k": 0
+  },
+  {
+   "text": "He's still walking and talking. His friends think he's fine. But tomorrow, there will be a *hole* in the night. Blackouts are a warning sign that he drank a dangerous amount.",
+   "act": "memory",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Meanwhile, his liver is working overtime. First, an enzyme turns alcohol into *acetaldehyde,* a toxic chemical. Then a second enzyme turns that into *acetate,* which the body can use.",
+   "act": "liver",
+   "k": 0
+  },
+  {
+   "text": "But there's a speed limit. The liver clears roughly *one standard drink per hour.* That's it. Coffee won't speed it up. A cold shower won't speed it up. Only *time* does.",
+   "act": "liver",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Stage three is the dangerous one. If Alex keeps drinking faster than his liver can keep up, alcohol reaches the *brain stem.* That's the bottom floor. It runs the things you never think about: *breathing,* heart rate, body temperature, and the gag reflex.",
+   "act": "s3",
+   "k": 0
+  },
+  {
+   "text": "When the brain stem slows down, a person can pass out, *stop breathing,* or choke on vomit. And here's the scary part: blood alcohol can keep *rising* even after someone passes out, because alcohol is still being absorbed.",
+   "act": "s3",
+   "k": 1
+  },
+  {
+   "text": "This is alcohol *poisoning.* It's not just being very drunk. It's a medical emergency. According to the C D C, it kills an average of about *six people* in the U S every single day.",
+   "act": "s3",
+   "k": 2,
+   "pause": 1.6
+  },
+  {
+   "text": "So, how do you know? Watch for confusion, vomiting, seizures, slow or irregular *breathing,* pale or bluish skin, a low body temperature, or someone who *can't be woken up.*",
+   "act": "help",
+   "k": 0
+  },
+  {
+   "text": "If you see that, call *nine one one.* Don't let them sleep it off. Don't leave them alone. If they're lying down, turn them on their *side,* so they don't choke. You won't get them in trouble. You might save their *life.*",
+   "act": "help",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Let's say Alex makes it home. Alcohol helps him fall asleep *fast.* But it's fake sleep. As his body clears the alcohol in the second half of the night, his sleep gets lighter, and he loses deep dreaming sleep, called *R E M.*",
+   "act": "sleep",
+   "k": 0
+  },
+  {
+   "text": "He wakes up at four A M, thirsty, and can't fall back asleep. Eight hours in bed, but his brain barely *rested.* Alcohol also relaxes the muscles in his throat, so he *snores* louder, and his breathing at night gets worse. His roommate noticed.",
+   "act": "sleep",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Morning. The hangover. Why does it feel this bad? Reason one: alcohol blocks a hormone that tells your kidneys to *save* water. So he peed it all out. Now he's *dehydrated,* with a pounding headache.",
+   "act": "hangover",
+   "k": 0
+  },
+  {
+   "text": "Reason two: leftover *acetaldehyde* and inflammation. Reason three: bad sleep. And reason four: darker drinks like whiskey or red wine have more *congeners,* byproducts that can make hangovers worse.",
+   "act": "hangover",
+   "k": 1
+  },
+  {
+   "text": "There's no magic cure. Water, food, rest, and time. That's the real hangover *recipe.*",
+   "act": "hangover",
+   "k": 2,
+   "pause": 1.6
+  },
+  {
+   "text": "Now, the myths. Myth one: coffee sobers you up. *False.* Coffee can make you feel more awake, but your blood alcohol stays the same. You're just a wide-awake *drunk* person.",
+   "act": "myths",
+   "k": 0
+  },
+  {
+   "text": "Myth two: beer before liquor, never sicker. *False.* What matters is how *much* alcohol you drink, and how fast, not the order.",
+   "act": "myths",
+   "k": 1
+  },
+  {
+   "text": "And myth three, the one almost everyone believes: I can hold my liquor. People with high tolerance *feel* less drunk. But their blood alcohol is just as high, and the damage to their body is *the same.* Feeling fine doesn't mean you *are* fine.",
+   "act": "myths",
+   "k": 2,
+   "pause": 1.6
+  },
+  {
+   "text": "And over years? Heavy drinking is linked to liver disease, high blood pressure, heart problems, and several types of *cancer.* The World Health Organization says when it comes to cancer, there's no level of drinking that is completely *safe.*",
+   "act": "longterm",
+   "k": 0
+  },
+  {
+   "text": "If adults choose to drink, U S guidelines say: up to *one* drink a day for women, up to *two* for men. And less is better. Zero is fine too.",
+   "act": "longterm",
+   "k": 1,
+   "pause": 1.6
+  },
+  {
+   "text": "Quick recap. Alcohol is a depressant. It shuts the brain down from the top: first your *brakes,* then your balance, then your memory, and finally, the brain stem that keeps you *breathing.* Your liver clears one drink an hour, and nothing speeds it up. And if someone can't wake up, call *nine one one.*",
+   "act": "recap",
+   "k": 0,
+   "pause": 1.6
+  },
+  {
+   "text": "If you learned something, hit like, and send this to the friend who says, I know my limit. And subscribe to XRAY Lab for more real science!",
+   "act": "end",
+   "k": 0,
+   "pause": 2.4
+  }
+ ],
+ "fast_sfx": true
+}

@@ -49,7 +49,7 @@ function brain3(x,y,s,t,o={}){const off=o.off||[0,0,0], hl=o.hl;
  [[-80,-40,-40,-70,0,-60],[-60,0,-20,-30,20,-10],[10,-80,40,-50,80,-60],[30,-10,60,-30,90,-10],[-100,0,-70,10,-40,0]].forEach(p=>{h+=`<path d="M${p[0]} ${p[1]} Q${p[2]} ${p[3]} ${p[4]} ${p[5]}" stroke="#B85A7A" stroke-width="3" fill="none" stroke-linecap="round"/>`;});
  h+=`<path d="M-60 -60 Q-40 -76 -20 -70" stroke="#fff" stroke-width="5" opacity=".4" fill="none" stroke-linecap="round"/></g>`;
  // highlight ring on target floor
- if(hl!=null){const P=[[-10,-30,120,72],[58,52,42,30],[-2,80,22,46]][hl]; h+=`<ellipse cx="${P[0]}" cy="${P[1]}" rx="${P[2]}" ry="${P[3]}" fill="none" stroke="#FFD84A" stroke-width="4" stroke-dasharray="10 7" opacity="${0.6+0.4*Math.sin(t*6)}"/>`;}
+ if(hl!=null&&hl>=0&&hl<3){const P=[[-10,-30,120,72],[58,52,42,30],[-2,80,22,46]][hl]; h+=`<ellipse cx="${P[0]}" cy="${P[1]}" rx="${P[2]}" ry="${P[3]}" fill="none" stroke="#FFD84A" stroke-width="4" stroke-dasharray="10 7" opacity="${0.6+0.4*Math.sin(t*6)}"/>`;}
  // off sparks
  off.forEach((k,i)=>{if(k>0.5){const P=[[-10,-40],[60,50],[0,90]][i]; h+=`<g transform="translate(${P[0]} ${P[1]})">${T(0,8,'⚡',22,'#fff')}</g>`;}});
  return h+`</g>`}
@@ -60,7 +60,7 @@ AR.hook=t=>{const a=A.hook.t0, tz=aw('hook','brain')-0.15; let h='';
  if(t<tz){h+=wroom(t)+bottle(250,370,0.8)+shot(205,410,0.9,t<a+1.2?0.8:0.1);
   const dr=clamp((t-a-0.4)/0.8); h+=alex(100,206,0.56,t,{pose:'stand',mood:t>a+1.4?'excited':'happy',fx:t>a+1.4?['blush']:[],armR:{a1:-100-40*Math.sin(Math.PI*dr),a2:-80-30*Math.sin(Math.PI*dr)},hold:(hx,hy)=>shot(hx,hy-20,0.7,t<a+1.2?0.8:0)});
   h+=at(t,aw('hook','funnier')-0.1,240,250,'😄 FUNNIER?','#FFD84A','#0B1020',4,15);}
- else {const z=eob(clamp((t-tz)/0.5)); h+=xbg(t)+brain3(180,300,1.1+0.25*z,t,{hl:t>aw('hook','floor')-0.1?Math.floor(((t-aw('hook','floor'))*2.2))%3:null});
+ else {const z=eob(clamp((t-tz)/0.5)); h+=xbg(t)+brain3(180,300,1.1+0.25*z,t,{hl:t>aw('hook','floor')-0.1?Math.max(0,Math.floor(((t-aw('hook','floor'))*2.2)))%3:null});
   h+=at(t,aw('hook','floor')-0.1,180,470-40,'⬇️ TOP TO BOTTOM','#F2E3C6','#2A1A10',-3,15);}
  return h};
 AR.stage1=t=>{const a=A.stage1.t0; let h=bar(t);
