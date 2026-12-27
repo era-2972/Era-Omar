@@ -1,0 +1,96 @@
+{
+ "name": "skrunki-07",
+ "lang": "en",
+ "dur": 22,
+ "coverChar": "wenda",
+ "cover": [
+  "WENDA",
+  "4 PHASES"
+ ],
+ "hook": "NEVER TRUST WENDA!",
+ "ask": "WHO'S SCARIER?",
+ "button": "COMMENT BELOW!",
+ "chars": [
+  {
+   "id": "computer",
+   "start": 3
+  },
+  {
+   "id": "wenda",
+   "start": 11
+  }
+ ],
+ "cta": 19,
+ "subs": [
+  {
+   "t0": 1.3,
+   "t1": 3,
+   "text": "Polo did..."
+  },
+  {
+   "t0": 3.0,
+   "t1": 4.5,
+   "text": "Mr. Fun Computer"
+  },
+  {
+   "t0": 4.5,
+   "t1": 6.0,
+   "text": "Virus detected..."
+  },
+  {
+   "t0": 6.0,
+   "t1": 7.5,
+   "text": "Do NOT click!"
+  },
+  {
+   "t0": 7.5,
+   "t1": 9.0,
+   "text": "Hello, Polo"
+  },
+  {
+   "t0": 9,
+   "t1": 11,
+   "text": "All together!"
+  },
+  {
+   "t0": 11.0,
+   "t1": 12.5,
+   "text": "Last one: Wenda"
+  },
+  {
+   "t0": 12.5,
+   "t1": 14.0,
+   "text": "She keeps smiling..."
+  },
+  {
+   "t0": 14.0,
+   "t1": 15.5,
+   "text": "Run, Polo, run!"
+  },
+  {
+   "t0": 15.5,
+   "t1": 17.0,
+   "text": "She's behind you"
+  },
+  {
+   "t0": 17,
+   "t1": 19,
+   "text": "All together!"
+  }
+ ],
+ "likesub": [
+  {
+   "t0": 9.1,
+   "t1": 10.95
+  },
+  {
+   "t0": 19.1,
+   "t1": 22
+  }
+ ],
+ "voice": "norman",
+ "say": {
+  "OWAKCX": "Owacks",
+  "Clukr": "Clucker"
+ }
+}

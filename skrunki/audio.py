@@ -14,10 +14,11 @@ def put(b,a,t,g=1.):
     i=int(t*SR);a=a[:len(b)-i];b[i:i+len(a)]+=a*g
 def clean(t):
     for k,v in P.get('say',{}).items():t=t.replace(k,v)
-    return t.replace('...','.').replace('NOT','not').replace(':','')
-put(vo,say("Watch Polo's face!",1.25),.05);put(vo,say(clean(P['subs'][0]['text']),1.4),1.45)
+    import re;t=re.sub(r"\b[A-Z']{2,}\b",lambda m:m[0].lower(),t).replace('?!','?').replace('...','.').replace(':','')
+    return t[:1].upper()+t[1:]
+put(vo,say(clean(P['hook']),1.25),.05);put(vo,say(clean(P['subs'][0]['text']),1.4),1.45)
 for q in P['subs'][1:]:put(vo,say(clean(q['text']),q['t1']-q['t0']-.1),q['t0']+.04)
-put(vo,say(clean(P['ask'].capitalize()),1.4),P['cta']+.05);put(vo,say(clean(P['button'].capitalize()),1.3),P['cta']+1.55)
+put(vo,say(clean(P['ask']),1.4),P['cta']+.05);put(vo,say(clean(P['button']),1.3),P['cta']+1.55)
 T=lambda d:np.arange(int(d*SR))/SR
 def kick():t=T(.28);return np.sin(2*np.pi*(48*t+9*(1-np.exp(-t*28))))*np.exp(-t*13)
 def hat():t=T(.06);n=R.standard_normal(len(t));return np.diff(n,prepend=0)*np.exp(-t*70)*.4

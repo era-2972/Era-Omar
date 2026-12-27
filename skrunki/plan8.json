@@ -1,0 +1,125 @@
+{
+ "name": "skrunki-08",
+ "lang": "en",
+ "dur": 30,
+ "coverChar": "polo",
+ "cover": [
+  "POLO",
+  "PHASE 1-4?!"
+ ],
+ "hook": "POLO'S LAST SONG!",
+ "ask": "WHAT HAPPENED TO POLO?",
+ "button": "COMMENT BELOW!",
+ "chars": [
+  {
+   "id": "pinki",
+   "start": 3
+  },
+  {
+   "id": "jevin",
+   "start": 11
+  },
+  {
+   "id": "polo",
+   "start": 19
+  }
+ ],
+ "cta": 27,
+ "subs": [
+  {
+   "t0": 1.3,
+   "t1": 3,
+   "text": "Watch till the end"
+  },
+  {
+   "t0": 3.0,
+   "t1": 4.5,
+   "text": "This is Pinki"
+  },
+  {
+   "t0": 4.5,
+   "t1": 6.0,
+   "text": "Her bow is torn..."
+  },
+  {
+   "t0": 6.0,
+   "t1": 7.5,
+   "text": "Don't wake her up!"
+  },
+  {
+   "t0": 7.5,
+   "t1": 9.0,
+   "text": "Hush, little bunny"
+  },
+  {
+   "t0": 9,
+   "t1": 11,
+   "text": "All together!"
+  },
+  {
+   "t0": 11.0,
+   "t1": 12.5,
+   "text": "Next up: Jevin"
+  },
+  {
+   "t0": 12.5,
+   "t1": 14.0,
+   "text": "Strange symbols..."
+  },
+  {
+   "t0": 14.0,
+   "t1": 15.5,
+   "text": "Take off the hood?"
+  },
+  {
+   "t0": 15.5,
+   "t1": 17.0,
+   "text": "Nobody's there"
+  },
+  {
+   "t0": 17,
+   "t1": 19,
+   "text": "All together!"
+  },
+  {
+   "t0": 19.0,
+   "t1": 20.5,
+   "text": "Wait... Polo?!"
+  },
+  {
+   "t0": 20.5,
+   "t1": 22.0,
+   "text": "Look at his eyes..."
+  },
+  {
+   "t0": 22.0,
+   "t1": 23.5,
+   "text": "Polo, NO!"
+  },
+  {
+   "t0": 23.5,
+   "t1": 25.0,
+   "text": "Repeat?"
+  },
+  {
+   "t0": 25,
+   "t1": 27,
+   "text": "All together!"
+  }
+ ],
+ "likesub": [
+  {
+   "t0": 17.1,
+   "t1": 18.950000000000003
+  },
+  {
+   "t0": 27.1,
+   "t1": 30
+  }
+ ],
+ "voice": "norman",
+ "say": {
+  "OWAKCX": "Owacks",
+  "Clukr": "Clucker"
+ }
+}

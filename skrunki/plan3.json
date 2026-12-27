@@ -1,0 +1,125 @@
+{
+ "name": "skrunki-03",
+ "lang": "en",
+ "dur": 30,
+ "coverChar": "owakcx",
+ "cover": [
+  "OWAKCX",
+  "4 PHASES"
+ ],
+ "hook": "DON'T BLINK, POLO!",
+ "ask": "WHO'S THE SCARIEST?",
+ "button": "COMMENT BELOW!",
+ "chars": [
+  {
+   "id": "brud",
+   "start": 3
+  },
+  {
+   "id": "garnold",
+   "start": 11
+  },
+  {
+   "id": "owakcx",
+   "start": 19
+  }
+ ],
+ "cta": 27,
+ "subs": [
+  {
+   "t0": 1.3,
+   "t1": 3,
+   "text": "Something's coming..."
+  },
+  {
+   "t0": 3.0,
+   "t1": 4.5,
+   "text": "This is Brud"
+  },
+  {
+   "t0": 4.5,
+   "t1": 6.0,
+   "text": "His bucket cracked..."
+  },
+  {
+   "t0": 6.0,
+   "t1": 7.5,
+   "text": "He's not silly now!"
+  },
+  {
+   "t0": 7.5,
+   "t1": 9.0,
+   "text": "Don't look up"
+  },
+  {
+   "t0": 9,
+   "t1": 11,
+   "text": "All together!"
+  },
+  {
+   "t0": 11.0,
+   "t1": 12.5,
+   "text": "Next up: Garnold"
+  },
+  {
+   "t0": 12.5,
+   "t1": 14.0,
+   "text": "His glasses broke..."
+  },
+  {
+   "t0": 14.0,
+   "t1": 15.5,
+   "text": "He sees everything!"
+  },
+  {
+   "t0": 15.5,
+   "t1": 17.0,
+   "text": "Even in the dark"
+  },
+  {
+   "t0": 17,
+   "t1": 19,
+   "text": "All together!"
+  },
+  {
+   "t0": 19.0,
+   "t1": 20.5,
+   "text": "Last one: OWAKCX"
+  },
+  {
+   "t0": 20.5,
+   "t1": 22.0,
+   "text": "The spikes grew..."
+  },
+  {
+   "t0": 22.0,
+   "t1": 23.5,
+   "text": "He can't stop laughing!"
+  },
+  {
+   "t0": 23.5,
+   "t1": 25.0,
+   "text": "Stay back, Polo"
+  },
+  {
+   "t0": 25,
+   "t1": 27,
+   "text": "All together!"
+  }
+ ],
+ "likesub": [
+  {
+   "t0": 9.1,
+   "t1": 10.95
+  },
+  {
+   "t0": 27.1,
+   "t1": 30
+  }
+ ],
+ "voice": "norman",
+ "say": {
+  "OWAKCX": "Owacks",
+  "Clukr": "Clucker"
+ }
+}
