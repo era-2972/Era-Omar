@@ -1,0 +1,53 @@
+{
+ "name": "tree-short",
+ "lang": "en",
+ "audio": ".matin/tree-short/voice.wav",
+ "page": "fastshort.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.0,
+  "gap": 0.28,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "text": "Got a real Christmas tree? Congrats! You just moved in with up to *twenty-five thousand* sleeping roommates.",
+   "act": "hook"
+  },
+  {
+   "text": "A Norwegian scientist counted them in Christmas trees. Want to check? Tap a branch over a *white sheet.* Out fall aphids, springtails, tiny spiders, and mites *smaller than a poppy seed.*",
+   "act": "tap"
+  },
+  {
+   "text": "In winter, they shut down and fill their bodies with natural *antifreeze.* Kind of like your car.",
+   "act": "freeze"
+  },
+  {
+   "text": "But your house is warm, and the lights are on. So they think it's *spring.* And they wake up right above your *snacks!*",
+   "act": "wake"
+  },
+  {
+   "text": "Don't panic. They don't *bite,* they won't touch your furniture, and most of them stay in the branches.",
+   "act": "calm"
+  },
+  {
+   "text": "There's no food for them inside, and the heater dries the air. So their spring is *short.*",
+   "act": "dry"
+  },
+  {
+   "text": "Next year, shake your tree *outside,* before you bring it in.",
+   "act": "shake"
+  },
+  {
+   "text": "Send this to the friend who always says, it has to be real, it smells *amazing!* And *subscribe* for more!",
+   "act": "end",
+   "pause": 2.6
+  }
+ ]
+}
