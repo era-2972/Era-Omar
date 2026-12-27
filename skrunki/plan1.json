@@ -1,4 +1,110 @@
-{"name":"skrunki-01","dur":30,"coverChar":"oren","cover":["OREN","4 ФАЗА"],"chars":[{"id":"oren","start":3},{"id":"raddy","start":11},{"id":"clukr","start":19}],"cta":27,
-"subs":[{"t0":0,"t1":3,"text":"Оған не болды?"},{"t0":3,"t1":4.5,"text":"Бұл — Oren"},{"t0":4.5,"t1":6,"text":"Көзіне қара..."},{"t0":6,"t1":7.5,"text":"Бұл енді Oren емес!"},{"t0":7.5,"t1":9,"text":"Қараңғыда кім тұр?"},{"t0":9,"t1":11,"text":"Бәрі бірге!"},
-{"t0":11,"t1":12.5,"text":"Енді — Raddy"},{"t0":12.5,"t1":14,"text":"Мүйізі сынды..."},{"t0":14,"t1":15.5,"text":"Күлкісі тым үлкен!"},{"t0":15.5,"t1":17,"text":"Ол сені көріп тұр"},{"t0":17,"t1":19,"text":"Бәрі бірге!"},
-{"t0":19,"t1":20.5,"text":"Соңғысы — Clukr"},{"t0":20.5,"t1":22,"text":"Тарелкасы жарылды..."},{"t0":22,"t1":23.5,"text":"Polo, қарама!"},{"t0":23.5,"t1":25,"text":"Кеш қалдың..."},{"t0":25,"t1":27,"text":"Бәрі бірге!"}]}
+{
+ "name": "skrunki-01",
+ "dur": 30,
+ "coverChar": "oren",
+ "cover": [
+  "OREN",
+  "4 PHASES"
+ ],
+ "chars": [
+  {
+   "id": "oren",
+   "start": 3
+  },
+  {
+   "id": "raddy",
+   "start": 11
+  },
+  {
+   "id": "clukr",
+   "start": 19
+  }
+ ],
+ "cta": 27,
+ "subs": [
+  {
+   "t0": 0,
+   "t1": 3,
+   "text": "What did he see?"
+  },
+  {
+   "t0": 3,
+   "t1": 4.5,
+   "text": "This is Oren"
+  },
+  {
+   "t0": 4.5,
+   "t1": 6,
+   "text": "Look at his eyes..."
+  },
+  {
+   "t0": 6,
+   "t1": 7.5,
+   "text": "That's NOT Oren!"
+  },
+  {
+   "t0": 7.5,
+   "t1": 9,
+   "text": "Who's in the dark?"
+  },
+  {
+   "t0": 9,
+   "t1": 11,
+   "text": "All together!"
+  },
+  {
+   "t0": 11,
+   "t1": 12.5,
+   "text": "Next up: Raddy"
+  },
+  {
+   "t0": 12.5,
+   "t1": 14,
+   "text": "His horn broke..."
+  },
+  {
+   "t0": 14,
+   "t1": 15.5,
+   "text": "That smile is too big!"
+  },
+  {
+   "t0": 15.5,
+   "t1": 17,
+   "text": "He can see you"
+  },
+  {
+   "t0": 17,
+   "t1": 19,
+   "text": "All together!"
+  },
+  {
+   "t0": 19,
+   "t1": 20.5,
+   "text": "Last one: Clukr"
+  },
+  {
+   "t0": 20.5,
+   "t1": 22,
+   "text": "His plate cracked..."
+  },
+  {
+   "t0": 22,
+   "t1": 23.5,
+   "text": "Polo, don't look!"
+  },
+  {
+   "t0": 23.5,
+   "t1": 25,
+   "text": "Too late..."
+  },
+  {
+   "t0": 25,
+   "t1": 27,
+   "text": "All together!"
+  }
+ ],
+ "lang": "en",
+ "hook": "WATCH POLO'S FACE!",
+ "ask": "WHO'S THE SCARIEST?",
+ "button": "COMMENT BELOW!"
+}
