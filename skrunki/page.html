@@ -60,8 +60,9 @@ function polo(x,y,s,f,t){ // f страх 0..1
  g.restore()}
 const BEAT=.5,PH=1.5;
 function st(t){let i=-1;P.chars.forEach((c,k)=>{if(t>=c.start)i=k});const mode=t<P.chars[0].start?'hook':t>=P.cta?'cta':'char';i=Math.max(0,i);const lt=t-P.chars[i].start;const n=mode=='char'?Math.min(5,1+Math.floor(lt/PH)):5;return{mode,i,lt,n}}
-function fear(t){const s=st(t),b=s.i/P.chars.length;if(s.mode=='hook')return t>1.2?1:0;if(s.mode=='cta')return 1;return cl(b*.5+[0,.0,.2,.45,.6,.72][s.n])}
-const sing=(t,o=0)=>Math.pow(Math.abs(Math.cos((t/BEAT+o)*Math.PI/2)),1.5)*.95;
+function fear(t){let a=0;for(let i=0;i<5;i++)a+=fear0(Math.max(0,t-i*.05));return a/5}
+function fear0(t){const s=st(t),b=s.i/P.chars.length;if(s.mode=='hook')return t>1.2?1:0;if(s.mode=='cta')return 1;return cl(b*.5+[0,.0,.2,.45,.6,.72][s.n])}
+const sing=(t,o=0)=>Math.pow(Math.abs(Math.cos((t/BEAT+o)*Math.PI)),1.5)*.95;
 function pill(s,y,f,b,px=54){g.font=`900 ${px}px MS`;const w=Math.min(940,g.measureText(s).width+70);g.fillStyle=b;g.beginPath();g.roundRect(540-w/2,y-px*.85,w,px*1.7,24);g.fill();txt(s,540,y+2,px,f,{max:w-50})}
 window.draw=t=>{g.setTransform(1,0,0,1,0,0);const s=st(t),id=P.chars[s.i].id,T=370,B=890,hor=770,all=s.n>=5;
  const big=s.mode=='hook'?0:s.mode=='cta'?4:all?(1+Math.floor(s.lt/BEAT)%4):s.n;
