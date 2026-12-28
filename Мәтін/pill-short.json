@@ -1,0 +1,61 @@
+{
+ "name": "pill-short",
+ "lang": "en",
+ "audio": ".matin/pill-short/voice.wav",
+ "page": "fastshort.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "text": "How does a painkiller know *where* it hurts? Let's follow one pill, from your mouth to the pain.",
+   "act": "hook"
+  },
+  {
+   "text": "Say one tooth hurts, and the one next to it doesn't. Remember these *two teeth.*",
+   "act": "teeth"
+  },
+  {
+   "text": "The sick tooth is *inflamed,* and its cells make *prostaglandins.* They crank your nerve's sensitivity up to *max.*",
+   "act": "prost"
+  },
+  {
+   "text": "Now the nerve *screams* at every little thing.",
+   "act": "scream"
+  },
+  {
+   "text": "You take *ibuprofen.* It dissolves, hits your *blood,* and spreads through your *whole body.* It can't choose where to go.",
+   "act": "swallow"
+  },
+  {
+   "text": "In the healthy tooth, there's little to block. You don't notice a *thing.*",
+   "act": "healthy"
+  },
+  {
+   "text": "But in the sick tooth, *enzymes* are making prostaglandins nonstop. Ibuprofen *jams* those enzymes. The nerve calms down, and the pain *fades.*",
+   "act": "factory"
+  },
+  {
+   "text": "So the pill never found the bad tooth. It went *everywhere.* You only felt the difference where it *hurt.*",
+   "act": "both"
+  },
+  {
+   "text": "And it fixed *nothing.* The hole is still there. So see a *dentist.*",
+   "act": "hole"
+  },
+  {
+   "text": "Hit *like,* comment your worst toothache story, send this to someone who's been ignoring theirs, and *subscribe* for more!",
+   "act": "end",
+   "pause": 2.6
+  }
+ ]
+}
