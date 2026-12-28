@@ -1,0 +1,53 @@
+{
+ "name": "sleep-short",
+ "lang": "en",
+ "audio": ".matin/sleep-short/voice.wav",
+ "page": "fastshort.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.05,
+  "gap": 0.22,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "text": "Going to bed at 3 AM? If you're not getting enough sleep, these *six problems* might sound familiar. And about *one in three* American adults doesn't sleep enough.",
+   "act": "hook"
+  },
+  {
+   "text": "One: *mood swings.* Every little thing gets on your nerves.",
+   "act": "mood"
+  },
+  {
+   "text": "Two: a *short fuse.* You snap faster, over nothing.",
+   "act": "anger"
+  },
+  {
+   "text": "Three: *memory slips.* Not everything, but the little things, all the time.",
+   "act": "memory"
+  },
+  {
+   "text": "Four: *zero focus.* Your brain keeps jumping from task to task.",
+   "act": "focus"
+  },
+  {
+   "text": "Five: *feeling down.* You just don't want to do anything.",
+   "act": "sad"
+  },
+  {
+   "text": "Six: you're *tired all day,* because your brain never had time to recharge. Adults need *seven hours* or more.",
+   "act": "tired"
+  },
+  {
+   "text": "Sound familiar? Hit *like,* comment what time you went to bed last night, send this to your night owl friend, and *subscribe* for more!",
+   "act": "end",
+   "pause": 2.6
+  }
+ ]
+}
