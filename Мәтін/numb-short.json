@@ -1,0 +1,57 @@
+{
+ "name": "numb-short",
+ "lang": "en",
+ "audio": ".matin/numb-short/voice.wav",
+ "page": "fastshort.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "text": "Why does your arm go numb when you sleep on it? You probably think you cut off the blood. But the real problem is a *nerve.*",
+   "act": "hook"
+  },
+  {
+   "text": "A nerve is like a *cable* from your hand to your brain. Inside are thousands of tiny *wires,* and they let you feel everything you touch.",
+   "act": "cable"
+  },
+  {
+   "text": "When you lie on your arm, that cable gets *squeezed* against the bone. The wires go dark. One. Then another. Then another.",
+   "act": "press"
+  },
+  {
+   "text": "And your brain *loses* your arm. You lift it, and it flops down like it's *someone else's.*",
+   "act": "lost"
+  },
+  {
+   "text": "Then you roll over. The pressure is gone, and the wires switch back on, all at once, totally *random.*",
+   "act": "wake"
+  },
+  {
+   "text": "Your brain can't read that mess, so it turns it into *pins and needles.* There are no needles. That's just your nerve *waking up.*",
+   "act": "pins"
+  },
+  {
+   "text": "Wiggle your fingers, and it fades in a *couple of minutes.* But if it happens almost *every night,* see a doctor.",
+   "act": "fine"
+  },
+  {
+   "text": "And if numbness hits *suddenly* on one side, with a drooping face or slurred speech, that's not sleep. Call *nine one one.*",
+   "act": "stroke"
+  },
+  {
+   "text": "Hit *like,* comment if your arm ever felt like a stranger's, send this to someone who sleeps on their arm, and *subscribe* for more!",
+   "act": "end",
+   "pause": 2.6
+  }
+ ]
+}
