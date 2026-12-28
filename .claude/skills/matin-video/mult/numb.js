@@ -6,31 +6,37 @@ function ndefs(){return `
 <linearGradient id="nNerveD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A7AB8"/><stop offset="1" stop-color="#1A2A5A"/></linearGradient>
 <linearGradient id="nBone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B8C4D8"/></linearGradient>
 <radialGradient id="nBrain" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFD0E0"/><stop offset=".6" stop-color="#F48AB0"/><stop offset="1" stop-color="#A83A6A"/></radialGradient>
-<pattern id="nGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0 H0 V24" fill="none" stroke="#2A4A8A" stroke-width=".8" opacity=".55"/></pattern>`}
+<linearGradient id="nSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6CFB2"/><stop offset=".55" stop-color="#DFA684"/><stop offset="1" stop-color="#B9785A"/></linearGradient><linearGradient id="nSkinB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8C8F8"/><stop offset=".55" stop-color="#6A98E0"/><stop offset="1" stop-color="#3A64B0"/></linearGradient><pattern id="nGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0 H0 V24" fill="none" stroke="#2A4A8A" stroke-width=".8" opacity=".55"/></pattern>`}
 const nbg=(t)=>`<rect width="360" height="640" fill="url(#gBg)"/><rect width="360" height="640" fill="url(#nGrid)"/>`;
-// arm: forearm from x=-170..0, hand 0..110 (local). o: xray, blue, fib(0..1 lit), chaos, pins(0..1), gold, wig, bend(0..1 nerve pressed)
+// realistic arm (top view, right hand palm-down): elbow x=-210, wrist x=0, fingertips ~x=125
+const NF=[[-24,50,14,-6],[-8,57,14.5,-2],[8,53,14,2],[23,41,12,8]];
+function nfinger(L,w,o={}){const tip=L, r=w*0.42; let h=`<path d="M0 ${-w/2} C${L*0.4} ${-w/2-1} ${L-w*0.6} ${-r} ${L-w*0.45} ${-r} Q${L} ${-r} ${L} 0 Q${L} ${r} ${L-w*0.45} ${r} C${L-w*0.6} ${r} ${L*0.4} ${w/2+1} 0 ${w/2}Z"/>`;
+ if(o.det) h+=`<ellipse cx="${L-7}" cy="0" rx="6" ry="${w*0.3}" fill="#FFE4D4" opacity=".75"/><path d="M${L*0.36} ${-w*0.3} q2 ${w*0.3} 0 ${w*0.6} M${L*0.68} ${-w*0.27} q2 ${w*0.27} 0 ${w*0.54}" stroke="#9A5A40" stroke-width="1.2" fill="none" opacity=".55"/>`;
+ return h}
+function narmShape(wig,det){let h=`<path d="M-215 -36 C-170 -42 -110 -34 -40 -26 Q-14 -23 0 -22 L0 22 Q-14 24 -40 27 C-110 34 -170 40 -215 38Z"/>`;
+ h+=`<path d="M-4 -23 Q28 -31 64 -33 Q74 -33 74 -24 L74 27 Q74 33 64 32 Q28 30 -4 23Z"/>`;
+ NF.forEach((f,i)=>{h+=`<g transform="translate(66 ${f[0]}) rotate(${f[3]+wig*(i%2?9:-9)})">${nfinger(f[1],f[2],{det})}</g>`;});
+ h+=`<g transform="translate(14 -21) rotate(${-40+wig*6})">${nfinger(44,17,{det})}</g>`;
+ return h}
 function narm(x,y,s,t,o={}){const xr=o.xray||0, N=9, wig=o.wig?Math.sin(t*10):0;
- const skin=o.blue?'#6A9AE0':'url(#rSkin)';
  let h=`<g transform="translate(${x} ${y}) rotate(${o.rot||0}) scale(${s})">`;
- const fingers=[[-26,0],[-9,4],[8,2],[24,-6]];
- const shape=`<path d="M-200 -30 Q-80 -34 0 -34 Q20 -36 30 -30 L30 34 Q10 36 0 34 Q-80 34 -200 32Z"/><ellipse cx="50" cy="0" rx="40" ry="38"/>${fingers.map((f,i)=>`<rect x="78" y="${f[0]-7}" width="${50+f[1]}" height="15" rx="7.5" transform="rotate(${(i-1.5)*6+wig*8*(i%2?1:-1)} 78 ${f[0]})"/>`).join('')}<rect x="20" y="-52" width="44" height="16" rx="8" transform="rotate(-35 20 -44)"/>`;
- h+=`<g fill="${skin}" opacity="${1-0.7*xr}" filter="url(#drop)">${shape}</g>`;
- if(o.blue) h+=`<g fill="#9FC8FF" opacity=".25">${shape}</g>`;
- if(xr>0){h+=`<g opacity="${xr}"><g fill="#4A8AE8" fill-opacity=".28" stroke="#9FDBFF" stroke-width="1.5">${shape}</g>`;
-  // bones
-  h+=`<rect x="-200" y="-22" width="200" height="12" rx="6" fill="url(#nBone)"/><rect x="-200" y="10" width="200" height="12" rx="6" fill="url(#nBone)"/>`;
-  fingers.forEach((f,i)=>{h+=`<g transform="rotate(${(i-1.5)*6+wig*8*(i%2?1:-1)} 78 ${f[0]})"><rect x="40" y="${f[0]-3}" width="34" height="6" rx="3" fill="url(#nBone)"/><rect x="80" y="${f[0]-3}" width="${40+f[1]}" height="6" rx="3" fill="url(#nBone)"/></g>`;});
-  // nerve cable
+ h+=`<g fill="url(#${o.blue?'nSkinB':'nSkin'})" opacity="${1-0.75*xr}" filter="url(#drop)">${narmShape(wig,!xr)}</g>`;
+ if(!xr) h+=`<g fill="none" stroke="${o.blue?'#2A4A8A':'#9A5A40'}" stroke-width="1.6" opacity=".45">${NF.map(f=>`<path d="M60 ${f[0]-4} q6 4 0 8"/>`).join('')}<path d="M-4 -18 q4 18 0 36"/><path d="M-200 -20 C-140 -16 -80 -14 -30 -10" stroke-width="1" opacity=".5"/></g><path d="M-180 -30 C-120 -32 -60 -26 -10 -18" stroke="#fff" stroke-width="5" opacity=".18" fill="none" stroke-linecap="round"/>`;
+ if(xr>0){h+=`<g opacity="${xr}"><g fill="#4A8AE8" fill-opacity=".25" stroke="#9FDBFF" stroke-width="1.6">${narmShape(wig,0)}</g>`;
+  h+=`<g fill="url(#nBone)" opacity=".9"><rect x="-205" y="-20" width="198" height="11" rx="5.5"/><rect x="-205" y="9" width="198" height="11" rx="5.5"/><circle cx="-8" cy="-14" r="8"/><circle cx="-8" cy="14" r="8"/>${[[6,-12],[6,0],[6,12],[18,-14],[18,-2],[18,10]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="5.5"/>`).join('')}</g>`;
+  NF.forEach((f,i)=>{h+=`<path d="M24 ${f[0]*0.45} L64 ${f[0]}" stroke="url(#nBone)" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(66 ${f[0]}) rotate(${f[3]+wig*(i%2?9:-9)})">${[[3,0.36],[f[1]*0.4,0.66],[f[1]*0.7,0.93]].map((b,j,arr)=>`<path d="M${b[0]} 0 L${f[1]*b[1]-3} 0" stroke="url(#nBone)" stroke-width="${5-j}" stroke-linecap="round"/>`).join('')}</g>`;});
+  h+=`<g transform="translate(14 -21) rotate(${-40+wig*6})"><path d="M2 0 L18 0 M22 0 L40 0" stroke="url(#nBone)" stroke-width="5" stroke-linecap="round"/></g>`;
   const bd=(o.bend||0)*12, lit=o.fib==null?1:o.fib;
-  h+=`<path d="M-200 -2 Q-110 ${-2+bd} -60 ${-2+bd} Q-20 ${-2+bd} 10 -2 L70 -2" stroke="url(#${lit>0.3?'nNerve':'nNerveD'})" stroke-width="12" fill="none" stroke-linecap="round"/>`;
-  for(let k=0;k<N;k++){const on=(k/N)<lit; const fl=o.chaos?(Math.sin(t*40+k*7)>0.1):on; const yy=-6+k*1.4;
-   h+=`<path d="M-200 ${yy} Q-110 ${yy+bd} -60 ${yy+bd} Q-20 ${yy+bd} 10 ${yy}" stroke="${fl?'#FFF2A0':'#2A3A6A'}" stroke-width="1" fill="none" opacity="${fl?0.95:0.8}" ${fl?'filter="url(#glow2)"':''}/>`;}
-  fingers.forEach((f,i)=>{const on=(o.fib==null?1:o.fib)>0.4||o.chaos; h+=`<path d="M10 -2 Q50 ${f[0]*0.6} 120 ${f[0]}" transform="rotate(${(i-1.5)*6} 78 ${f[0]})" stroke="${on?'#FFD84A':'#3A4A7A'}" stroke-width="3" fill="none" ${on?'filter="url(#glow2)"':''}/>`;});
-  if(o.chaos) for(let k=0;k<6;k++){const xx=-180+rnd(k+Math.floor(t*12))*240, yy=-30+rnd(k+3+Math.floor(t*12))*50; h+=`<path d="M${xx} ${yy} l6 10 l-5 2 l8 12" stroke="#fff" stroke-width="2.2" fill="none" filter="url(#glow2)"/>`;}
+  h+=`<path d="M-215 -2 Q-110 ${-2+bd} -60 ${-2+bd} Q-20 ${-2+bd} 6 -2" stroke="url(#${lit>0.3?'nNerve':'nNerveD'})" stroke-width="11" fill="none" stroke-linecap="round"/>`;
+  for(let k=0;k<N;k++){const on=(k/N)<lit; const fl=o.chaos?(Math.sin(t*40+k*7)>0.1):on; const yy=-6+k*1.2;
+   h+=`<path d="M-215 ${yy} Q-110 ${yy+bd} -60 ${yy+bd} Q-20 ${yy+bd} 6 ${yy}" stroke="${fl?'#FFF2A0':'#2A3A6A'}" stroke-width="1" fill="none" opacity="${fl?0.95:0.8}" ${fl?'filter="url(#glow2)"':''}/>`;}
+  const on=lit>0.4||o.chaos;
+  NF.forEach((f,i)=>{h+=`<g transform="translate(66 ${f[0]}) rotate(${f[3]+wig*(i%2?9:-9)})"><path d="M-60 ${-f[0]*0.9} Q-30 ${-f[0]*0.3} 0 0 L${f[1]-6} 0" transform="translate(0 2)" stroke="${on?'#FFD84A':'#3A4A7A'}" stroke-width="2.6" fill="none" ${on?'filter="url(#glow2)"':''}/></g>`;});
+  if(o.chaos) for(let k=0;k<6;k++){const xx=-190+rnd(k+Math.floor(t*12))*290, yy=-30+rnd(k+3+Math.floor(t*12))*50; h+=`<path d="M${xx} ${yy} l6 10 l-5 2 l8 12" stroke="#fff" stroke-width="2.2" fill="none" filter="url(#glow2)"/>`;}
   h+=`</g>`;}
- if(o.stars) for(let k=0;k<12;k++){const tw=0.5+0.5*Math.sin(t*6+k*2); h+=`<path d="M${-180+rnd(k)*290} ${-26+rnd(k+5)*52} m0 -5 l1.4 3.6 l3.6 1.4 l-3.6 1.4 l-1.4 3.6 l-1.4 -3.6 l-3.6 -1.4 l3.6 -1.4z" fill="#fff" opacity="${tw*o.stars}"/>`;}
- if(o.pins){const n=Math.floor(26*o.pins); for(let k=0;k<n;k++){const px=-180+rnd(k+40)*300, py=-24+rnd(k+60)*44, a=-30+rnd(k+80)*60; h+=`<g transform="translate(${px} ${py}) rotate(${a})"><path d="M0 0 V-26" stroke="#D8DCE2" stroke-width="1.6"/><circle cy="-28" r="4" fill="#E5322D"/><circle cx="-1.2" cy="-29.5" r="1.3" fill="#fff" opacity=".7"/></g>`;}}
- if(o.gold) h+=`<g fill="#FFD84A" opacity="${0.35*o.gold}" filter="url(#glow2)">${shape}</g>`;
+ if(o.stars) for(let k=0;k<14;k++){const tw=0.5+0.5*Math.sin(t*6+k*2); h+=`<path d="M${-190+rnd(k)*300} ${-24+rnd(k+5)*48} m0 -5 l1.4 3.6 l3.6 1.4 l-3.6 1.4 l-1.4 3.6 l-1.4 -3.6 l-3.6 -1.4 l3.6 -1.4z" fill="#fff" opacity="${tw*o.stars}"/>`;}
+ if(o.pins){const n=Math.floor(26*o.pins); for(let k=0;k<n;k++){const px=-190+rnd(k+40)*300, py=-22+rnd(k+60)*42, a=-30+rnd(k+80)*60; h+=`<g transform="translate(${px} ${py}) rotate(${a})"><path d="M0 0 V-26" stroke="#D8DCE2" stroke-width="1.6"/><circle cy="-28" r="4" fill="#E5322D"/><circle cx="-1.2" cy="-29.5" r="1.3" fill="#fff" opacity=".7"/></g>`;}}
+ if(o.gold) h+=`<g fill="#FFD84A" opacity="${0.35*o.gold}" filter="url(#glow2)">${narmShape(wig,0)}</g>`;
  return h+`</g>`}
 // nerve character face (plug head)
 function nface(x,y,s,t,o={}){const m=o.mood||'happy', dark=o.dark;
@@ -47,13 +53,13 @@ function nbrain(x,y,s,t,o={}){let h=`<g transform="translate(${x} ${y}) scale(${
  return h+`</g>`}
 function sleeper(t,o={}){let h=`<ellipse cx="120" cy="330" rx="120" ry="44" fill="#F2F4F8" filter="url(#drop)"/><ellipse cx="110" cy="320" rx="90" ry="24" fill="#fff" opacity=".6"/>`;
  h+=bust(o.x||140,o.y||300,0.62,t,{mood:o.mood||'calm',lid:o.lid==null?1:o.lid,rot:o.rot==null?-75:o.rot,light:'phone',dark:0.15});
- h+=`<path d="M-20 390 Q120 330 380 290 V640 H-20Z" fill="#2E52A0"/><path d="M-20 390 Q120 330 380 290" stroke="#5A7AC8" stroke-width="5" fill="none"/>`;
+ h+=`<ellipse cx="300" cy="300" rx="150" ry="130" fill="#2E52A0"/><path d="M-20 395 Q140 300 380 225 V640 H-20Z" fill="#2E52A0"/><path d="M-20 395 Q140 300 380 225" stroke="#5A7AC8" stroke-width="5" fill="none"/>`;
  if(o.zz!==0) for(let k=0;k<3;k++){const p=(t*0.6+k/3)%1; h+=`<text x="${200+p*40}" y="${240-p*60}" font-family="MS" font-weight="900" font-size="${16+p*10}" fill="#fff" opacity="${1-p}">z</text>`;}
  return h}
 const nfin=h=>h+svign()+grain();
 // ---------- scenes ----------
 NR.hook=t=>{const a=A.hook.t0, tb=aw('hook','blood')-0.3, tn=aw('hook','nerve')-0.3;
- if(t<tb){let h=bedroom(t)+sleeper(t)+narm(170,250,0.55,t,{rot:-62,blue:1,stars:clamp((t-a)/1)});
+ if(t<tb){const bl=clamp((t-a-0.6)/1.2); let h=bedroom(t)+sleeper(t)+`<ellipse cx="300" cy="330" rx="140" ry="100" fill="#2E52A0"/><path d="M170 300 Q300 220 400 240" stroke="#5A7AC8" stroke-width="5" fill="none"/>`+narm(190,352,0.62,t,{rot:4})+`<g opacity="${bl}">${narm(190,352,0.62,t,{rot:4,blue:1,stars:1})}</g>`+`<ellipse cx="70" cy="344" rx="70" ry="26" fill="#F2F4F8"/>`;
   return nfin(scam(180,320,sZ(t,a,tb,0.1),h));}
  let h=nbg(t);
  // vessel clamp vs nerve clamp
@@ -94,12 +100,15 @@ NR.lost=t=>{const a=A.lost.t0, tl=aw('lost','lift')-0.3;
   const k=clamp((t-a)/0.8); h+=`<g transform="translate(240 190) rotate(-20) scale(.45)" opacity="${1-0.6*k}"><g fill="none" stroke="#9FDBFF" stroke-width="4" stroke-dasharray="${8+10*k} ${4+14*k}"><path d="M-200 -30 Q-80 -34 0 -34 L30 -30 L30 34 L0 34 Q-80 34 -200 32Z"/><ellipse cx="50" cy="0" rx="40" ry="38"/></g></g>`;
   h+=`<g transform="translate(110 210)" filter="url(#drop)"><rect x="-70" y="-20" width="140" height="40" rx="10" fill="#14161C" stroke="#E5322D" stroke-width="3"/>${T(0,7,'📵 NO SIGNAL',16,'#E5322D')}</g>`;
   return nfin(h+at(t,a+0.3,180,575,'🧠 BRAIN: "WHAT ARM?"','#9FC8FF','#0B1020',-3,15));}
- // Alex lifts the arm, it flops
- h=bedroom(t);
- const p=clamp((t-tl)/1.4), ang=p<0.45?lerp(0,-70,eo(p/0.45)):lerp(-70,25,eob(clamp((p-0.45)/0.25)));
- h+=bust(130,330,0.85,t,{mood:p>0.6?'shock':'calm',lid:0.3,light:'phone'});
- h+=narm(150,450,0.7,t,{rot:ang,blue:1,stars:1});
- if(p>0.6){h+=sshake(t,tl+0.84,0.3,6)?'':''; h+=T(280,420,'FLOP!',24,'#fff',{st:'#0B1020',sw:5});}
+ // close-up: other hand lifts the limp arm by the wrist, then lets go
+ const p=clamp((t-tl)/1.5);
+ h=bedroom(t)+bust(270,250,0.6,t,{mood:p>0.6?'shock':'frown',lid:0.3,light:'phone'})+`<path d="M-20 420 Q180 396 380 414 V640 H-20Z" fill="#2E52A0"/>`;
+ const _p=p, up=p<0.5?eo(p/0.5):p<0.62?1:Math.max(0,1-eob(clamp((p-0.62)/0.2)));
+ const ang=-28*up; h+=narm(170,420-10*up,0.82,t,{rot:ang,blue:1,stars:1});
+ const wx=170+Math.cos(ang*Math.PI/180)*0, wy=420-10*up;
+ if(p<0.62) h+=narm(wx+22,wy-10,0.56,t,{rot:172});
+ if(p>0.64){h+=T(270,470,'FLOP!',24,'#fff',{st:'#0B1020',sw:5});}
+ 
  h+=bub(t,tl+0.9,240,220,'Whose arm is this?! 😳',{sz:12});
  return nfin(h+at(t,tl+0.4,180,575,'🫠 LIKE SOMEONE ELSE\'S','#FF8A2A','#fff',-3,15))};
 NR.wake=t=>{const a=A.wake.t0, tr=aw('wake','gone')-0.3, ts=aw('wake','switch')-0.3;
