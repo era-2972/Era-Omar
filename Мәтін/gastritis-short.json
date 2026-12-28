@@ -1,0 +1,73 @@
+{
+ "name": "gastritis-short",
+ "lang": "en",
+ "audio": ".matin/gastritis-short/voice.wav",
+ "page": "fastshort.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.05,
+  "gap": 0.22,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "text": "Where does gastritis come from? Often, it's not stress or spicy food. It's a *bacterium,* and it might be living in you *right now.*",
+   "act": "hook"
+  },
+  {
+   "text": "Your stomach is full of *acid.* Almost every germ that lands in it *dies.*",
+   "act": "acid"
+  },
+  {
+   "text": "The stomach itself is safe, because a thick layer of *mucus* protects its wall.",
+   "act": "mucus"
+  },
+  {
+   "text": "But one bacterium learned to live here. It's called *H. pylori,* and it's shaped like a *corkscrew.*",
+   "act": "meet"
+  },
+  {
+   "text": "It neutralizes the acid around itself, drills into the mucus, and *hides.*",
+   "act": "hide"
+  },
+  {
+   "text": "It can stay there for *years,* irritating the stomach wall until it gets inflamed. That's *gastritis.*",
+   "act": "gastritis"
+  },
+  {
+   "text": "Over time, acid can reach the wall and eat a sore into it. That's an *ulcer.*",
+   "act": "ulcer"
+  },
+  {
+   "text": "About *one in three* Americans carries it. Most people pick it up as *kids,* likely through saliva and unwashed hands.",
+   "act": "count"
+  },
+  {
+   "text": "And many live with it for years and feel *nothing.*",
+   "act": "silent"
+  },
+  {
+   "text": "So if your stomach hurts for more than a *month,* don't just pop antacids. See a doctor and ask to be tested for H. pylori.",
+   "act": "doctor"
+  },
+  {
+   "text": "Often, it's a simple *breath test.* Treatment usually takes about *two weeks.*",
+   "act": "test"
+  },
+  {
+   "text": "But black stools or vomiting blood can't wait. Call *nine one one.*",
+   "act": "emergency"
+  },
+  {
+   "text": "Hit *like,* comment if your stomach acts up too, send this to someone who needs it, and *subscribe* for more!",
+   "act": "end",
+   "pause": 2.6
+  }
+ ]
+}
