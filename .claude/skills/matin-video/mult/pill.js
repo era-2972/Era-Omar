@@ -64,8 +64,8 @@ const pfin=h=>h+svign()+grain();
 // ---------- scenes ----------
 PR.hook=t=>{const a=A.hook.t0, tf=aw('hook','follow')-0.2;
  let h=pmouth(t);
- const sl=clamp((t-tf-0.6)/0.9); h+=pill(180,lerp(440,300,eio(sl)),lerp(1.3,0.45,eio(sl)),t,{mood:sl>0.3?'shock':'happy',op:1-clamp((sl-0.7)/0.3)});
- h+=bub(t,a+0.5,250,370,'Hi! Where does it hurt? 💊',{sz:12,t1:tf+0.4});
+ const sl=clamp((t-tf-0.6)/0.9); h+=pill(180,lerp(395,290,eio(sl)),lerp(1.3,0.45,eio(sl)),t,{mood:sl>0.3?'shock':'happy',op:1-clamp((sl-0.7)/0.3)});
+ h+=bub(t,a+0.5,240,330,'Hi! Where does it hurt? 💊',{sz:12,t1:tf+0.4});
  if(sl>0.2) h+=T(260,280,'WHEEE!',18,'#fff',{st:'#0B1020',sw:4});
  return pfin(scam(180,330,1+0.12*clamp((t-a)/3),h))};
 PR.teeth=t=>{const a=A.teeth.t0, tr=aw('teeth','remember')-0.2;
@@ -81,7 +81,7 @@ PR.prost=t=>{const a=A.prost.t0, tp=aw('prost','prostaglandins')-0.3, tm=aw('pro
   const k=pop(t,a,0.4); h+=`<g transform="translate(180 310) scale(${0.8+0.2*k})"><circle r="90" fill="#C8202A" filter="url(#glow2)" opacity=".5"/><circle r="80" fill="url(#pPulpR)" stroke="#7A0A10" stroke-width="3"/><circle cx="-10" cy="-6" r="26" fill="#7A0A2A" opacity=".8"/><circle cx="-18" cy="-14" r="7" fill="#fff" opacity=".3"/></g>`;
   return pfin(h+at(t,a+0.3,180,575,'🔥 INFLAMED CELL','#E5322D','#fff',-3,15));}
  if(t<tm){h+=`<g transform="translate(180 310)"><circle r="70" fill="url(#pPulpR)" stroke="#7A0A10" stroke-width="3"/></g>`;
-  for(let k=0;k<12;k++){const p=clamp((t-tp-k*0.08)/1.2); const an=k*0.52; h+=prostM(180+Math.cos(an)*(60+110*eo(p)),310+Math.sin(an)*(60+130*eo(p)),0.9,t+k);}
+  for(let k=0;k<12;k++){const p=clamp((t-tp-k*0.08)/1.2); const an=k*0.52; h+=prostM(180+Math.cos(an)*(60+100*eo(p)),300+Math.sin(an)*(60+90*eo(p)),0.9,t+k);}
   return pfin(h+at(t,tp+0.2,180,575,'🔴 PROSTAGLANDINS','#E5322D','#fff',-3,15));}
  // nerve + sensitivity meter
  const lv=clamp((t-tm+0.3)/0.9);
@@ -92,7 +92,7 @@ PR.prost=t=>{const a=A.prost.t0, tp=aw('prost','prostaglandins')-0.3, tm=aw('pro
  return pfin(h)};
 PR.scream=t=>{const a=A.scream.t0; let h=`<rect width="360" height="640" fill="url(#pBg)"/>`;
  const fl=Math.sin(t*14)>0.2;
- h+=`<g transform="${sshake(t,a,9,5)}">`+molar(180,320,1.7,t,{sick:1,cut:1,pain:fl?1:0.2,mol:10})+`</g>`;
+ h+=`<g transform="${sshake(t,a,9,5)}">`+molar(180,300,1.45,t,{sick:1,cut:1,pain:fl?1:0.2,mol:10})+`</g>`;
  if(fl) h+=`<circle cx="180" cy="300" r="140" fill="#fff" opacity=".08"/>`;
  h+=T(80,200,'AAAA!',26,'#fff',{st:'#E5322D',sw:5})+T(290,240,'⚡',36,'#fff');
  return pfin(h+at(t,a+0.4,180,575,'😫 PAIN FROM EVERY LITTLE THING','#E5322D','#fff',-3,13))};
@@ -105,7 +105,7 @@ PR.swallow=t=>{const a=A.swallow.t0, tb=aw('swallow','blood')-0.3, tw=aw('swallo
  if(t>tc) h+=T(180,140,'🤷 LEFT? RIGHT?',18,'#fff',{st:'#0B1020',sw:4});
  return pfin(h+at(t,tw,180,575,'🌍 IT GOES EVERYWHERE','#2A7AE8','#fff',-3,15))};
 PR.healthy=t=>{const a=A.healthy.t0; let h=`<rect width="360" height="640" fill="url(#pBg)"/>`;
- h+=molar(180,350,1.45,t,{cut:1,mol:1,blue:10});
+ h+=molar(180,305,1.4,t,{cut:1,mol:1,blue:10});
  h+=pill(300,235,0.45,t,{mood:'happy'})+bub(t,a+0.4,300,290,'Bored 😴',{sz:12});
  h+=`<g transform="translate(90 168)" filter="url(#drop)"><rect x="-70" y="-22" width="140" height="44" rx="10" fill="#14161C" stroke="#2FA866" stroke-width="2.5"/>${T(0,-4,'PAIN SIGNAL',10,'#fff')}${T(0,14,'ZERO 😌',14,'#2FA866')}</g>`;
  return pfin(h+at(t,aw('healthy','thing')-0.2,180,575,'😌 YOU DON\'T NOTICE A THING','#2FA866','#fff',-3,14))};
@@ -116,7 +116,7 @@ function cpress(x,y,s,t,o={}){const st=o.jam?0:Math.max(0,Math.sin(t*9))*14; let
  return h+`</g>`}
 PR.factory=t=>{const a=A.factory.t0, tj=aw('factory','jams')-0.3, tc=aw('factory','calms')-0.3;
  let h=`<rect width="360" height="640" fill="url(#pBg)"/>`;
- h+=molar(180,360,1.5,t,{sick:1,cut:1,pain:t<tj&&Math.sin(t*14)>0.3?1:0,mol:t<tj?6:2,blue:t>tj?12:0,calm:t>tc});
+ h+=molar(180,305,1.4,t,{sick:1,cut:1,pain:t<tj&&Math.sin(t*14)>0.3?1:0,mol:t<tj?6:2,blue:t>tj?12:0,calm:t>tc});
  const jam=t>tj+0.3;
  [[62,300],[298,300]].forEach((p,i)=>{h+=cpress(p[0],p[1],0.7,t+i*0.3,{jam});
   if(!jam) for(let k=0;k<3;k++){const q=((t*1.2+k/3+i*0.5)%1); h+=prostM(p[0]+q*90*(i?-1:1),p[1]+30+q*40,0.6,t+k);}});
@@ -127,10 +127,10 @@ PR.factory=t=>{const a=A.factory.t0, tj=aw('factory','jams')-0.3, tc=aw('factory
  return pfin(h)};
 PR.both=t=>{const a=A.both.t0, te=aw('both','everywhere')-0.3, td=aw('both','difference')-0.3;
  let h=`<rect width="360" height="640" fill="url(#pBg)"/>`;
- h+=molar(105,330,1.1,t,{cut:1,blue:8,mol:t>td?0:1})+molar(255,330,1.1,t,{sick:1,cut:1,blue:8,mol:t>td?1:5,calm:t>td});
+ h+=molar(105,290,1.1,t,{cut:1,blue:8,mol:t>td?0:1})+molar(255,290,1.1,t,{sick:1,cut:1,blue:8,mol:t>td?1:5,calm:t>td});
  if(t>te) h+=T(180,170,'💊 = 💊',24,'#fff',{st:'#0B1020',sw:4});
  // pain lines
- const p=clamp((t-a)/2.2); let l1='',l2=''; for(let i=0;i<=40;i++){const x=i/40; l1+=`${i?'L':'M'}${40+x*120} ${470}`; const amp=x<0.5?18:18*Math.max(0,1-(x-0.5)*2.2); l2+=`${i?'L':'M'}${200+x*120} ${470-Math.abs(Math.sin(x*30))*amp}`;}
+ const p=clamp((t-a)/2.2); let l1='',l2=''; for(let i=0;i<=40;i++){const x=i/40; l1+=`${i?'L':'M'}${40+x*120} ${440}`; const amp=x<0.5?18:18*Math.max(0,1-(x-0.5)*2.2); l2+=`${i?'L':'M'}${200+x*120} ${440-Math.abs(Math.sin(x*30))*amp}`;}
  h+=`<g opacity="${pop(t,td,0.3)}"><path d="${l1}" stroke="#2FA866" stroke-width="3" fill="none"/><path d="${l2}" stroke="#E5322D" stroke-width="3" fill="none"/></g>`;
  return pfin(h+at(t,td+0.2,180,575,'YOU ONLY FEEL IT WHERE IT HURT','#FFD84A','#0B1020',-3,13))};
 PR.hole=t=>{const a=A.hole.t0, td=aw('hole','dentist')-0.3;
@@ -144,10 +144,10 @@ PR.end=t=>{const tl=aw('end','like')-0.15, tc=aw('end','comment')-0.15, tsd=aw('
  let h=`<rect width="360" height="640" fill="url(#pBg)"/>`;
  let inner=`<rect x="-30" y="-60" width="60" height="14" fill="#0B1020"/>${T(0,-50,'💬 Comments',6,'#fff')}`;
  const C=[['mia.sweets','3 days of ibuprofen, then dentist 💀'],['jake_99','so it doesn\'t know?? 🤯'],['ana_k','sending to my mom']]; C.forEach((c,i)=>{const k=pop(t,tc+0.2+i*0.35,0.25); if(k>0) inner+=`<g opacity="${k}"><circle cx="-22" cy="${-34+i*24}" r="5" fill="${['#E5322D','#2A7AE8','#2FA866'][i]}"/>${T(-14,-36+i*24,c[0],4.2,'#AEB8C4',{a:'start',w:700})}${T(-14,-29+i*24,c[1],4.2,'#fff',{a:'start'})}</g>`;});
- h+=`<g transform="translate(180 ${300+10*Math.sin(t*1.5)})">${phoneR(0,0,2.1,-4,inner,{bg:'#14182A'})}</g>`+pill(300,440,0.55,t,{mood:'happy'});
+ const hide=1-clamp((t-aw('end','more')-0.15)/0.3); h+=`<g opacity="${hide}"><g transform="translate(180 ${300+10*Math.sin(t*1.5)})">${phoneR(0,0,2.1,-4,inner,{bg:'#14182A'})}</g>${pill(300,440,0.55,t,{mood:'happy'})}</g>`;
  const B=[[tl,'👍 LIKE','#3E8EDE',70],[tc,'💬 COMMENT','#FFD84A',180],[tsb,'SUBSCRIBE 🔔','#E5322D',290]];
- B.forEach((b,i)=>{const k=pop(t,b[0],0.3); if(k<=0) return; const pr=t>b[0]+0.35&&t<b[0]+0.6?0.9:1; h+=`<g opacity="${k}" transform="translate(${b[3]} 160) scale(${(0.6+0.4*eob(k))*pr})" filter="url(#drop)"><rect x="-54" y="-20" width="108" height="40" rx="14" fill="${b[2]}" stroke="#0B1020" stroke-width="3"/>${T(0,6,b[1],13,i===1?'#0B1020':'#fff')}</g>`;});
- return pfin(h+at(t,tsd,180,575,'📤 SEND TO A TOOTHACHE IGNORER','#2A7AE8','#fff',-3,13))};
+ B.forEach((b,i)=>{const k=pop(t,b[0],0.3)*hide; if(k<=0) return; const pr=t>b[0]+0.35&&t<b[0]+0.6?0.9:1; h+=`<g opacity="${k}" transform="translate(${b[3]} 160) scale(${(0.6+0.4*eob(k))*pr})" filter="url(#drop)"><rect x="-54" y="-20" width="108" height="40" rx="14" fill="${b[2]}" stroke="#0B1020" stroke-width="3"/>${T(0,6,b[1],13,i===1?'#0B1020':'#fff')}</g>`;});
+ return pfin(h+(hide>0?`<g opacity="${hide}">${at(t,tsd,180,575,'📤 SEND TO A TOOTHACHE IGNORER','#2A7AE8','#fff',-3,13)}</g>`:''))};
 // ---------- hook into fastshort ----------
 const _plSetup=window.setup; window.setup=function(d){_plSetup(d); if(!d.scenes.some(s=>s.act==='factory')) return;
  RH=RH_PILL; for(const k in R) delete R[k]; Object.assign(R,PR);
