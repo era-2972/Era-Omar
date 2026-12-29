@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MS;font-weight:800;font-style:normal;unicode-range:U+0000-024F,U+2000-206F,U+203A;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:MS;font-weight:900;font-style:italic;unicode-range:U+0000-024F,U+2000-206F;src:url(fonts/montserrat-latin-900-italic.woff2)}
+@font-face{font-family:MS;font-weight:600;font-style:normal;unicode-range:U+0000-024F,U+2000-206F;src:url(fonts/montserrat-latin-600-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:360px;height:640px;overflow:hidden;background:#0a1030;font-family:MS}
+canvas#c{position:absolute;left:0;top:0;width:360px;height:640px}
+#logo{position:absolute;left:14px;top:34px;font-weight:900;font-style:italic;font-size:13px;color:#fff;background:#0B1020cc;border-radius:8px;padding:4px 9px}#logo i{color:#7CFF6B}
+#cap{position:absolute;left:0;right:0;top:112px;text-align:center}
+#cap span{display:inline-block;font-weight:900;font-style:italic;font-size:31px;line-height:1.05;letter-spacing:-.5px;color:#fff;background:#0B1020e6;border-radius:12px;padding:7px 16px 9px;text-transform:uppercase}
+#cap span.e{background:#FFD23F;color:#10142a}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,transparent 55%,#050818aa 100%)}
+#fl{position:absolute;inset:0;background:#fff;opacity:0}
+#tag{position:absolute;left:0;right:0;bottom:118px;text-align:center}#tag span{display:inline-block;font-weight:900;font-style:italic;font-size:22px;color:#fff;border-radius:11px;padding:7px 15px 8px;text-transform:uppercase}
+#ecg{position:absolute;left:0;top:420px;width:360px;height:90px}
+#ga{position:absolute;right:16px;top:190px;width:10px;height:270px;border-radius:6px;background:linear-gradient(#7FE9FF,#1B3FA8 55%,#0a1030);border:2px solid #fff}#ga i{position:absolute;right:-6px;width:22px;height:8px;border-radius:4px;background:#FFD23F}#ga b{position:absolute;right:18px;font:italic 900 12px MS;color:#fff;white-space:nowrap}
+#cta{position:absolute;left:0;right:0;bottom:92px;text-align:center}#cta div{display:inline-block;font-weight:900;font-size:19px;border-radius:14px;padding:11px 14px;margin:0 4px 10px;color:#fff;background:#2B6BFF;visibility:hidden}#cta #c2{background:#12A594}#cta #c3{background:#E8172F;font-size:25px;padding:13px 26px}
+</style></head><body><canvas id="c"></canvas><div id="vig"></div><div id="logo"><i>XRAY</i> LAB</div><div id="cap"><span></span></div><svg id="ecg" viewBox="0 0 360 90"><path fill="none" stroke="#5CFF9B" stroke-width="4" stroke-linejoin="round"/></svg><div id="ga"><i></i><b style="top:4px">LIGHT</b><b style="bottom:4px">DEEP</b></div><div id="tag"><span></span></div><div id="cta"><div id="c1">LIKE</div><div id="c2">COMMENT</div><br><div id="c3">SUBSCRIBE</div></div><div id="fl"></div>
+<script src="lib/three.iife.js"></script><script src="room.js"></script><script src="room5.js"></script></body></html>

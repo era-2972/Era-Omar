@@ -1,0 +1,66 @@
+{
+ "name": "alarm3d-short",
+ "lang": "en",
+ "audio": ".matin/alarm3d-short/voice.wav",
+ "page": "room5.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "s0",
+   "text": "You set *five alarms* so you can't oversleep."
+  },
+  {
+   "act": "s1",
+   "text": "The first one *rings.* *Slap.* The second one *rings.* *Slap.*"
+  },
+  {
+   "act": "s2",
+   "text": "Then you open your eyes, and it's *eight forty seven.*",
+   "pause": 1.3
+  },
+  {
+   "act": "s3",
+   "text": "Here's why. Sleep moves in *waves,* light and deep. Get yanked out of the *deep* part, and your brain wakes up in a *fog.* It's called *sleep inertia.*"
+  },
+  {
+   "act": "s4",
+   "text": "Now do that *five times.* Your head starts to clear, and *boom,* the next alarm. You're groggy *again.*"
+  },
+  {
+   "act": "s5",
+   "text": "Half asleep, your memory barely works. So you hit snooze, and *forget* you ever did it. Pure *autopilot.*"
+  },
+  {
+   "act": "s6",
+   "text": "Your body hates it too. A loud alarm is a tiny *scare,* so your heart starts *racing.*"
+  },
+  {
+   "act": "s7",
+   "text": "And the part of your brain that keeps you calm wakes up *last.* That's why mornings feel like an *attack.*"
+  },
+  {
+   "act": "s8",
+   "text": "Even the sound matters. In one study, people who woke to a *melody* felt less groggy than people who woke to a *beep.*"
+  },
+  {
+   "act": "s9",
+   "text": "So fix it. Set *one* alarm, for when you really need to get up. Put your phone *across the room.* And pick a song you *love.*"
+  },
+  {
+   "act": "s10",
+   "text": "Hit *like,* comment how many alarms you set, and *subscribe* for more!",
+   "pause": 2.0
+  }
+ ]
+}
