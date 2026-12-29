@@ -1,0 +1,49 @@
+{
+ "name": "burn-demo",
+ "lang": "en",
+ "audio": ".matin/burn-demo/voice.wav",
+ "page": "burn.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "a",
+   "text": "Burned your hand? Skip the *butter* and the *toothpaste.*"
+  },
+  {
+   "act": "b",
+   "text": "Your skin can still be holding *heat.*"
+  },
+  {
+   "act": "c",
+   "text": "Cool it under *running water* for *twenty minutes.*",
+   "pause": 1.2
+  }
+ ],
+ "ev_sfx": [
+  [
+   1.38,
+   "click"
+  ],
+  [
+   1.98,
+   "click"
+  ],
+  [
+   5.05,
+   "water",
+   4.6,
+   0.16
+  ]
+ ]
+}

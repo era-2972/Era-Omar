@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MS;font-weight:800;font-style:normal;unicode-range:U+0000-024F,U+2000-206F,U+203A;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:MS;font-weight:900;font-style:italic;unicode-range:U+0000-024F,U+2000-206F;src:url(fonts/montserrat-latin-900-italic.woff2)}
+@font-face{font-family:MS;font-weight:600;font-style:normal;unicode-range:U+0000-024F,U+2000-206F;src:url(fonts/montserrat-latin-600-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:360px;height:640px;overflow:hidden;background:#050a1c;font-family:MS}
+canvas#c{position:absolute;left:0;top:0;width:360px;height:640px}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 58%,#02040c99 100%)}
+#logo{position:absolute;left:14px;top:34px;font-weight:900;font-style:italic;font-size:13px;color:#fff;background:#0B1020cc;border-radius:8px;padding:4px 9px}#logo i{color:#7CFF6B}
+#cap{position:absolute;left:0;right:0;top:96px;text-align:center}
+#cap span{display:inline-block;font-weight:900;font-style:italic;font-size:29px;color:#fff;background:#0B1020e6;border-radius:12px;padding:7px 15px 9px;text-transform:uppercase;line-height:1.05}
+#cap span.e{background:#FFD23F;color:#10142a}
+.no{position:absolute;bottom:112px;font-weight:900;font-style:italic;font-size:19px;color:#fff;background:#E8172F;border-radius:11px;padding:8px 13px 9px;visibility:hidden}
+#th{position:absolute;left:0;right:0;top:166px;text-align:center;font-weight:900;font-size:12px;letter-spacing:1px;color:#FFD23F;display:none}#th b{display:inline-block;border:2px solid #FFD23F;border-radius:7px;padding:4px 9px;background:#000a}
+#bar{position:absolute;right:14px;top:220px;width:12px;height:230px;border-radius:7px;border:2px solid #fff;background:linear-gradient(#fff,#ffe14a 18%,#ff6a1f 40%,#c01f8a 62%,#4a168c 80%,#0a1240);display:none}
+#bar span{position:absolute;right:18px;font:italic 900 11px MS;color:#fff}
+.br{position:absolute;width:26px;height:26px;border:3px solid #fff;display:none}
+#tm{position:absolute;left:0;right:0;bottom:112px;text-align:center;display:none}#tm b{display:inline-block;font-weight:900;font-size:30px;color:#10142a;background:#5CFF9B;border-radius:13px;padding:7px 18px 9px;font-variant-numeric:tabular-nums}
+#ln{position:absolute;left:0;right:0;height:4px;background:#8ff0ff;box-shadow:0 0 18px 6px #3fd6ff;display:none}
+</style></head><body><canvas id="c"></canvas><div id="vig"></div><div id="ln"></div><div id="logo"><i>XRAY</i> LAB</div><div id="cap"><span></span></div>
+<div id="th"><b>THERMAL VIEW · ILLUSTRATION</b></div><div id="bar"><span style="top:2px">HOT</span><span style="bottom:2px">COOL</span></div>
+<div class="br" style="left:54px;top:226px;border-right:0;border-bottom:0"></div><div class="br" style="right:54px;top:226px;border-left:0;border-bottom:0"></div><div class="br" style="left:54px;top:426px;border-right:0;border-top:0"></div><div class="br" style="right:54px;top:426px;border-left:0;border-top:0"></div>
+<div class="no" id="n1" style="left:40px;bottom:164px">✕ BUTTER</div><div class="no" id="n2" style="right:30px;bottom:108px">✕ TOOTHPASTE</div><div id="tm"><b></b></div>
+<script src="lib/three.iife.js"></script><script src="burn.js"></script></body></html>
