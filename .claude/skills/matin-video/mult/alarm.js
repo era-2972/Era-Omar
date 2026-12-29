@@ -8,14 +8,15 @@ function alist(x,y,s,t,on,o={}){let inner=`<rect x="-30" y="-60" width="60" heig
  return `<g transform="translate(${x} ${y})">${phoneR(0,0,s,o.rot||0,inner,{bg:'#14182A'})}</g>`}
 function aring(x,y,s,t,col='#E5322D'){let h='';for(let k=0;k<3;k++){const p=(t*1.6+k/3)%1; h+=`<circle cx="${x}" cy="${y}" r="${s*(20+40*p)}" fill="none" stroke="${col}" stroke-width="3" opacity="${1-p}"/>`;} return h}
 function meter(x,y,lbl,v,col){return `<g transform="translate(${x} ${y})" filter="url(#drop)"><rect x="-110" y="-26" width="220" height="52" rx="12" fill="#14161C" stroke="#fff" stroke-width="2"/>${T(-96,-6,lbl,11,'#fff',{a:'start'})}${T(96,-6,Math.round(v*100)+'%',13,col,{a:'end'})}<rect x="-96" y="4" width="192" height="12" rx="6" fill="#2A2E36"/><rect x="-96" y="4" width="${192*clamp(v)}" height="12" rx="6" fill="${col}"/></g>`}
-function stars(x,y,t){let h='';for(let k=0;k<5;k++){const a=t*4+k*1.256; h+=T(x+Math.cos(a)*40,y+Math.sin(a)*12,'⭐',14,'#FFD84A');} return h}
+function stars(x,y,t){let h='';for(let k=0;k<5;k++){const a=t*4+k*1.256; h+=T(x+Math.cos(a)*40,y+Math.sin(a)*12,'⭐',14,'#FFD84A',{w:400});} return h}
 function asleeper(t,o){return sleeper(t,o).replace(/#2E52A0/g,'url(#aCheck)').replace(/#5A7AC8/g,'#E05058')}
 function aSleeve(){return `<path d="M-215 -41 C-150 -45 -80 -37 -18 -30 Q-8 -29 -8 -20 L-8 22 Q-8 31 -18 31 C-80 37 -150 45 -215 43Z" fill="url(#aSlv)"/><path d="M-200 -30 C-140 -33 -80 -27 -30 -21" stroke="#fff" stroke-width="4" opacity=".18" fill="none" stroke-linecap="round"/><path d="M-120 -8 q20 6 40 0 M-170 10 q24 6 46 -2" stroke="#4A525E" stroke-width="2" fill="none" opacity=".6"/><rect x="-26" y="-31" width="18" height="62" rx="7" fill="#5E6672"/><path d="M-22 -26 V26 M-16 -26 V26" stroke="#4A525E" stroke-width="1.4" opacity=".7"/>`}
 // arm coming out from under the duvet at the shoulder (bx,by)
-function finger(x,y,rot,sz=40){return `<g transform="translate(${x} ${y+sz*0.55})" filter="url(#drop)">${T(0,sz*0.35,'☝️',sz,'#fff')}</g>`}
+function finger(x,y,rot,sz=40){return `<g transform="translate(${x} ${y+sz*0.55})" filter="url(#drop)">${T(0,sz*0.35,'☝️',sz,'#fff',{w:400})}</g>`}
 function duvArm(bx,by,rot,s,t){const L=(215+70)*s, r=rot*Math.PI/180; return finger(bx+L*Math.cos(r),by+L*Math.sin(r),rot)}
 function tapFx(x,y,t,t0){const p=clamp((t-t0)/0.5); if(p<=0||p>=1) return ''; return `<circle cx="${x}" cy="${y}" r="${6+26*p}" fill="none" stroke="#fff" stroke-width="3" opacity="${1-p}"/><circle cx="${x}" cy="${y}" r="9" fill="#fff" opacity="${0.6*(1-p)}"/>`}
-const afin=h=>(h.includes('url(#aCheck)')?h+'<rect y="400" width="360" height="240" fill="url(#aShade)"/>':h)+svign()+grain();
+const aEmo=h=>h.replace(/(\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*)/gu,'<tspan font-style="normal">$1</tspan>');
+const afin=h=>aEmo(h.includes('url(#aCheck)')?h+'<rect y="400" width="360" height="240" fill="url(#aShade)"/>':h)+svign()+grain();
 // ---------- scenes ----------
 ALR.hook=t=>{const a=A.hook.t0, tw=aw('hook','wrecked')-0.4;
  if(t<tw){let h=bedroom(t)+asleeper(t,{zz:0});
@@ -34,7 +35,7 @@ ALR.waves=t=>{const a=A.waves.t0, ty=aw('waves','yanked')-0.3, tf=aw('waves','fo
   h+=T(50,250,'LIGHT ☁️',14,'#9FC8FF',{st:'#0B1020',sw:3})+T(70,440,'DEEP 🌊',14,'#5A8AE8',{st:'#0B1020',sw:3});
   const pull=t>ty?eio(clamp((t-ty)/0.7)):0, by=lerp(420,260,pull);
   h+=`<g transform="translate(200 ${by+Math.sin(t*2)*6})"><rect x="-50" y="-10" width="100" height="22" rx="6" fill="#E9EEF3"/><rect x="-50" y="2" width="100" height="16" rx="4" fill="#C8202A"/><ellipse cx="-34" cy="-10" rx="16" ry="8" fill="#fff"/>${T(-30,-14,'😴',14,'#fff')}</g>`;
-  if(t>ty-0.3){h+=`<path d="M200 0 V${by-30}" stroke="#AEB8C4" stroke-width="2.5"/><path d="M200 ${by-30} q0 14 -10 14" stroke="#AEB8C4" stroke-width="3" fill="none"/>${T(214,by-44,'🔔',22,'#fff')}`+aring(214,by-50,0.6,t);}
+  if(t>ty-0.3){h+=`<path d="M200 0 V${by-30}" stroke="#AEB8C4" stroke-width="2.5"/><path d="M200 ${by-30} q0 14 -10 14" stroke="#AEB8C4" stroke-width="3" fill="none"/>${T(214,by-44,'🔔',22,'#fff',{w:400})}`+aring(214,by-50,0.6,t);}
   return afin(h);}
  let h=bedroom(t)+bust(180,300,1.0,t,{mood:'shock',lid:0.5,bags:2,look:Math.sin(t*3)})+stars(180,200,t);
  for(let k=0;k<6;k++){const q=(t*0.3+k/6)%1; h+=`<ellipse cx="${40+k*56+Math.sin(t+k)*10}" cy="${230+40*Math.sin(k)}" rx="${50+20*q}" ry="22" fill="#C8D0E0" opacity="${0.25*(1-Math.abs(q-0.5)*2)}" filter="url(#blur5)"/>`;}
@@ -71,7 +72,7 @@ ALR.heart=t=>{const a=A.heart.t0, tr=aw('heart','races')-0.3, tl=aw('heart','las
  if(t<tl){h+=gbody(180,330,0.95,{col:'#5AA8F0'}); const b=1+0.18*Math.max(0,Math.sin(t*(t>tr?16:8)));
   h+=`<g transform="translate(192 230) scale(${b})" filter="url(#glow2)"><path d="M0 12 C-24 -4 -22 -24 -8 -24 C-2 -24 0 -18 0 -16 C0 -18 2 -24 8 -24 C22 -24 24 -4 0 12Z" fill="#E5322D"/></g>`;
   let e='M20 470'; for(let x=20;x<=340;x+=4){const ph=((x+t*(t>tr?260:120))%80); const yy=ph<6?470-34:ph<10?470+20:470; e+=` L${x} ${yy}`;} h+=`<path d="${e}" stroke="#2FA866" stroke-width="3" fill="none" filter="url(#glow2)"/>`;
-  h+=`<g transform="translate(70 170)" opacity="${pop(t,a+0.3,0.3)}">${T(0,0,'😱 ⏰',28,'#fff')}</g>`;
+  h+=`<g transform="translate(70 170)" opacity="${pop(t,a+0.3,0.3)}">${T(0,0,'😱 ⏰',28,'#fff',{w:400})}</g>`;
   return afin(h+(t>tr?at(t,tr,180,575,'💓 HEART RACES · BP JUMPS','#E5322D','#fff',-3,14):''));}
  if(t<tg){h+=nbrain(180,300,1.6,t);
   h+=`<path d="M-60 10 Q-70 -40 -30 -52 Q-20 -54 -14 -50 Q-30 -10 -40 40 Q-60 40 -60 10Z" transform="translate(180 300) scale(1.6)" fill="#6A6E78" opacity=".85"/>`;
@@ -80,7 +81,7 @@ ALR.heart=t=>{const a=A.heart.t0, tr=aw('heart','races')-0.3, tl=aw('heart','las
   h+=meter(180,440,'🧘 EMOTION CONTROL',0.01+0.02*clamp((t-tl)/1.5),'#E5322D');
   return afin(h);}
  h=kitchen(t)+bust(130,320,0.95,t,{mood:'angry',lid:0.35,red:0.5,bags:2});
- h+=`<g transform="translate(290 400)">${T(0,0,'☕',40,'#fff')}</g>`+bub(t,tg,270,250,'Good morning! ☀️',{sz:13});
+ h+=`<g transform="translate(290 400)">${T(0,0,'☕',40,'#fff',{w:400})}</g>`+bub(t,tg,270,250,'Good morning! ☀️',{sz:13});
  if(t>tg+0.7) h+=T(110,190,'GRRR!',26,'#fff',{st:'#E5322D',sw:5});
  return afin(h)};
 ALR.sound=t=>{const a=A.sound.t0, tm=aw('sound','melody')-0.3;
@@ -88,7 +89,7 @@ ALR.sound=t=>{const a=A.sound.t0, tm=aw('sound','melody')-0.3;
  h+=T(90,170,'📢 BEEP',18,'#E5322D',{st:'#0B1020',sw:4})+T(270,170,'🎵 MELODY',18,'#2FA866',{st:'#0B1020',sw:4});
  h+=bust(90,330,0.6,t,{mood:'frown',lid:0.65,bags:2.5})+bust(270,330,0.6,t,{mood:'calm',lid:0.15});
  for(let k=0;k<3;k++){const p=(t*1.8+k/3)%1; h+=`<path d="M${50-p*20} ${230-p*20} l10 -10 l-6 0 l10 -10" stroke="#E5322D" stroke-width="3" fill="none" opacity="${1-p}"/><path d="M${130+p*20} ${230-p*20} l-10 -10 l6 0 l-10 -10" stroke="#E5322D" stroke-width="3" fill="none" opacity="${1-p}"/>`;
-  h+=T(240+30*k+Math.sin(t*3+k)*6,230-((t*30+k*20)%40),'♪',18,'#7CFF6B');}
+  h+=T(240+30*k+Math.sin(t*3+k)*6,230-((t*30+k*20)%40),'♪',18,'#7CFF6B',{w:400});}
  h+=`<g transform="translate(90 250)" opacity="${pop(t,a+0.6,0.3)}">${''}</g>`;
  if(t>tm) h+=meter(90,440,'GROGGY',0.8,'#E5322D').replace('translate(90 440)','translate(90 440) scale(.75)')+meter(270,440,'GROGGY',0.4,'#2FA866').replace('translate(270 440)','translate(270 440) scale(.75)');
  return afin(h+at(t,a+0.5,180,575,'🔬 1 STUDY: MELODY = LESS GROGGY','#2FA866','#fff',-3,13))};
