@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MS;font-weight:800;font-style:normal;unicode-range:U+0000-024F,U+2000-206F,U+203A;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:MS;font-weight:900;font-style:italic;unicode-range:U+0000-024F,U+2000-206F;src:url(fonts/montserrat-latin-900-italic.woff2)}
+@font-face{font-family:MS;font-weight:600;font-style:normal;unicode-range:U+0000-024F,U+2000-206F;src:url(fonts/montserrat-latin-600-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:360px;height:640px;overflow:hidden;background:#070d22;font-family:MS}
+canvas#c{position:absolute;left:0;top:0;width:360px;height:640px}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 58%,#02040c99 100%)}
+#logo{position:absolute;left:14px;top:34px;font-weight:900;font-style:italic;font-size:13px;color:#fff;background:#0B1020cc;border-radius:8px;padding:4px 9px}#logo i{color:#7CFF6B}
+#cap{position:absolute;left:0;right:0;top:96px;text-align:center}
+#cap span{display:inline-block;font-weight:900;font-style:italic;font-size:29px;color:#fff;background:#0B1020e6;border-radius:12px;padding:7px 15px 9px;text-transform:uppercase;line-height:1.05}
+#cap span.e{background:#FFD23F;color:#10142a}
+#tag{position:absolute;left:8px;right:8px;bottom:104px;text-align:center}#tag span{display:inline-block;font:italic 900 20px MS;color:#fff;border-radius:11px;padding:8px 14px 9px;text-transform:uppercase;visibility:hidden}
+#tm{position:absolute;left:0;right:0;top:162px;text-align:center;display:none}#tm b{display:inline-block;font:900 36px MS;color:#FFB534;background:#0a0d16;border:3px solid #3a4054;border-radius:12px;padding:4px 20px 6px;font-variant-numeric:tabular-nums}
+#num{position:absolute;left:0;right:0;top:166px;text-align:center;display:none}#num b{display:block;font:900 33px MS;color:#FFD23F;text-shadow:0 3px 0 #10142a,0 0 18px #000;font-variant-numeric:tabular-nums}#num i{display:inline-block;font:900 13px MS;color:#fff;background:#0b1020dd;border-radius:7px;padding:3px 9px}
+.lb{position:absolute;font:900 13px MS;color:#fff;background:#0b1020e6;border:2px solid #8fe9ff;border-radius:8px;padding:4px 9px;display:none}
+#cta{position:absolute;left:0;right:0;bottom:78px;text-align:center}#cta div{display:inline-block;font-weight:900;border-radius:14px;margin:0 5px 10px;color:#fff;visibility:hidden}#y,#n{font-size:26px;padding:10px 30px}#y{background:#12A594}#n{background:#E8172F}#lk{font-size:18px;padding:10px 18px;background:#2B6BFF}#sb{font-size:21px;padding:11px 22px;background:#E8172F}
+</style></head><body><canvas id="c"></canvas><div id="vig"></div><div id="logo"><i>XRAY</i> LAB</div><div id="cap"><span></span></div>
+<div id="tm"><b></b></div><div id="num"><b></b><i></i></div><div class="lb" id="l1">HAIR</div><div class="lb" id="l2">PLASTIC PIECES</div><div id="tag"><span></span></div>
+<div id="cta"><div id="y">YES</div><div id="n">NO</div><br><div id="lk">LIKE</div><div id="sb">SUBSCRIBE</div></div>
+<script src="lib/three.iife.js"></script><script src="plastic.js"></script></body></html>

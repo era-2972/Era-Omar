@@ -1,0 +1,61 @@
+{
+ "name": "plastic-short",
+ "lang": "en",
+ "audio": ".matin/plastic-short/voice.wav",
+ "page": "plastic.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "s0",
+   "text": "Do you reheat lunch in a *plastic* container?"
+  },
+  {
+   "act": "s1",
+   "text": "In a lab study, *three minutes* in the microwave released tiny *plastic particles.*"
+  },
+  {
+   "act": "s2",
+   "text": "Some containers shed over *two billion* nanoparticles from just *one square centimeter.*"
+  },
+  {
+   "act": "s3",
+   "text": "You can't see them. They're far thinner than a *hair.*"
+  },
+  {
+   "act": "s4",
+   "text": "Scientists tested them on kidney cells in a dish. At a *very high dose,* about *three quarters* died."
+  },
+  {
+   "act": "s5",
+   "text": "That's a *lab test,* not your body. Effects in people are still being *studied.*"
+  },
+  {
+   "act": "s6",
+   "text": "But the fix is easy. Move your food to *glass* or *ceramic,* then heat it."
+  },
+  {
+   "act": "s7",
+   "text": "Let hot food *cool* before it goes into plastic."
+  },
+  {
+   "act": "s8",
+   "text": "And for a baby, don't microwave milk or food in *plastic.*"
+  },
+  {
+   "act": "s9",
+   "text": "Do you heat food in plastic? Comment *yes* or *no,* hit *like,* and *subscribe!*",
+   "pause": 2.0
+  }
+ ]
+}
