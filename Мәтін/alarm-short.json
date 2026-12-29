@@ -1,0 +1,57 @@
+{
+ "name": "alarm-short",
+ "lang": "en",
+ "audio": ".matin/alarm-short/voice.wav",
+ "page": "fastshort.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "text": "Setting *five alarms* so you don't oversleep? That might be exactly why you wake up feeling *wrecked.*",
+   "act": "hook"
+  },
+  {
+   "text": "Sleep comes in *waves,* light and deep. Get yanked out of deep sleep, and your brain runs in a *fog* for a while. Scientists call it *sleep inertia.*",
+   "act": "waves"
+  },
+  {
+   "text": "Now do that *five times.* The first one goes off. Your head starts clearing, and *boom,* number two. Back to zero.",
+   "act": "five"
+  },
+  {
+   "text": "Half asleep, your memory barely works. You hit snooze and instantly *forget.* So the last alarm gets switched off on *autopilot.*",
+   "act": "auto"
+  },
+  {
+   "text": "Shout out to everyone who swore the alarm *never rang.*",
+   "act": "late"
+  },
+  {
+   "text": "A loud alarm is a tiny *scare* for your body. Your heart races. And the part of your brain that keeps you calm wakes up *last.* That's why *good morning* feels like an attack.",
+   "act": "heart"
+  },
+  {
+   "text": "Even the sound matters. In one study, people felt less groggy waking up to a *melody* than to a harsh *beep.*",
+   "act": "sound"
+  },
+  {
+   "text": "The fix? *One* alarm, set for when you actually need to get up. Put your phone *across the room.* And swap the beep for a song you *love.*",
+   "act": "fix"
+  },
+  {
+   "text": "Hit *like,* comment how many alarms you set, send this to your snooze button friend, and *subscribe* for more!",
+   "act": "end",
+   "pause": 2.6
+  }
+ ]
+}
