@@ -1,0 +1,57 @@
+{
+ "name": "meal-short",
+ "lang": "en",
+ "audio": ".matin/meal-short/voice.wav",
+ "page": "fastshort.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "text": "What happens to your body *after you eat?* Let's follow one plate of *pasta* through you.",
+   "act": "hook"
+  },
+  {
+   "text": "It starts in your *mouth.* Saliva already begins breaking *starch* down into sugar.",
+   "act": "mouth"
+  },
+  {
+   "text": "Your *stomach* stretches, churns, and soaks it in *acid.* But the *I'm full* signal can take around *twenty minutes* to reach your brain. That's why eating fast makes it easy to *overeat.*",
+   "act": "stomach"
+  },
+  {
+   "text": "In your small intestine, the starch becomes *glucose* and slips into your *blood.* Your blood sugar *rises.*",
+   "act": "glucose"
+  },
+  {
+   "text": "Your pancreas answers with *insulin,* the key that lets sugar into your *cells* for energy.",
+   "act": "insulin"
+  },
+  {
+   "text": "A sugary drink hits *faster.* No fiber, no protein, so blood sugar *spikes,* then *drops.*",
+   "act": "soda"
+  },
+  {
+   "text": "Feeling *sleepy* after a big meal? Scientists still debate exactly why, but big, carb heavy meals make it more *likely.*",
+   "act": "sleepy"
+  },
+  {
+   "text": "Easy fix: take a short *walk* after you eat. Studies show even *a few minutes* can lower the sugar *spike.*",
+   "act": "walk"
+  },
+  {
+   "text": "Hit *like,* comment your go to meal, send this to someone who naps after lunch, and *follow* for more health facts!",
+   "act": "end",
+   "pause": 2.6
+  }
+ ]
+}

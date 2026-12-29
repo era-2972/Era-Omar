@@ -134,7 +134,7 @@ window.draw=function(t){
   const tgt=t<tsb-0.35?pL:pS, from=t<tsb-0.35?[300,600]:pL; const mk=eio(clamp((t-(t<tsb-0.35?tl-0.5:tsb-0.5))/0.45)); cu.style.left=lerp(from[0],tgt[0],mk)+'px'; cu.style.top=lerp(from[1],tgt[1],mk)+'px';
   const pl=clamp((t-tl)/0.25), ps=clamp((t-tsb)/0.25);
   $('#like').style.transform=`scale(${t>=tl?1+0.18*Math.sin(Math.PI*pl):1})`; $('#like').style.background=t>=tl?'#3E8EDE':'#fff'; $('#like').style.color=t>=tl?'#fff':'#0B1020';
-  $('#subs').style.transform=`scale(${(t>=tsb?1+0.18*Math.sin(Math.PI*ps):1)*(1.08+0.05*Math.sin(t*10))})`; $('#subs').textContent=t>=tsb?'SUBSCRIBED ✓':'SUBSCRIBE 🔔'; $('#subs').style.background=t>=tsb?'#59607A':'#E5322D';
+  $('#subs').style.transform=`scale(${(t>=tsb?1+0.18*Math.sin(Math.PI*ps):1)*(1.08+0.05*Math.sin(t*10))})`; $('#subs').textContent=$('#subs').dataset.f?(t>=tsb?'FOLLOWING ✓':'FOLLOW ➕'):(t>=tsb?'SUBSCRIBED ✓':'SUBSCRIBE 🔔'); $('#subs').style.background=t>=tsb?'#59607A':'#E5322D';
  } else $('#cursor').style.opacity=0;
  $('#flash').style.opacity=act==='hook'?0.7*(1-clamp(ta/0.15)):0.3*(1-clamp(ta/0.12));
  rBar(t,act);
