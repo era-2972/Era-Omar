@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MS;font-weight:800;font-style:normal;unicode-range:U+0000-024F,U+2000-206F,U+203A;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:MS;font-weight:900;font-style:italic;unicode-range:U+0000-024F,U+2000-206F;src:url(fonts/montserrat-latin-900-italic.woff2)}
+@font-face{font-family:MS;font-weight:600;font-style:normal;unicode-range:U+0000-024F,U+2000-206F;src:url(fonts/montserrat-latin-600-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:360px;height:640px;overflow:hidden;background:#050a1c;font-family:MS}
+canvas#c{position:absolute;left:0;top:0;width:360px;height:640px}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 58%,#02040c99 100%)}
+#logo{position:absolute;left:14px;top:34px;font-weight:900;font-style:italic;font-size:13px;color:#fff;background:#0B1020cc;border-radius:8px;padding:4px 9px}#logo i{color:#7CFF6B}
+#cap{position:absolute;left:0;right:0;top:96px;text-align:center}
+#cap span{display:inline-block;font-weight:900;font-style:italic;font-size:29px;color:#fff;background:#0B1020e6;border-radius:12px;padding:7px 15px 9px;text-transform:uppercase;line-height:1.05}
+#cap span.e{background:#FFD23F;color:#10142a}
+.no{position:absolute;bottom:112px;font-weight:900;font-style:italic;font-size:19px;color:#fff;background:#E8172F;border-radius:11px;padding:8px 13px 9px;visibility:hidden}
+#th{position:absolute;left:0;right:0;top:166px;text-align:center;font-weight:900;font-size:12px;letter-spacing:1px;color:#FFD23F;display:none}#th b{display:inline-block;border:2px solid #FFD23F;border-radius:7px;padding:4px 9px;background:#000a}
+#bar{position:absolute;right:14px;top:220px;width:12px;height:230px;border-radius:7px;border:2px solid #fff;background:linear-gradient(#fff,#ffe14a 18%,#ff6a1f 40%,#c01f8a 62%,#4a168c 80%,#0a1240);display:none}
+#bar span{position:absolute;right:18px;font:italic 900 11px MS;color:#fff}
+.br{position:absolute;width:26px;height:26px;border:3px solid #fff;display:none}
+#tm{position:absolute;left:0;right:0;bottom:112px;text-align:center;display:none}#tm b{display:inline-block;font-weight:900;font-size:30px;color:#10142a;background:#5CFF9B;border-radius:13px;padding:7px 18px 9px;font-variant-numeric:tabular-nums}
+#ln{position:absolute;left:0;right:0;height:4px;background:#8ff0ff;box-shadow:0 0 18px 6px #3fd6ff;display:none}
+.card{position:absolute;left:22px;right:22px;top:165px;display:none;text-align:center}.card h{display:block;font:italic 900 24px/1.1 MS;color:#fff;margin-bottom:12px}
+#em .g{display:inline-block;width:148px;margin:5px;background:#3a0d18f0;border:3px solid #ff3b52;border-radius:16px;padding:14px 4px 11px;font:900 13px MS;color:#fff}#em .g i{display:block;font:normal 38px/1.2 MS;margin-bottom:4px}
+#ck div{margin:8px 0;background:#0b1224f2;border:2px solid #5CFF9B;border-radius:13px;padding:12px 14px;font:900 17px MS;color:#fff;text-align:left}#ck div.n{border-color:#ff3b52}#ck div b{color:#5CFF9B;margin-right:8px}#ck div.n b{color:#ff3b52}
+#cta{position:absolute;left:0;right:0;bottom:92px;text-align:center}#cta div{display:inline-block;font-weight:900;font-size:19px;border-radius:14px;padding:11px 14px;margin:0 4px 10px;color:#fff;background:#2B6BFF;visibility:hidden}#cta #c2{background:#12A594}#cta #c3{background:#E8172F;font-size:25px;padding:13px 26px}
+#x{position:absolute;left:0;right:0;top:210px;text-align:center;font:900 190px/1 MS;color:#ff2740;text-shadow:0 0 6px #fff,0 8px 24px #0009;display:none}
+#tag{position:absolute;left:0;right:0;bottom:104px;text-align:center}#tag span{display:inline-block;font:italic 900 21px MS;color:#fff;border-radius:11px;padding:8px 15px 9px;text-transform:uppercase;visibility:hidden}
+</style></head><body><canvas id="c"></canvas><div id="vig"></div><div id="ln"></div><div id="logo"><i>XRAY</i> LAB</div><div id="cap"><span></span></div>
+<div id="th"><b>THERMAL VIEW · ILLUSTRATION</b></div><div id="bar"><span style="top:2px">HOT</span><span style="bottom:2px">COOL</span></div>
+<div class="br" style="left:54px;top:226px;border-right:0;border-bottom:0"></div><div class="br" style="right:54px;top:226px;border-left:0;border-bottom:0"></div><div class="br" style="left:54px;top:426px;border-right:0;border-top:0"></div><div class="br" style="right:54px;top:426px;border-left:0;border-top:0"></div>
+<div class="no" id="n1" style="left:40px;bottom:164px">✕ BUTTER</div><div class="no" id="n2" style="right:30px;bottom:108px">✕ TOOTHPASTE</div><div id="tm"><b></b></div>
+<div id="x">✕</div><div id="tag"><span></span></div>
+<div class="card" id="em"><h>GET EMERGENCY HELP</h><div class="g"><i>⤢</i>LARGE OR DEEP</div><div class="g"><i>☺</i>ON THE FACE</div><br><div class="g"><i>⚗</i>CHEMICAL</div><div class="g"><i>⚡</i>ELECTRICAL</div></div>
+<div class="card" id="ck"><h>SAVE THIS 🔖</h><div><b>✓</b>Cool water, 20 minutes</div><div><b>✓</b>Rings and watch off</div><div><b>✓</b>Lay cling film over it</div><div class="n"><b>✕</b>No butter, oil or cream</div><div class="n"><b>✕</b>No ice, don't pop blisters</div></div>
+<div id="cta"><div id="c1">LIKE</div><div id="c2">COMMENT</div><br><div id="c3">SUBSCRIBE</div></div><script src="lib/three.iife.js"></script><script src="burn.js"></script><script src="burn2.js"></script></body></html>

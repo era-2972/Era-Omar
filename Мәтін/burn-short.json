@@ -1,0 +1,65 @@
+{
+ "name": "burn-short",
+ "lang": "en",
+ "audio": ".matin/burn-short/voice.wav",
+ "page": "burn2.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "s0",
+   "text": "Burned your hand? Don't reach for the *butter.* Or the *toothpaste.*"
+  },
+  {
+   "act": "s1",
+   "text": "Health services say no *creams,* no *oils,* and no *butter* on a burn."
+  },
+  {
+   "act": "s2",
+   "text": "Your skin may still be holding *heat.* So your first job is to *cool* it."
+  },
+  {
+   "act": "s3",
+   "text": "Hold it under cool *running water* for *twenty minutes.* Ten seconds is *not* enough."
+  },
+  {
+   "act": "s4",
+   "text": "And skip the *ice.* It can *damage* your skin even more."
+  },
+  {
+   "act": "s5",
+   "text": "Take off *rings* and watches early, before your hand starts to *swell.*"
+  },
+  {
+   "act": "s6",
+   "text": "Once it's cool, lay *cling film* over it. Don't wrap it *tight.*"
+  },
+  {
+   "act": "s7",
+   "text": "Got *blisters?* Don't pop them."
+  },
+  {
+   "act": "s8",
+   "text": "Large or deep, on your face, or from chemicals or electricity? Get *emergency* help."
+  },
+  {
+   "act": "s9",
+   "text": "*Save* this, and send it to someone who still reaches for the butter."
+  },
+  {
+   "act": "s10",
+   "text": "Hit *like,* comment what you were told to put on a burn, and *subscribe!*",
+   "pause": 2.0
+  }
+ ]
+}
