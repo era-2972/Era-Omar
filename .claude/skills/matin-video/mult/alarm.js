@@ -9,12 +9,16 @@ function alist(x,y,s,t,on,o={}){let inner=`<rect x="-30" y="-60" width="60" heig
 function aring(x,y,s,t,col='#E5322D'){let h='';for(let k=0;k<3;k++){const p=(t*1.6+k/3)%1; h+=`<circle cx="${x}" cy="${y}" r="${s*(20+40*p)}" fill="none" stroke="${col}" stroke-width="3" opacity="${1-p}"/>`;} return h}
 function meter(x,y,lbl,v,col){return `<g transform="translate(${x} ${y})" filter="url(#drop)"><rect x="-110" y="-26" width="220" height="52" rx="12" fill="#14161C" stroke="#fff" stroke-width="2"/>${T(-96,-6,lbl,11,'#fff',{a:'start'})}${T(96,-6,Math.round(v*100)+'%',13,col,{a:'end'})}<rect x="-96" y="4" width="192" height="12" rx="6" fill="#2A2E36"/><rect x="-96" y="4" width="${192*clamp(v)}" height="12" rx="6" fill="${col}"/></g>`}
 function stars(x,y,t){let h='';for(let k=0;k<5;k++){const a=t*4+k*1.256; h+=T(x+Math.cos(a)*40,y+Math.sin(a)*12,'⭐',14,'#FFD84A');} return h}
+// arm coming out from under the duvet at the shoulder (bx,by)
+function duvArm(bx,by,rot,s,t){const L=215*s, r=rot*Math.PI/180, wx=bx+L*Math.cos(r), wy=by+L*Math.sin(r);
+ return narm(wx,wy,s,t,{rot})+`<g transform="translate(${bx} ${by}) rotate(${rot})"><path d="M-30 -26 Q8 -30 22 -4 Q26 22 -6 30 Q-34 30 -40 0Z" fill="#2E52A0"/><path d="M-26 -24 Q10 -28 22 -4" stroke="#5A7AC8" stroke-width="4" fill="none" stroke-linecap="round"/></g>`}
+function tapFx(x,y,t,t0){const p=clamp((t-t0)/0.5); if(p<=0||p>=1) return ''; return `<circle cx="${x}" cy="${y}" r="${6+26*p}" fill="none" stroke="#fff" stroke-width="3" opacity="${1-p}"/><circle cx="${x}" cy="${y}" r="9" fill="#fff" opacity="${0.6*(1-p)}"/>`}
 const afin=h=>h+svign()+grain();
 // ---------- scenes ----------
 ALR.hook=t=>{const a=A.hook.t0, tw=aw('hook','wrecked')-0.4;
  if(t<tw){let h=bedroom(t)+sleeper(t,{zz:0});
   const n=Math.min(5,Math.floor((t-a)/0.35)+1); const on=ATIMES.map((_,i)=>i<n);
-  h+=alist(255,250,1.75,t,on,{rot:-6})+narm(200,420,0.55,t,{rot:-30});
+  h+=alist(255,250,1.75,t,on,{rot:-6})+duvArm(160,335,lerp(30,-12,eio(clamp((t-a-0.3)/1.0))),0.42,t);
   return afin(h);}
  let h=bedroom(t)+bust(180,300,1.05,t,{mood:'frown',lid:0.65,bags:2.5,light:'phone'});
  const k=pop(t,tw,0.3); h+=stamp(180,190,'WRECKED','#E5322D',k,-8,24);
@@ -38,12 +42,12 @@ ALR.five=t=>{const a=A.five.t0, tb=aw('five','boom')-0.2, tz=aw('five','zero')-0
  let h=bedroom(t);
  const per=(A.five.t1-a)/5, idx=Math.min(4,Math.floor((t-a)/per)), lt=(t-a)-idx*per;
  const v=t>tz?0.02:Math.min(0.45,lt*0.35);
- h+=bust(110,330,0.85,t,{mood:idx>=3?'sad':'frown',lid:0.45+idx*0.08,bags:1+idx*0.4,light:'phone'});
+ h+=sleeper(t,{zz:0,mood:idx>=3?'sad':'frown',lid:0.6+idx*0.08});
  const ringing=lt<0.45;
- const on=ATIMES.map((_,i)=>i>idx); h+=`<g transform="translate(${ringing?Math.sin(t*60)*3:0} 0)">${alist(270,330,1.4,t,on,{hl:idx})}</g>`;
- if(ringing) h+=aring(270,330,1.2,t)+T(270,215,ATIMES[idx]+' 🔔',18,'#FFD84A',{st:'#0B1020',sw:4});
- const sl=lt<0.45?0:clamp((lt-0.45)/0.25); if(lt>0.4&&lt<0.9) h+=narm(lerp(180,250,sl),lerp(380,360,sl),0.5,t,{rot:-14})+(lt>0.6&&lt<0.8?T(270,300,'SLAP!',16,'#fff',{st:'#E5322D',sw:4}):'');
- h+=T(300,160,'×'+(idx+1),30,'#E5322D',{st:'#fff',sw:4});
+ const on=ATIMES.map((_,i)=>i>idx); h+=`<g transform="translate(${ringing?Math.sin(t*60)*3:0} 0)">${alist(285,280,1.3,t,on,{hl:idx})}</g>`;
+ if(ringing) h+=aring(285,280,1.1,t)+T(285,180,ATIMES[idx]+' 🔔',18,'#FFD84A',{st:'#0B1020',sw:4});
+ const sl=lt<0.45?0:clamp((lt-0.45)/0.25); const back=clamp((lt-0.9)/0.3); h+=duvArm(160,335,lt<0.45?35:lerp(lerp(35,-20,eio(sl)),35,eio(back)),0.42,t)+(lt>0.6&&lt<0.8?T(285,250,'SLAP!',16,'#fff',{st:'#E5322D',sw:4}):'');
+ h+=T(70,180,'×'+(idx+1),30,'#E5322D',{st:'#fff',sw:4});
  h+=meter(180,445,'🧠 BRAIN ONLINE',v,v<0.15?'#E5322D':'#FFB02A');
  return afin(h)};
 ALR.auto=t=>{const a=A.auto.t0, tf=aw('auto','forget')-0.3, tp=aw('auto','autopilot')-0.4;
@@ -51,7 +55,7 @@ ALR.auto=t=>{const a=A.auto.t0, tf=aw('auto','forget')-0.3, tp=aw('auto','autopi
  // brain fried egg thought
  if(t<tf+0.8){h+=`<g transform="translate(110 180)" filter="url(#drop)"><ellipse rx="52" ry="34" fill="#fff"/><circle cx="-14" cy="34" r="8" fill="#fff"/><circle cx="-24" cy="50" r="5" fill="#fff"/><path d="M-36 0 Q-30 -24 -4 -22 Q26 -28 34 -4 Q40 18 10 20 Q-20 26 -36 0Z" fill="#FFF8E8" stroke="#E8DCC0" stroke-width="2"/><circle cx="0" cy="-2" r="12" fill="#FFC02A"/><circle cx="-4" cy="-6" r="3" fill="#fff" opacity=".6"/></g>${T(110,236,'🧠 = 🍳',12,'#fff',{st:'#0B1020',sw:3})}`;}
  const tapP=clamp((t-a-0.4)/0.6);
- h+=alist(280,250,1.4,t,[false,false,t<tp,t<tp,t<tp],{hl:2})+narm(lerp(150,215,eo(tapP>0.5?1-tapP:tapP*2)),330,0.6,t,{rot:-20});
+ h+=alist(280,250,1.4,t,[false,false,t<tp,t<tp,t<tp],{hl:2})+duvArm(160,335,lerp(20,-34,eo(tapP>0.5?1-tapP:tapP*2)),0.42,t);
  if(t>tf){const k=pop(t,tf,0.25)*Math.max(0,1-(t-tf-0.6)/0.6); if(k>0) h+=`<g opacity="${k}">${bub(t,tf,230,160,'Snoozed till 6:15 💭',{sz:12})}</g>`;}
  if(t>tp){h+=at(t,tp,180,575,'🤖 SWITCHED OFF ON AUTOPILOT','#9FC8FF','#0B1020',-3,13); h+=`<g transform="translate(100 200)" opacity="${pop(t,tp+0.15,0.3)}" filter="url(#drop)"><rect x="-56" y="-22" width="112" height="44" rx="10" fill="#14161C" stroke="#E5322D" stroke-width="3"/>${T(0,9,'8:47 😱',22,'#E5322D')}</g>`;}
  return afin(h)};
@@ -98,7 +102,7 @@ ALR.fix=t=>{const a=A.fix.t0, t2=aw('fix','phone')-0.3, t3=aw('fix','swap')-0.3;
   return afin(h+at(t,t2+0.3,180,575,'2️⃣ PHONE ACROSS THE ROOM','#2FA866','#fff',-3,14));}
  const sw=clamp((t-t3-0.4)/0.4); let inner=`<rect x="-30" y="-60" width="60" height="14" fill="#0B1020"/>${T(0,-50,'🔔 Alarm sound',5.5,'#fff')}`;
  [['📢 Beep',0],['🎵 Melody',1]].forEach((r,i)=>{const sel=(i===1)===(sw>0.5); inner+=`<rect x="-27" y="${-34+i*22}" width="54" height="18" rx="4" fill="${sel?'#2FA866':'#1A2036'}"/>${T(-22,-22+i*22,r[0],7,'#fff',{a:'start'})}${sel?T(20,-22+i*22,'✓',8,'#fff'):''}`;});
- h+=`<g transform="translate(200 270)">${phoneR(0,0,1.9,0,inner,{bg:'#14182A'})}</g>`+narm(lerp(150,175,sw),385,0.5,t,{rot:-35});
+ h+=`<g transform="translate(200 270)">${phoneR(0,0,1.9,0,inner,{bg:'#14182A'})}</g>`+tapFx(200,270,t,t3+0.3);
  return afin(h+at(t,t3+0.3,180,575,'3️⃣ A SONG YOU LOVE INSTEAD OF A BEEP','#2FA866','#fff',-3,12))};
 ALR.end=t=>{const tl=aw('end','like')-0.15, tc=aw('end','comment')-0.15, tsd=aw('end','send')-0.15, tsb=aw('end','subscribe')-0.15;
  let h=bedroom(t,{dawn:1});
