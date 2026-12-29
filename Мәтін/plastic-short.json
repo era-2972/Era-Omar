@@ -57,5 +57,39 @@
    "text": "Do you heat food in plastic? Comment *yes* or *no,* hit *like,* and *subscribe!*",
    "pause": 2.0
   }
+ ],
+ "ev_sfx": [
+  [
+   2.25,
+   "click"
+  ],
+  [
+   12.46,
+   "click"
+  ],
+  [
+   14.0,
+   "click"
+  ],
+  [
+   23.62,
+   "click"
+  ],
+  [
+   25.0,
+   "thud"
+  ],
+  [
+   27.09,
+   "click"
+  ],
+  [
+   30.38,
+   "click"
+  ],
+  [
+   34.28,
+   "click"
+  ]
  ]
 }
