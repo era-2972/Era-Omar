@@ -9,14 +9,16 @@ function alist(x,y,s,t,on,o={}){let inner=`<rect x="-30" y="-60" width="60" heig
 function aring(x,y,s,t,col='#E5322D'){let h='';for(let k=0;k<3;k++){const p=(t*1.6+k/3)%1; h+=`<circle cx="${x}" cy="${y}" r="${s*(20+40*p)}" fill="none" stroke="${col}" stroke-width="3" opacity="${1-p}"/>`;} return h}
 function meter(x,y,lbl,v,col){return `<g transform="translate(${x} ${y})" filter="url(#drop)"><rect x="-110" y="-26" width="220" height="52" rx="12" fill="#14161C" stroke="#fff" stroke-width="2"/>${T(-96,-6,lbl,11,'#fff',{a:'start'})}${T(96,-6,Math.round(v*100)+'%',13,col,{a:'end'})}<rect x="-96" y="4" width="192" height="12" rx="6" fill="#2A2E36"/><rect x="-96" y="4" width="${192*clamp(v)}" height="12" rx="6" fill="${col}"/></g>`}
 function stars(x,y,t){let h='';for(let k=0;k<5;k++){const a=t*4+k*1.256; h+=T(x+Math.cos(a)*40,y+Math.sin(a)*12,'⭐',14,'#FFD84A');} return h}
+function asleeper(t,o){return sleeper(t,o).replace(/#2E52A0/g,'url(#aCheck)').replace(/#5A7AC8/g,'#E05058')}
+function aSleeve(){return `<path d="M-215 -41 C-150 -45 -80 -37 -18 -30 Q-8 -29 -8 -20 L-8 22 Q-8 31 -18 31 C-80 37 -150 45 -215 43Z" fill="url(#aSlv)"/><path d="M-200 -30 C-140 -33 -80 -27 -30 -21" stroke="#fff" stroke-width="4" opacity=".18" fill="none" stroke-linecap="round"/><path d="M-120 -8 q20 6 40 0 M-170 10 q24 6 46 -2" stroke="#4A525E" stroke-width="2" fill="none" opacity=".6"/><rect x="-26" y="-31" width="18" height="62" rx="7" fill="#5E6672"/><path d="M-22 -26 V26 M-16 -26 V26" stroke="#4A525E" stroke-width="1.4" opacity=".7"/>`}
 // arm coming out from under the duvet at the shoulder (bx,by)
 function duvArm(bx,by,rot,s,t){const L=215*s, r=rot*Math.PI/180, wx=bx+L*Math.cos(r), wy=by+L*Math.sin(r);
- return narm(wx,wy,s,t,{rot})+`<g transform="translate(${bx} ${by}) rotate(${rot})"><path d="M-30 -26 Q8 -30 22 -4 Q26 22 -6 30 Q-34 30 -40 0Z" fill="#2E52A0"/><path d="M-26 -24 Q10 -28 22 -4" stroke="#5A7AC8" stroke-width="4" fill="none" stroke-linecap="round"/></g>`}
+ return narm(wx,wy,s,t,{rot})+`<g transform="translate(${wx} ${wy}) rotate(${rot}) scale(${s})" filter="url(#drop)">${aSleeve()}</g><ellipse cx="${bx-4}" cy="${by+4}" rx="34" ry="26" fill="url(#aCheck)"/><path d="M${bx-34} ${by-6} Q${bx-4} ${by-30} ${bx+26} ${by-2}" stroke="#E05058" stroke-width="3" fill="none" stroke-linecap="round"/>`}
 function tapFx(x,y,t,t0){const p=clamp((t-t0)/0.5); if(p<=0||p>=1) return ''; return `<circle cx="${x}" cy="${y}" r="${6+26*p}" fill="none" stroke="#fff" stroke-width="3" opacity="${1-p}"/><circle cx="${x}" cy="${y}" r="9" fill="#fff" opacity="${0.6*(1-p)}"/>`}
-const afin=h=>h+svign()+grain();
+const afin=h=>(h.includes('url(#aCheck)')?h+'<rect y="400" width="360" height="240" fill="url(#aShade)"/>':h)+svign()+grain();
 // ---------- scenes ----------
 ALR.hook=t=>{const a=A.hook.t0, tw=aw('hook','wrecked')-0.4;
- if(t<tw){let h=bedroom(t)+sleeper(t,{zz:0});
+ if(t<tw){let h=bedroom(t)+asleeper(t,{zz:0});
   const n=Math.min(5,Math.floor((t-a)/0.35)+1); const on=ATIMES.map((_,i)=>i<n);
   h+=alist(255,250,1.75,t,on,{rot:-6})+duvArm(160,335,lerp(30,-12,eio(clamp((t-a-0.3)/1.0))),0.42,t);
   return afin(h);}
@@ -42,7 +44,7 @@ ALR.five=t=>{const a=A.five.t0, tb=aw('five','boom')-0.2, tz=aw('five','zero')-0
  let h=bedroom(t);
  const per=(A.five.t1-a)/5, idx=Math.min(4,Math.floor((t-a)/per)), lt=(t-a)-idx*per;
  const v=t>tz?0.02:Math.min(0.45,lt*0.35);
- h+=sleeper(t,{zz:0,mood:idx>=3?'sad':'frown',lid:0.6+idx*0.08});
+ h+=asleeper(t,{zz:0,mood:idx>=3?'sad':'frown',lid:0.6+idx*0.08});
  const ringing=lt<0.45;
  const on=ATIMES.map((_,i)=>i>idx); h+=`<g transform="translate(${ringing?Math.sin(t*60)*3:0} 0)">${alist(285,280,1.3,t,on,{hl:idx})}</g>`;
  if(ringing) h+=aring(285,280,1.1,t)+T(285,180,ATIMES[idx]+' 🔔',18,'#FFD84A',{st:'#0B1020',sw:4});
@@ -51,7 +53,7 @@ ALR.five=t=>{const a=A.five.t0, tb=aw('five','boom')-0.2, tz=aw('five','zero')-0
  h+=meter(180,445,'🧠 BRAIN ONLINE',v,v<0.15?'#E5322D':'#FFB02A');
  return afin(h)};
 ALR.auto=t=>{const a=A.auto.t0, tf=aw('auto','forget')-0.3, tp=aw('auto','autopilot')-0.4;
- let h=bedroom(t)+sleeper(t,{});
+ let h=bedroom(t)+asleeper(t,{});
  // brain fried egg thought
  if(t<tf+0.8){h+=`<g transform="translate(110 180)" filter="url(#drop)"><ellipse rx="52" ry="34" fill="#fff"/><circle cx="-14" cy="34" r="8" fill="#fff"/><circle cx="-24" cy="50" r="5" fill="#fff"/><path d="M-36 0 Q-30 -24 -4 -22 Q26 -28 34 -4 Q40 18 10 20 Q-20 26 -36 0Z" fill="#FFF8E8" stroke="#E8DCC0" stroke-width="2"/><circle cx="0" cy="-2" r="12" fill="#FFC02A"/><circle cx="-4" cy="-6" r="3" fill="#fff" opacity=".6"/></g>${T(110,236,'🧠 = 🍳',12,'#fff',{st:'#0B1020',sw:3})}`;}
  const tapP=clamp((t-a-0.4)/0.6);
@@ -116,6 +118,6 @@ ALR.end=t=>{const tl=aw('end','like')-0.15, tc=aw('end','comment')-0.15, tsd=aw(
 // ---------- hook into fastshort ----------
 const _alrmSetup=window.setup; window.setup=function(d){_alrmSetup(d); if(!d.scenes.some(s=>s.act==='auto')) return;
  RH=RH_ALARM; for(const k in R) delete R[k]; Object.assign(R,ALR);
- const v=$('#v defs'); if(v&&!v.dataset.al){v.dataset.al=1; v.insertAdjacentHTML('beforeend',sdefs()+gdefs()+ndefs());}
+ const v=$('#v defs'); if(v&&!v.dataset.al){v.dataset.al=1; v.insertAdjacentHTML('beforeend',sdefs()+gdefs()+ndefs()+'<pattern id="aCheck" patternUnits="userSpaceOnUse" width="34" height="34"><rect width="34" height="34" fill="#C41E28"/><rect y="15" width="34" height="4" fill="#F6E6E6" opacity=".85"/><rect x="15" width="4" height="34" fill="#F6E6E6" opacity=".85"/></pattern><linearGradient id="aShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1020" stop-opacity="0"/><stop offset=".4" stop-color="#0B1020" stop-opacity=".55"/><stop offset="1" stop-color="#0B1020" stop-opacity=".75"/></linearGradient><linearGradient id="aSlv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A2AAB6"/><stop offset=".6" stop-color="#7A828E"/><stop offset="1" stop-color="#56606C"/></linearGradient>');}
  const st=document.createElement('style'); st.textContent='#head b{background:#FFD84A;color:#0B1020}#head b.r{background:#E5322D;color:#fff}#sub .e{color:#FFD84A}#logo{border-color:#FFD84A}'; document.head.appendChild(st);
  $('#disc').innerHTML='Animated illustration, not medical advice. Sources: Sleep Foundation — Sleep Inertia; Balkin et al., Brain 2002 (brain regions reactivate in stages after waking); McFarlane et al., PLOS ONE 2020 (melodic alarms and reduced grogginess); Sundelin et al., J Sleep Res 2023 (snoozing effects are debated).';};
