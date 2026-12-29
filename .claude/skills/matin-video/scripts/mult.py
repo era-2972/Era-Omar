@@ -699,6 +699,7 @@ def mixdown(plan, data=None):
         if P.get("roach_sfx"): bed += room_sfx(data["dur"], roach_events(data))
         if P.get("botu_sfx"): bed += room_sfx(data["dur"], botu_events(data))
         if P.get("cola_sfx"): bed += room_sfx(data["dur"], cola_events(data))
+        if P.get("ev_sfx"): bed += room_sfx(data["dur"], [tuple(e) for e in P["ev_sfx"]])
         mus = os.path.join(wd, "music.wav")
         if P.get("music") == "auto": write_wav(mus, music(data["dur"] + 1))
         write_wav(mix, bed)

@@ -1,0 +1,62 @@
+{
+ "name": "room-demo",
+ "lang": "en",
+ "audio": ".matin/room-demo/voice.wav",
+ "page": "room.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "a",
+   "text": "You set *five alarms* so you can't oversleep."
+  },
+  {
+   "act": "b",
+   "text": "The first one *rings.* *Slap.* The second one *rings.* *Slap.*"
+  },
+  {
+   "act": "c",
+   "text": "Then you open your eyes, and it's *eight forty seven.*",
+   "pause": 2.0
+  }
+ ],
+ "ev_sfx": [
+  [
+   3.13,
+   "alarm",
+   1.2
+  ],
+  [
+   4.415,
+   "thud"
+  ],
+  [
+   4.75,
+   "alarm",
+   1.3
+  ],
+  [
+   6.11,
+   "thud"
+  ],
+  [
+   7.89,
+   "alarm",
+   0.9
+  ],
+  [
+   9.25,
+   "thud"
+  ]
+ ]
+}
