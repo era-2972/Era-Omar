@@ -12,8 +12,8 @@ function stars(x,y,t){let h='';for(let k=0;k<5;k++){const a=t*4+k*1.256; h+=T(x+
 function asleeper(t,o){return sleeper(t,o).replace(/#2E52A0/g,'url(#aCheck)').replace(/#5A7AC8/g,'#E05058')}
 function aSleeve(){return `<path d="M-215 -41 C-150 -45 -80 -37 -18 -30 Q-8 -29 -8 -20 L-8 22 Q-8 31 -18 31 C-80 37 -150 45 -215 43Z" fill="url(#aSlv)"/><path d="M-200 -30 C-140 -33 -80 -27 -30 -21" stroke="#fff" stroke-width="4" opacity=".18" fill="none" stroke-linecap="round"/><path d="M-120 -8 q20 6 40 0 M-170 10 q24 6 46 -2" stroke="#4A525E" stroke-width="2" fill="none" opacity=".6"/><rect x="-26" y="-31" width="18" height="62" rx="7" fill="#5E6672"/><path d="M-22 -26 V26 M-16 -26 V26" stroke="#4A525E" stroke-width="1.4" opacity=".7"/>`}
 // arm coming out from under the duvet at the shoulder (bx,by)
-function duvArm(bx,by,rot,s,t){const L=215*s, r=rot*Math.PI/180, wx=bx+L*Math.cos(r), wy=by+L*Math.sin(r);
- return narm(wx,wy,s,t,{rot})+`<g transform="translate(${wx} ${wy}) rotate(${rot}) scale(${s})" filter="url(#drop)">${aSleeve()}</g><ellipse cx="${bx-4}" cy="${by+4}" rx="34" ry="26" fill="url(#aCheck)"/><path d="M${bx-34} ${by-6} Q${bx-4} ${by-30} ${bx+26} ${by-2}" stroke="#E05058" stroke-width="3" fill="none" stroke-linecap="round"/>`}
+function finger(x,y,rot,sz=40){return `<g transform="translate(${x} ${y+sz*0.55})" filter="url(#drop)">${T(0,sz*0.35,'☝️',sz,'#fff')}</g>`}
+function duvArm(bx,by,rot,s,t){const L=(215+70)*s, r=rot*Math.PI/180; return finger(bx+L*Math.cos(r),by+L*Math.sin(r),rot)}
 function tapFx(x,y,t,t0){const p=clamp((t-t0)/0.5); if(p<=0||p>=1) return ''; return `<circle cx="${x}" cy="${y}" r="${6+26*p}" fill="none" stroke="#fff" stroke-width="3" opacity="${1-p}"/><circle cx="${x}" cy="${y}" r="9" fill="#fff" opacity="${0.6*(1-p)}"/>`}
 const afin=h=>(h.includes('url(#aCheck)')?h+'<rect y="400" width="360" height="240" fill="url(#aShade)"/>':h)+svign()+grain();
 // ---------- scenes ----------
@@ -48,7 +48,7 @@ ALR.five=t=>{const a=A.five.t0, tb=aw('five','boom')-0.2, tz=aw('five','zero')-0
  const ringing=lt<0.45;
  const on=ATIMES.map((_,i)=>i>idx); h+=`<g transform="translate(${ringing?Math.sin(t*60)*3:0} 0)">${alist(285,280,1.3,t,on,{hl:idx})}</g>`;
  if(ringing) h+=aring(285,280,1.1,t)+T(285,180,ATIMES[idx]+' 🔔',18,'#FFD84A',{st:'#0B1020',sw:4});
- const sl=lt<0.45?0:clamp((lt-0.45)/0.25); const back=clamp((lt-0.9)/0.3); h+=duvArm(160,335,lt<0.45?35:lerp(lerp(35,-20,eio(sl)),35,eio(back)),0.42,t)+(lt>0.6&&lt<0.8?T(285,250,'SLAP!',16,'#fff',{st:'#E5322D',sw:4}):'');
+ const sl=lt<0.45?0:clamp((lt-0.45)/0.25); const back=clamp((lt-0.9)/0.3); h+=duvArm(160,335,lt<0.45?8:lerp(lerp(8,-20,eio(sl)),8,eio(back)),0.42,t)+(lt>0.6&&lt<0.8?T(285,250,'SLAP!',16,'#fff',{st:'#E5322D',sw:4}):'');
  h+=T(70,180,'×'+(idx+1),30,'#E5322D',{st:'#fff',sw:4});
  h+=meter(180,445,'🧠 BRAIN ONLINE',v,v<0.15?'#E5322D':'#FFB02A');
  return afin(h)};
@@ -64,7 +64,7 @@ ALR.auto=t=>{const a=A.auto.t0, tf=aw('auto','forget')-0.3, tp=aw('auto','autopi
 ALR.late=t=>{const a=A.late.t0; let h=bedroom(t,{dawn:1})+bust(150,320,0.95,t,{mood:'angry',lid:0.2,red:0.4});
  h+=bub(t,a+0.2,140,190,'It NEVER rang! 😤',{sz:13});
  // replay inset
- const k=pop(t,a+0.8,0.3); if(k>0){h+=`<g opacity="${k}" transform="translate(270 360)" filter="url(#drop)"><rect x="-80" y="-60" width="160" height="120" rx="10" fill="#0A0E1A" stroke="#fff" stroke-width="2"/><clipPath id="rpl"><rect x="-78" y="-58" width="156" height="116" rx="8"/></clipPath><g clip-path="url(#rpl)">${alist(30,0,0.8,t,[false,false,false,false,true])}${narm(-20+18*Math.sin(t*4),18,0.38,t,{rot:-14})}</g><circle cx="-62" cy="-44" r="5" fill="#E5322D" opacity="${Math.sin(t*6)>0?1:0.2}"/>${T(-40,-40,'REPLAY 6:20',9,'#fff',{a:'start'})}</g>`;}
+ const k=pop(t,a+0.8,0.3); if(k>0){h+=`<g opacity="${k}" transform="translate(270 360)" filter="url(#drop)"><rect x="-80" y="-60" width="160" height="120" rx="10" fill="#0A0E1A" stroke="#fff" stroke-width="2"/><clipPath id="rpl"><rect x="-78" y="-58" width="156" height="116" rx="8"/></clipPath><g clip-path="url(#rpl)">${alist(30,0,0.8,t,[false,false,false,false,true])}${finger(8+10*Math.sin(t*4),14,-14,26)}</g><circle cx="-62" cy="-44" r="5" fill="#E5322D" opacity="${Math.sin(t*6)>0?1:0.2}"/>${T(-40,-40,'REPLAY 6:20',9,'#fff',{a:'start'})}</g>`;}
  return afin(h+at(t,a+0.9,180,575,'📼 IT DID. YOU TURNED IT OFF.','#E5322D','#fff',-3,13))};
 ALR.heart=t=>{const a=A.heart.t0, tr=aw('heart','races')-0.3, tl=aw('heart','last')-0.6, tg=aw('heart','good')-0.3;
  let h=`<rect width="360" height="640" fill="#060C24"/>`;
@@ -104,7 +104,7 @@ ALR.fix=t=>{const a=A.fix.t0, t2=aw('fix','phone')-0.3, t3=aw('fix','swap')-0.3;
   return afin(h+at(t,t2+0.3,180,575,'2️⃣ PHONE ACROSS THE ROOM','#2FA866','#fff',-3,14));}
  const sw=clamp((t-t3-0.4)/0.4); let inner=`<rect x="-30" y="-60" width="60" height="14" fill="#0B1020"/>${T(0,-50,'🔔 Alarm sound',5.5,'#fff')}`;
  [['📢 Beep',0],['🎵 Melody',1]].forEach((r,i)=>{const sel=(i===1)===(sw>0.5); inner+=`<rect x="-27" y="${-34+i*22}" width="54" height="18" rx="4" fill="${sel?'#2FA866':'#1A2036'}"/>${T(-22,-22+i*22,r[0],7,'#fff',{a:'start'})}${sel?T(20,-22+i*22,'✓',8,'#fff'):''}`;});
- h+=`<g transform="translate(200 270)">${phoneR(0,0,1.9,0,inner,{bg:'#14182A'})}</g>`+tapFx(200,270,t,t3+0.3);
+ h+=`<g transform="translate(200 270)">${phoneR(0,0,1.9,0,inner,{bg:'#14182A'})}</g>`+tapFx(200,270,t,t3+0.3)+finger(lerp(150,205,eio(clamp((t-t3)/0.3))),lerp(330,262,eio(clamp((t-t3)/0.3))),-60);
  return afin(h+at(t,t3+0.3,180,575,'3️⃣ A SONG YOU LOVE INSTEAD OF A BEEP','#2FA866','#fff',-3,12))};
 ALR.end=t=>{const tl=aw('end','like')-0.15, tc=aw('end','comment')-0.15, tsd=aw('end','send')-0.15, tsb=aw('end','subscribe')-0.15;
  let h=bedroom(t,{dawn:1});
