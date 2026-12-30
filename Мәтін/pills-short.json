@@ -1,0 +1,77 @@
+{
+ "name": "pills-short",
+ "lang": "en",
+ "audio": ".matin/pills-short/voice.wav",
+ "page": "pills.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "s0",
+   "text": "*Acetaminophen* or *ibuprofen?*"
+  },
+  {
+   "act": "s1",
+   "text": "Pick the wrong one, and it can hurt your *stomach* or your *liver.*"
+  },
+  {
+   "act": "s2",
+   "text": "Say you *twist* your ankle. Ibuprofen can ease *pain* and *swelling.*"
+  },
+  {
+   "act": "s3",
+   "text": "But your stomach holds *acid,* kept off the wall by a layer of *mucus.*"
+  },
+  {
+   "act": "s4",
+   "text": "Ibuprofen can *weaken* that shield. Take it too often, and you risk an *ulcer.*"
+  },
+  {
+   "act": "s5",
+   "text": "Acetaminophen works mainly in your *brain.* But it won't bring the *swelling* down."
+  },
+  {
+   "act": "s6",
+   "text": "Take more than the label says, and it can damage your *liver.* Watch out, *cold* medicines often contain it too."
+  },
+  {
+   "act": "s7",
+   "text": "At first you may feel *nothing.* Days later, your eyes can turn *yellow.*"
+  },
+  {
+   "act": "s8",
+   "text": "Took too much? Call *Poison Control* right away. Don't *wait.*"
+  },
+  {
+   "act": "s9",
+   "text": "*Swelling,* toothache or cramps? Ibuprofen helps, ideally with *food.*"
+  },
+  {
+   "act": "s10",
+   "text": "*Fever,* a cold, or a touchy stomach? Start with *acetaminophen.*"
+  },
+  {
+   "act": "s11",
+   "text": "*Ulcer,* asthma, or pregnant? Ask a *doctor* before ibuprofen."
+  },
+  {
+   "act": "s12",
+   "text": "*Liver* disease, or drink a lot? *Ask* before acetaminophen."
+  },
+  {
+   "act": "s13",
+   "text": "Save this for your medicine cabinet. Hit *like* and *subscribe!*",
+   "pause": 1.8
+  }
+ ]
+}
