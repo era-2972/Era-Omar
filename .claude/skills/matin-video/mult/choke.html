@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MS;font-weight:800;font-style:normal;unicode-range:U+0000-024F,U+2000-206F,U+203A;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:MS;font-weight:900;font-style:italic;unicode-range:U+0000-024F,U+2000-206F;src:url(fonts/montserrat-latin-900-italic.woff2)}
+@font-face{font-family:MS;font-weight:600;font-style:normal;unicode-range:U+0000-024F,U+2000-206F;src:url(fonts/montserrat-latin-600-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:360px;height:640px;overflow:hidden;background:#0b1240;font-family:MS}
+canvas#c{position:absolute;left:0;top:0;width:360px;height:640px}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#04061499 100%)}
+#logo{position:absolute;left:14px;top:34px;font-weight:900;font-style:italic;font-size:13px;color:#fff;background:#0B1020cc;border-radius:8px;padding:4px 9px}#logo i{color:#7CFF6B}
+#cap{position:absolute;left:14px;right:14px;top:78px;text-align:center}
+#cap b{display:inline-block;font:900 27px/1.12 MS;color:#fff;margin:0 4px;text-shadow:0 2px 0 #000c,0 0 14px #000,0 0 4px #000}#cap b.e{color:#FFC233}#cap b.off{color:#ffffff55}
+#tm{position:absolute;right:16px;top:168px;font:900 34px MS;color:#ff4d4d;background:#10060a;border:3px solid #3a2a30;border-radius:12px;padding:3px 14px 5px;text-shadow:0 0 12px #ff2222;display:none;font-variant-numeric:tabular-nums}
+#tag{position:absolute;left:8px;right:8px;bottom:98px;text-align:center}#tag span{display:inline-block;font:italic 900 19px MS;color:#fff;border-radius:11px;padding:8px 14px 9px;text-transform:uppercase;visibility:hidden}
+#ph{position:absolute;left:66px;top:176px;width:228px;height:380px;background:#0c0f18;border:6px solid #2b3142;border-radius:36px;display:none;text-align:center;color:#fff;box-shadow:0 18px 40px #000a}#ph small{display:block;font:700 13px MS;color:#8b93ad;margin-top:44px}#ph strong{display:block;font:900 72px MS;margin-top:4px}#ph em{display:block;font:700 15px MS;font-style:normal;color:#5CFF9B;margin-top:6px}#ph .call{position:absolute;left:76px;bottom:36px;width:64px;height:64px;border-radius:50%;background:#12b76a;font:900 30px/64px MS}
+#cards{position:absolute;left:14px;right:14px;top:210px;display:none}#cards div{display:flex;align-items:center;gap:12px;background:#111a45ee;border:2px solid #FFC233;border-radius:14px;padding:12px 14px;margin-bottom:12px;font:900 17px MS;color:#fff;visibility:hidden}#cards i{font:900 22px MS;font-style:normal;color:#10142a;background:#FFC233;border-radius:50%;width:36px;height:36px;text-align:center;line-height:36px;flex:none}
+#cta{position:absolute;left:0;right:0;bottom:84px;text-align:center}#cta div{display:inline-block;font-weight:900;border-radius:14px;margin:0 5px;color:#fff;visibility:hidden}#lk{font-size:21px;padding:11px 20px;background:#2B6BFF}#sb{font-size:21px;padding:11px 22px;background:#E8172F}
+.num{position:absolute;width:30px;height:30px;border-radius:50%;background:#FFC233;color:#10142a;font:900 17px/30px MS;text-align:center;display:none}
+</style></head><body><canvas id="c"></canvas><div id="vig"></div><div id="logo"><i>XRAY</i> LAB</div><div id="cap"></div><div id="tm"></div>
+<div id="ph"><small>EMERGENCY CALL</small><strong>911</strong><em></em><div class="call">✆</div></div>
+<div id="cards"><div><i>1</i>Call 911, leave the line open</div><div><i>2</i>Fist above the belly button</div><div><i>3</i>Or a sturdy chair back</div></div>
+<div id="tag"><span></span></div><div id="cta"><div id="lk">LIKE</div><div id="sb">SUBSCRIBE</div></div>
+<script src="lib/three.iife.js"></script><script src="choke.js"></script></body></html>

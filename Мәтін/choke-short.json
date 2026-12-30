@@ -1,0 +1,65 @@
+{
+ "name": "choke-short",
+ "lang": "en",
+ "audio": ".matin/choke-short/voice.wav",
+ "page": "choke.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "s0",
+   "text": "Choking, and *nobody* is home?"
+  },
+  {
+   "act": "s1",
+   "text": "If you can cough, *cough hard.*"
+  },
+  {
+   "act": "s2",
+   "text": "Can't breathe or speak? Call *nine one one,* and leave the line *open.*"
+  },
+  {
+   "act": "s3",
+   "text": "Brain damage can start in about *four minutes.*"
+  },
+  {
+   "act": "s4",
+   "text": "Make a *fist* and put it just *above* your belly button."
+  },
+  {
+   "act": "s5",
+   "text": "Grab it with your other hand, and thrust *in and up.*"
+  },
+  {
+   "act": "s6",
+   "text": "Or drive your upper belly hard over the back of a *sturdy chair.*"
+  },
+  {
+   "act": "s7",
+   "text": "That pushes air out of your lungs, and can *pop* the food free."
+  },
+  {
+   "act": "s8",
+   "text": "*Repeat* until it's out. Then see a *doctor,* even if you feel fine."
+  },
+  {
+   "act": "s9",
+   "text": "If you're *pregnant,* thrust on your *chest,* not your belly."
+  },
+  {
+   "act": "s10",
+   "text": "Send this to someone who lives *alone.* Hit *like* and *subscribe!*",
+   "pause": 2.0
+  }
+ ]
+}
