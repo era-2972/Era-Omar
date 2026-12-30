@@ -73,5 +73,59 @@
    "text": "Save this for your medicine cabinet. Hit *like* and *subscribe!*",
    "pause": 1.8
   }
+ ],
+ "ev_sfx": [
+  [
+   0.2,
+   "click"
+  ],
+  [
+   1.2,
+   "click"
+  ],
+  [
+   5.85,
+   "thud"
+  ],
+  [
+   9.06,
+   "click"
+  ],
+  [
+   13.14,
+   "click"
+  ],
+  [
+   17.14,
+   "click"
+  ],
+  [
+   21.26,
+   "click"
+  ],
+  [
+   26.84,
+   "click"
+  ],
+  [
+   30.56,
+   "thud"
+  ],
+  [
+   34.54,
+   "click"
+  ],
+  [
+   39.22,
+   "click"
+  ],
+  [
+   43.7,
+   "click"
+  ],
+  [
+   47.56,
+   "click"
+  ]
  ]
 }
