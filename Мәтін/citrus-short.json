@@ -1,0 +1,65 @@
+{
+ "name": "citrus-short",
+ "lang": "en",
+ "audio": ".matin/citrus-short/voice.wav",
+ "page": "citrus.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "s0",
+   "text": "Do you *wash* mandarins before you peel them?"
+  },
+  {
+   "act": "s1",
+   "text": "Many get a coat of *wax* before the long trip, to stay *fresh* and shiny."
+  },
+  {
+   "act": "s2",
+   "text": "That coat can carry a mold killer called *imazalil.*"
+  },
+  {
+   "act": "s3",
+   "text": "Vets use the same ingredient, much *stronger,* to wash *dogs* with fungus. With *gloves.*"
+  },
+  {
+   "act": "s4",
+   "text": "U.S. regulators call it a *likely* cause of cancer, based on high doses in *animals.*"
+  },
+  {
+   "act": "s5",
+   "text": "Traces on fruit are *small* and legally limited. Most stay in the *peel.*"
+  },
+  {
+   "act": "s6",
+   "text": "So here are *three* easy steps."
+  },
+  {
+   "act": "s7",
+   "text": "One. Rinse and *rub* the fruit under running water *before* you peel it."
+  },
+  {
+   "act": "s8",
+   "text": "Two. *Wash your hands* after peeling."
+  },
+  {
+   "act": "s9",
+   "text": "Three. Don't drop the peel in your *tea,* unless the fruit is *untreated.*"
+  },
+  {
+   "act": "s10",
+   "text": "Send this to someone who eats them by the *box.* Hit *like* and *subscribe!*",
+   "pause": 1.8
+  }
+ ]
+}
