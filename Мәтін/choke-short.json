@@ -61,5 +61,43 @@
    "text": "Send this to someone who lives *alone.* Hit *like* and *subscribe!*",
    "pause": 2.0
   }
+ ],
+ "ev_sfx": [
+  [
+   0.5,
+   "thud"
+  ],
+  [
+   5.26,
+   "click"
+  ],
+  [
+   7.78,
+   "click"
+  ],
+  [
+   10.5,
+   "click"
+  ],
+  [
+   14.48,
+   "thud"
+  ],
+  [
+   15.68,
+   "click"
+  ],
+  [
+   18.68,
+   "click"
+  ],
+  [
+   21.0,
+   "thud"
+  ],
+  [
+   26.2,
+   "click"
+  ]
  ]
 }
