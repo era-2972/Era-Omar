@@ -61,5 +61,49 @@
    "text": "Send this to someone who eats them by the *box.* Hit *like* and *subscribe!*",
    "pause": 1.8
   }
+ ],
+ "ev_sfx": [
+  [
+   2.38,
+   "click"
+  ],
+  [
+   3.27,
+   "click"
+  ],
+  [
+   6.22,
+   "click"
+  ],
+  [
+   9.22,
+   "click"
+  ],
+  [
+   15.0,
+   "click"
+  ],
+  [
+   17.0,
+   "thud"
+  ],
+  [
+   19.88,
+   "click"
+  ],
+  [
+   23.68,
+   "click"
+  ],
+  [
+   25.58,
+   "water",
+   5.4,
+   0.1
+  ],
+  [
+   31.18,
+   "click"
+  ]
  ]
 }
