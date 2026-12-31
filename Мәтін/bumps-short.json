@@ -61,5 +61,65 @@
    "text": "Send this to someone who *scrubs.* Hit *like* and *subscribe!*",
    "pause": 1.8
   }
+ ],
+ "ev_sfx": [
+  [
+   1.82,
+   "click"
+  ],
+  [
+   3.86,
+   "click"
+  ],
+  [
+   6.62,
+   "click"
+  ],
+  [
+   9.46,
+   "click"
+  ],
+  [
+   11.18,
+   "click"
+  ],
+  [
+   14.18,
+   "click"
+  ],
+  [
+   18.42,
+   "click"
+  ],
+  [
+   19.96,
+   "click"
+  ],
+  [
+   22.7,
+   "click"
+  ],
+  [
+   25.52,
+   "click"
+  ],
+  [
+   29.0,
+   "water",
+   1.8,
+   0.08
+  ],
+  [
+   30.82,
+   "click"
+  ],
+  [
+   36.68,
+   "click"
+  ],
+  [
+   36.9,
+   "thud"
+  ]
  ]
 }
