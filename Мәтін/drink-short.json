@@ -1,0 +1,69 @@
+{
+ "name": "drink-short",
+ "lang": "en",
+ "audio": ".matin/drink-short/voice.wav",
+ "page": "drink.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "s0",
+   "text": "One glass before bed for a *flat* belly?"
+  },
+  {
+   "act": "s1",
+   "text": "Sorry. *No* drink can do that."
+  },
+  {
+   "act": "s2",
+   "text": "*Ginger* may help with some *nausea,* like in pregnancy."
+  },
+  {
+   "act": "s3",
+   "text": "*Turmeric?* The evidence isn't clear yet. And *strong* supplements can harm the *liver.*"
+  },
+  {
+   "act": "s4",
+   "text": "Black *pepper* just helps your body *absorb* more of it."
+  },
+  {
+   "act": "s5",
+   "text": "And a spoon of *honey* is still *sugar,* about *sixty* calories."
+  },
+  {
+   "act": "s6",
+   "text": "Nothing here *cleans* you out. Your *liver* and kidneys already do that."
+  },
+  {
+   "act": "s7",
+   "text": "Clear skin? That's not *proven* either."
+  },
+  {
+   "act": "s8",
+   "text": "Like the taste? Enjoy it warm, in *small* amounts."
+  },
+  {
+   "act": "s9",
+   "text": "Never give *honey* to *babies* under one."
+  },
+  {
+   "act": "s10",
+   "text": "On *medicine,* or *pregnant?* *Ask* your doctor first."
+  },
+  {
+   "act": "s11",
+   "text": "Send this to someone who *believes* it. Hit *like* and *subscribe!*",
+   "pause": 1.8
+  }
+ ]
+}
