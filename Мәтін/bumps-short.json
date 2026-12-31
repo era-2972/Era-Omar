@@ -1,0 +1,65 @@
+{
+ "name": "bumps-short",
+ "lang": "en",
+ "audio": ".matin/bumps-short/voice.wav",
+ "page": "bumps.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "s0",
+   "text": "Rough bumps on the back of your arms? They're not *acne,* and they're not *dirt.*"
+  },
+  {
+   "act": "s1",
+   "text": "Feel just above your elbow. Like *sandpaper?*"
+  },
+  {
+   "act": "s2",
+   "text": "Each bump is a hair follicle plugged with *keratin,* the same protein your *nails* are made of."
+  },
+  {
+   "act": "s3",
+   "text": "Some even trap a tiny hair, curled up like a *spring.*"
+  },
+  {
+   "act": "s4",
+   "text": "It's called *keratosis pilaris.* About *forty* percent of adults get it, and it often runs in *families.*"
+  },
+  {
+   "act": "s5",
+   "text": "*Winter* makes it worse, because your skin gets dry."
+  },
+  {
+   "act": "s6",
+   "text": "So don't *scrub* it. Hard scrubbing *irritates* your skin."
+  },
+  {
+   "act": "s7",
+   "text": "Instead, use a cream with *urea* or *lactic* acid, right after your shower, on *damp* skin."
+  },
+  {
+   "act": "s8",
+   "text": "There's no *cure,* so if you *stop,* the bumps can return. But it's *harmless,* and often fades with age."
+  },
+  {
+   "act": "s9",
+   "text": "No change after *six* weeks? See a *dermatologist.*"
+  },
+  {
+   "act": "s10",
+   "text": "Send this to someone who *scrubs.* Hit *like* and *subscribe!*",
+   "pause": 1.8
+  }
+ ]
+}
