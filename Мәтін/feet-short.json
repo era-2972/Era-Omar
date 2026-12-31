@@ -61,5 +61,57 @@
    "text": "Send this to the friend whose shoes make everyone open a *window.* Hit *like* and *subscribe!*",
    "pause": 1.8
   }
+ ],
+ "ev_sfx": [
+  [
+   3.2,
+   "click"
+  ],
+  [
+   4.32,
+   "click"
+  ],
+  [
+   6.22,
+   "click"
+  ],
+  [
+   8.39,
+   "click"
+  ],
+  [
+   11.28,
+   "click"
+  ],
+  [
+   14.22,
+   "click"
+  ],
+  [
+   16.52,
+   "click"
+  ],
+  [
+   17.3,
+   "water",
+   2.4,
+   0.08
+  ],
+  [
+   20.14,
+   "click"
+  ],
+  [
+   21.88,
+   "click"
+  ],
+  [
+   26.48,
+   "click"
+  ],
+  [
+   30.34,
+   "click"
+  ]
  ]
 }
