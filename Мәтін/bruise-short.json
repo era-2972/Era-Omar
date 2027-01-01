@@ -1,0 +1,69 @@
+{
+ "name": "bruise-short",
+ "lang": "en",
+ "audio": ".matin/bruise-short/voice.wav",
+ "page": "vein.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "s0",
+   "text": "Blood test yesterday, *purple* bruise today?"
+  },
+  {
+   "act": "s1",
+   "text": "It's often *not* the nurse's fault."
+  },
+  {
+   "act": "s2",
+   "text": "A bruise is blood *leaking* from the vein into the *tissue.*"
+  },
+  {
+   "act": "s3",
+   "text": "*Bending* your arm right after can make it *worse.*"
+  },
+  {
+   "act": "s4",
+   "text": "So can not pressing *long* enough."
+  },
+  {
+   "act": "s5",
+   "text": "So next time, keep your arm *straight,*"
+  },
+  {
+   "act": "s6",
+   "text": "and *press* firmly on the spot for a few minutes. No *peeking!*"
+  },
+  {
+   "act": "s7",
+   "text": "On blood *thinners?* *Tell* the nurse, and press *longer.*"
+  },
+  {
+   "act": "s8",
+   "text": "An *ice* pack may *reduce* swelling."
+  },
+  {
+   "act": "s9",
+   "text": "Bruise getting *bigger,* or a *numb* arm or hand? *Call* your doctor."
+  },
+  {
+   "act": "s10",
+   "text": "Most small bruises fade in a few *days.*"
+  },
+  {
+   "act": "s11",
+   "text": "Send this to someone who *bends* their arm. Hit *like* and *subscribe!*",
+   "pause": 1.8
+  }
+ ]
+}
