@@ -44,7 +44,7 @@ const scr=document.createElement('canvas'); scr.width=1024; scr.height=580; cons
 M(new THREE.PlaneGeometry(1.95,1.08),new THREE.MeshBasicMaterial({map:scrT,toneMapped:false}),tv,0,0,.08,false);
 let scrKey=''; const screen=(dust,write,wipe=0)=>{const key=[dust,write,wipe].map(v=>v.toFixed(2)).join(); if(key===scrKey) return; scrKey=key; const x=sx; const g=x.createLinearGradient(0,0,1024,580); g.addColorStop(0,'#1b2030'); g.addColorStop(1,'#0a0d16'); x.fillStyle=g; x.fillRect(0,0,1024,580);
  x.save(); x.beginPath(); x.rect(1024*wipe,0,1024,580); x.clip(); for(let i=0;i<2600*dust;i++){x.fillStyle=`rgba(214,190,150,${.15+.35*rnd(i,3)})`; x.beginPath(); x.arc(rnd(i,5)*1024,rnd(i,7)*580,1.5+3*rnd(i,9),0,7); x.fill()}
- if(write>0){x.fillStyle=`rgba(205,180,140,${.25*dust})`; x.fillRect(0,0,1024,580); x.beginPath(); x.rect(0,0,1024*write,580); x.clip(); x.font='italic 900 190px MS'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#05070d'; x.fillText("I'M BACK",512,290); x.lineWidth=5; x.strokeStyle='rgba(230,205,165,.8)'; x.strokeText("I'M BACK",512,290)} x.restore(); scrT.needsUpdate=true};
+ if(write>0){x.fillStyle=`rgba(205,180,140,${.25*dust})`; x.fillRect(0,0,1024,580); x.beginPath(); x.rect(0,0,1024*write,580); x.clip(); x.font='italic 900 160px MS'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#05070d'; x.fillText("I'M BACK",500,215); x.lineWidth=5; x.strokeStyle='rgba(230,205,165,.8)'; x.strokeText("I'M BACK",500,215)} x.restore(); scrT.needsUpdate=true};
 rbox(2.5,.09,.42,.02,std(0x3a2c26,.4),RM,0,-.02,-.5);
 {const v=grp(0,RM); v.position.set(.86,.21,-.42); cyl(.08,.12,.34,std(0xf4efe6,.25),v); for(let i=0;i<5;i++){const a=(i-2)*.28; capsule(V(0,.15,0),V(Math.sin(a)*.3,.5-Math.abs(a)*.15,0),.008,std(0x4c7a45,.6),v); M(new THREE.SphereGeometry(.05,16,12),std(0x5b9650,.5),v,Math.sin(a)*.3,.52-Math.abs(a)*.15,0).scale.set(.7,1.2,.4)}
  [0xc8452f,0x2f5c9e,0xe2b13c].forEach((c,i)=>rbox(.5-i*.04,.065,.26,.01,std(c,.5),RM,-.72,.07+i*.072,-.45))}
@@ -88,7 +88,7 @@ window.draw=t=>{const S=SH.filter(s=>t>=s.t0-1e-6).pop()||SH[0], k=t-S.t0, L=S.t
  const blow=amt=>{rv.updateMatrixWorld(true); const e=RM.worldToLocal(rv.u.localToWorld(V(0,1.0,0))), dir=V(.32,.95,0).normalize(); puff.upd(i=>{const p=(rnd(i,2)+t*(.5+rnd(i,4)*.4))%1, s=p*.85; return [e.x+dir.x*s+(rnd(i,3)-.5)*p*1.1-p*p*.5, e.y+dir.y*s*.8+(rnd(i,5)-.5)*p*.5, e.z+(rnd(i,7)-.5)*p*.8, i<420*amt?1-p*.4:0]})};
  const cam0=(a,b,y)=>look(0,[lp(.25,0,u),y+.15,lp(a,b,io(u))],[0,y,0],36);
  let back='dark';
- if(K==='A'){room({dust:1,write:cl((t-w(0,'dust')+.2)/1.1),air:.25}); back='room'; cam0(8.2,7.2,.2); tag('cleaned yesterday','#E8172F',w(0,'yesterday'))}
+ if(K==='A'){room({dust:1,write:cl((t-w(0,'dust')+.2)/.8),air:.25}); back='room'; cam0(8.2,7.2,.2); tag('cleaned yesterday','#E8172F',w(0,'yesterday'))}
  else if(K==='B'){room({vac:true,puff:true,dust:.5}); back='room'; const q=Math.sin(k*3)*.18; rv.position.set(-.5+q,-1.5,.35); blow(cl(k/.8)); cam0(8.4,7.8,-.1); tag('look behind it','#FFC233',w(1,'helping'))}
  else if(K==='C'||K==='D'){XV.visible=true; const C=K==='C'; const a=C?0:io(k/.8);
    crumbs.upd(i=>{const p=cl((k*(C?1:9)-rnd(i,3)*.9)/.6); return [(rnd(i,5)-.5)*.3*p,lp(-.3,.06+rnd(i,7)*.22,p),(rnd(i,9)-.5)*.3*p,p>0?1:0]});
