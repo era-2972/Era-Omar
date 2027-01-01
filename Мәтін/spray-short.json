@@ -1,0 +1,65 @@
+{
+ "name": "spray-short",
+ "lang": "en",
+ "audio": ".matin/spray-short/voice.wav",
+ "page": "spray.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "s0",
+   "text": "That spray bottle under your *sink?* Scientists *checked* it."
+  },
+  {
+   "act": "s1",
+   "text": "They followed over *six* *thousand* people for *twenty* years."
+  },
+  {
+   "act": "s2",
+   "text": "Women who cleaned lost lung function *faster.*"
+  },
+  {
+   "act": "s3",
+   "text": "For professional cleaners, it was close to *smoking* a pack a day for almost twenty years."
+  },
+  {
+   "act": "s4",
+   "text": "This study shows a link, not *proof.*"
+  },
+  {
+   "act": "s5",
+   "text": "But when you *spray,* droplets hang in the air, and you *breathe* them."
+  },
+  {
+   "act": "s6",
+   "text": "So here are *three* fixes."
+  },
+  {
+   "act": "s7",
+   "text": "One. *Open* a window or a door."
+  },
+  {
+   "act": "s8",
+   "text": "Two. For most jobs, a *microfiber* cloth and water is enough."
+  },
+  {
+   "act": "s9",
+   "text": "Three. *Never* mix bleach with ammonia or other cleaners. The gas can be *deadly.*"
+  },
+  {
+   "act": "s10",
+   "text": "Send this to whoever cleans at home. Hit *like* and *subscribe!*",
+   "pause": 1.8
+  }
+ ]
+}
