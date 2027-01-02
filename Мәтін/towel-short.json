@@ -1,0 +1,61 @@
+{
+ "name": "towel-short",
+ "lang": "en",
+ "audio": ".matin/towel-short/voice.wav",
+ "page": "towel.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "s0",
+   "text": "You washed your towel, and it still *stinks?*"
+  },
+  {
+   "act": "s1",
+   "text": "The smell can come from *bacteria* living in the fibers."
+  },
+  {
+   "act": "s2",
+   "text": "One of them is called *Moraxella.*"
+  },
+  {
+   "act": "s3",
+   "text": "It can make a *sour* smell, like a damp *rag.*"
+  },
+  {
+   "act": "s4",
+   "text": "And a *wet* towel is a cozy home for germs."
+  },
+  {
+   "act": "s5",
+   "text": "So here are *three* fixes."
+  },
+  {
+   "act": "s6",
+   "text": "One. Take laundry out of the washer *right* away."
+  },
+  {
+   "act": "s7",
+   "text": "Two. Wash at the *warmest* setting the care label allows."
+  },
+  {
+   "act": "s8",
+   "text": "Three. Dry it *completely,* spread out, *not* bunched on a hook."
+  },
+  {
+   "act": "s9",
+   "text": "Send this to someone with a smelly towel. Hit *like* and *subscribe!*",
+   "pause": 1.8
+  }
+ ]
+}
