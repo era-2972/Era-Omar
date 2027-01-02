@@ -1,0 +1,61 @@
+{
+ "name": "tea-short",
+ "lang": "en",
+ "audio": ".matin/tea-short/voice.wav",
+ "page": "tea.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "s0",
+   "text": "Do you drink your tea *scalding* hot?"
+  },
+  {
+   "act": "s1",
+   "text": "It goes down your *food* pipe, and it can *burn* the lining."
+  },
+  {
+   "act": "s2",
+   "text": "The WHO cancer agency says drinks above *sixty-five* Celsius *probably* cause cancer there."
+  },
+  {
+   "act": "s3",
+   "text": "A study of *fifty* thousand people found a similar warning."
+  },
+  {
+   "act": "s4",
+   "text": "About *three* big cups a day, very hot, was linked to *ninety* percent higher risk."
+  },
+  {
+   "act": "s5",
+   "text": "The problem is the *heat,* *not* the tea."
+  },
+  {
+   "act": "s6",
+   "text": "One. Let it *cool* for a few minutes."
+  },
+  {
+   "act": "s7",
+   "text": "Two. In a hurry? *Add* some cold water or milk."
+  },
+  {
+   "act": "s8",
+   "text": "Three. Trouble *swallowing?* *See* a doctor."
+  },
+  {
+   "act": "s9",
+   "text": "Send this to your tea lover. Hit *like* and *subscribe!*",
+   "pause": 1.8
+  }
+ ]
+}
