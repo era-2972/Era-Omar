@@ -1,0 +1,65 @@
+{
+ "name": "cramp-short",
+ "lang": "en",
+ "audio": ".matin/cramp-short/voice.wav",
+ "page": "cramp.html",
+ "vw": 360,
+ "vh": 640,
+ "voice": {
+  "model": "en_US-ryan-high",
+  "speed": 1.2,
+  "gap": 0.16,
+  "expressive": true
+ },
+ "music": "auto",
+ "music_volume": 0.12,
+ "sfx": true,
+ "sfx_volume": 0.5,
+ "scenes": [
+  {
+   "act": "s0",
+   "text": "*Cramp* in your calf at *three* a.m.?"
+  },
+  {
+   "act": "s1",
+   "text": "The muscle suddenly *clenches* and won't let go."
+  },
+  {
+   "act": "s2",
+   "text": "A nerve can keep *firing,* telling it to squeeze."
+  },
+  {
+   "act": "s3",
+   "text": "Pointing your toes down *shortens* the calf even more."
+  },
+  {
+   "act": "s4",
+   "text": "Instead, *straighten* your leg and *pull* your toes toward your *shin.*"
+  },
+  {
+   "act": "s5",
+   "text": "The muscle *stretches,* and the cramp can ease."
+  },
+  {
+   "act": "s6",
+   "text": "Gently *rub* it. Standing on that leg may help too."
+  },
+  {
+   "act": "s7",
+   "text": "To help prevent it, stretch your calves before *bed.*"
+  },
+  {
+   "act": "s8",
+   "text": "Over *ten* minutes, or waking you up often? *See* a doctor."
+  },
+  {
+   "act": "s9",
+   "text": "A *swollen,* *red,* *painful* leg could be a *clot.* *Get* help fast."
+  },
+  {
+   "act": "s10",
+   "text": "Save this for three a.m. Hit *like* and *subscribe!*",
+   "pause": 1.8
+  }
+ ]
+}
